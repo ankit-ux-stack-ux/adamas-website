@@ -1,0 +1,90 @@
+<!-- Fold 10 · Events and insights · Figma 9294:27 -->
+<style>
+/* One fold = one screen: heading scales with viewport height; the stage takes the height left
+   in --fold-inner (capped at the Figma 610px) and the insights panel keeps its offset overlap. */
+.events {
+  background: #f2f8fc;
+  --e-eyebrow: clamp(16px, 2.2vh, 23px);
+  --e-title: clamp(28px, 4.2vh, 44px);
+  --e-gap: clamp(10px, 1.9vh, 20px);
+  --e-head: calc(1.3 * var(--e-eyebrow) + 2.6 * var(--e-title) + 2 * var(--e-gap) + 4px);
+  --e-h: clamp(300px, calc(var(--fold-inner) - var(--e-head)), 610px);
+}
+.events__inner { display: flex; flex-direction: column; gap: var(--e-gap); }
+.events__eyebrow { font-size: var(--e-eyebrow); font-weight: 600; line-height: 1.3; color: var(--c-blue); }
+.events__title { font-size: var(--e-title); font-weight: 600; line-height: 1.3; color: var(--c-text); }
+
+/* Overlap: insights card sits over the right edge of the event image.
+   Figma 1419: image 0–1040, insights from 830 → cols 830 / 210 / 379 (fr) so the overlap scales. */
+.events__stage { display: grid; grid-template-columns: minmax(0, 830fr) minmax(0, 210fr) minmax(0, 379fr); align-items: start; }
+.events__feature {
+  grid-column: 1 / 3; grid-row: 1;
+  position: relative; height: var(--e-h); overflow: hidden;
+  padding: clamp(22px, 3.45vh, 36px); background: #061d35; border-radius: 24px;
+}
+/* Crop box keeps the Figma 1040×610 ratio at full height, centred (cover) */
+.events__feature-bg { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1040 / 610; min-width: 100%; transform: translateX(-50%); overflow: hidden; }
+.events__feature-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } /* HD source (hero photo) */
+.events__date {
+  position: relative; width: clamp(96px, 12vh, 125px); height: clamp(78px, 9.6vh, 100px); padding: 10px;
+  background: var(--c-blue); color: #fff; text-align: center;
+  font-size: clamp(18px, 2.2vh, 23px); font-weight: 600; line-height: 1.3;
+}
+/* Details anchored to the bottom of the image (Figma: top 420 of 610 → 30px clear at the bottom). */
+.events__details {
+  position: absolute; left: clamp(22px, 3.45vh, 36px); bottom: clamp(20px, 2.9vh, 30px); width: min(720px, calc(79.8% - 56px));
+  display: flex; flex-direction: column; gap: clamp(8px, 1.55vh, 16px); font-weight: 600; line-height: 1.3;
+}
+.events__kicker { font-size: clamp(14px, 1.55vh, 16px); color: #5dd0ff; }
+.events__event-title { font-size: clamp(22px, 2.9vh, 30px); font-weight: 600; color: #fff; }
+.events__event-link { font-size: clamp(15px, 1.72vh, 18px); color: #fff; white-space: pre; align-self: flex-start; transition: opacity .15s ease; }
+.events__event-link:hover { opacity: .8; text-decoration: underline; }
+
+.events__insights {
+  grid-column: 2 / 4; grid-row: 1; position: relative; z-index: 1;
+  margin-top: clamp(24px, 6.2vh, 65px); min-height: calc(var(--e-h) - clamp(24px, 6.2vh, 65px)); overflow: hidden;
+  display: flex; flex-direction: column; gap: clamp(10px, 1.72vh, 18px); padding: clamp(18px, 2.9vh, 30px);
+  background: #fff; border-radius: 22px; line-height: 1.3;
+}
+.events__insight { display: flex; flex-direction: column; gap: clamp(6px, 1.72vh, 18px); }
+.events__insight-kicker { font-size: clamp(13px, 1.55vh, 16px); font-weight: 600; color: var(--c-blue); }
+.events__insight-title { font-size: clamp(17px, 2.1vh, 22px); font-weight: 500; color: var(--c-text); }
+.events__insight-link { font-size: clamp(14px, 1.55vh, 16px); font-weight: 600; color: var(--c-blue); white-space: pre; align-self: flex-start; transition: opacity .15s ease; }
+.events__insight-link:hover { opacity: .75; text-decoration: underline; }
+</style>
+
+<section class="events fold" id="events" data-figma="9294:27">
+  <div class="events__inner container">
+    <h2 class="events__title">Connect With Ideas That<br>Shape Tomorrow</h2>
+
+    <div class="events__stage">
+      <article class="events__feature">
+        <div class="events__feature-bg"><img src="assets/hero-house-of-lords.png" alt="Westminster and the House of Lords"></div>
+        <p class="events__date"><time datetime="2026-11-26">26 NOV<br>2026</time></p>
+        <div class="events__details">
+          <p class="events__kicker">UPCOMING · HOUSE OF LORDS, LONDON</p>
+          <h3 class="events__event-title">AdamasTech at the House of Lords</h3>
+          <a class="events__event-link" href="#events">View event / register  →</a>
+        </div>
+      </article>
+
+      <aside class="events__insights" aria-label="More ideas and insights">
+        <article class="events__insight">
+          <p class="events__insight-kicker">INSIGHT · TRUSTED CLOUD</p>
+          <h3 class="events__insight-title">Building data sovereignty into your cloud strategy</h3>
+          <a class="events__insight-link" href="#events">Read insight  →</a>
+        </article>
+        <article class="events__insight">
+          <p class="events__insight-kicker">POINT OF VIEW · ENTERPRISE AI</p>
+          <h3 class="events__insight-title">Where agentic workflows can create practical value</h3>
+          <a class="events__insight-link" href="#events">Read insight  →</a>
+        </article>
+        <article class="events__insight">
+          <p class="events__insight-kicker">TECH &amp; RESILIENCE · RESOURCES</p>
+          <h3 class="events__insight-title">Modernisation without compromising operational continuity</h3>
+          <a class="events__insight-link" href="#events">Explore resources  →</a>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>

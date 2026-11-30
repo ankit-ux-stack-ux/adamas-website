@@ -1,0 +1,79 @@
+<!-- Fold 11 · Latest perspectives · Figma 9294:28 -->
+<style>
+.persp { background: #fff; min-height: 1020px; padding-bottom: 110px; padding-top: 110px; }
+.persp__eyebrow { font-size: 23px; font-weight: 600; line-height: 1.3; color: var(--c-blue); }
+.persp__title { margin-top: 20px; font-size: 44px; font-weight: 600; line-height: 1.3; color: var(--c-text); }
+.persp__grid { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 768fr) minmax(0, 625fr); gap: 26px; align-items: start; }
+
+.persp__media { position: relative; overflow: hidden; width: 100%; }
+.persp__media img { position: absolute; max-width: none; transition: transform .4s ease; }
+
+.persp__feature { min-width: 0; display: flex; flex-direction: column; gap: 22px; color: inherit; }
+.persp__feature .persp__media { aspect-ratio: 768 / 430; border-radius: 22px; }
+.persp__feature:hover .persp__media img { transform: scale(1.02); }
+.persp__kicker { font-size: 16px; font-weight: 600; line-height: 1.3; color: var(--c-blue); }
+.persp__headline { font-size: 24px; font-weight: 600; line-height: 1.3; color: var(--c-text); }
+.persp__summary { font-size: 17px; line-height: 1.3; color: #687786; }
+.persp__more { font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--c-blue); white-space: pre; }
+.persp__more:hover, .persp__feature:hover .persp__more, .persp__card:hover .persp__more { text-decoration: underline; text-underline-offset: 4px; }
+
+.persp__side { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.persp__card {
+  display: grid; grid-template-columns: minmax(0, 260fr) minmax(0, 325fr); gap: 24px; align-items: start; overflow: hidden;
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 22px;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.persp__card:hover { box-shadow: 0 8px 24px rgba(16,24,39,.08); transform: translateY(-2px); }
+.persp__card .persp__media { aspect-ratio: 260 / 290; }
+.persp__card-copy { min-width: 0; padding: 22px; display: flex; flex-direction: column; gap: 18px; font-weight: 600; line-height: 1.3; }
+.persp__card-copy .persp__kicker { font-size: 14px; }
+.persp__card-copy .persp__headline { font-size: 22px; }
+.persp__card-copy .persp__more { font-size: 16px; }
+
+.persp__ai {
+  min-height: 309px; padding: 30px; border-radius: 24px; overflow: hidden;
+  background: #034adb; color: #fff; display: flex; flex-direction: column; gap: 20px; line-height: 1.3;
+  transition: filter .2s ease, transform .2s ease;
+}
+.persp__ai:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.persp__ai .persp__kicker { font-size: 15px; color: #c0d8ff; }
+.persp__ai-title { font-size: 28px; font-weight: 500; }
+.persp__ai-text { font-size: 18px; }
+.persp__ai .persp__more { font-size: 17px; color: #fff; }
+</style>
+
+<section class="persp" id="perspectives" data-figma="9294:28">
+  <div class="container">
+    <p class="persp__eyebrow">TOP STORIES</p>
+    <h2 class="persp__title">Latest Perspectives &amp; Updates</h2>
+    <div class="persp__grid">
+      <a class="persp__feature" href="#">
+        <div class="persp__media">
+          <img src="assets/figma-atlas.png" alt="Enterprise data illustration" style="height:3384.65%;left:-9.64%;top:-2316.28%;width:204.04%">
+        </div>
+        <p class="persp__kicker">DATA INTELLIGENCE · PUBLICATION DATE PENDING</p>
+        <h3 class="persp__headline">Turning trusted enterprise data into sharper business decisions.</h3>
+        <p class="persp__summary">A practical perspective on governance, trustworthy AI and the modern data estate.</p>
+        <span class="persp__more">Read More  →</span>
+      </a>
+      <div class="persp__side">
+        <a class="persp__card" href="#">
+          <div class="persp__media">
+            <img src="assets/figma-atlas.png" alt="Digital security lock illustration" style="height:5088.81%;left:-333.08%;top:-3482.52%;width:602.69%">
+          </div>
+          <div class="persp__card-copy">
+            <p class="persp__kicker">DIGITAL RESILIENCE</p>
+            <h3 class="persp__headline">Modernising critical systems with security built in.</h3>
+            <span class="persp__more">Read More  →</span>
+          </div>
+        </a>
+        <a class="persp__ai" href="#">
+          <p class="persp__kicker">ENTERPRISE AI · DATE PENDING</p>
+          <h3 class="persp__ai-title">Responsible AI starts with the right operating model.</h3>
+          <p class="persp__ai-text">A practical framework for enterprise AI governance and accountable business outcomes.</p>
+          <span class="persp__more">Read More  →</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

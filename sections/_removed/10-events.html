@@ -1,0 +1,94 @@
+<!-- Fold 10 · Events and insights · Figma 9294:27 · design language v2 (dark panel) -->
+<style>
+/* Design language v2: dark panel fold, centred header, event photo card + insights card side by side.
+   One fold = one screen: the stage takes the height left in --fold-inner after the 2-line heading
+   (same clamp as .sec-title), capped at the Figma 610px. */
+.events {
+  --e-title: clamp(32px, 5.4vh, 60px);           /* = .sec-title */
+  --e-gap: clamp(14px, 2.6vh, 32px);
+  --e-head: calc((2 * 1.08 + .08) * var(--e-title) + 4px);
+  --e-h: clamp(300px, calc(var(--fold-inner) - var(--e-head) - var(--e-gap)), 610px);
+}
+.events__inner { display: flex; flex-direction: column; gap: var(--e-gap); }
+
+/* Review fix ("fix the event card"): no more overlap — the event photo card and the insights card sit side by side,
+   same height, so there is no stray photo corner above the panel and no blurred photo behind it. */
+.events__stage { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(14px, 1.6vw, 24px); align-items: stretch; }
+.events__feature {
+  position: relative; height: var(--e-h); overflow: hidden;
+  padding: clamp(18px, 3.2vh, 34px); background: #0b1220; border-radius: 24px;
+  border: 1px solid var(--dark-line);
+}
+/* Crop box keeps the Figma 1040×610 ratio at full height, centred (cover) */
+.events__feature-bg { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1040 / 610; min-width: 100%; transform: translateX(-50%); overflow: hidden; }
+.events__feature-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
+.events__feature:hover .events__feature-bg img { transform: scale(1.03); }
+/* Legibility scrim behind the details (bottom-left). */
+.events__feature::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(0deg, rgba(5, 7, 13, .88) 0%, rgba(5, 7, 13, .45) 38%, rgba(5, 7, 13, 0) 62%); }
+.events__date {
+  position: relative; z-index: 1; display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: clamp(8px, 1.3vh, 12px) clamp(12px, 1.8vh, 18px); border-radius: 12px;
+  background: #fff; color: var(--blue); text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+  font-size: clamp(16px, 2.1vh, 22px); font-weight: 700; line-height: 1.15; letter-spacing: -.01em;
+}
+/* Details anchored to the bottom of the image. */
+.events__details {
+  position: absolute; z-index: 1; left: clamp(18px, 3.2vh, 34px); right: clamp(18px, 3.2vh, 34px); bottom: clamp(18px, 3.2vh, 34px);
+  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(8px, 1.5vh, 16px); font-weight: 600; line-height: 1.3;
+}
+.events__kicker { font-size: clamp(12px, 1.5vh, 15px); letter-spacing: .04em; color: #9cc3ff; }
+.events__event-title { font-size: clamp(22px, 3vh, 32px); font-weight: 600; letter-spacing: -.01em; color: #fff; }
+.events__details .cta { margin-top: clamp(2px, .6vh, 6px); }
+
+/* Insights: dark glass panel (more specific than the old base.css white-card shadow rule). */
+.events .events__insights.card-dark {
+  position: relative; height: var(--e-h); overflow: hidden;
+  display: flex; flex-direction: column; padding: clamp(8px, 1.4vh, 16px) clamp(18px, 2.4vh, 30px);
+  border-radius: 24px; line-height: 1.3;
+}
+/* Three insights share the card height equally, each centred in its third — no big empty gaps. */
+.events__insight { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: clamp(6px, 1.2vh, 12px); }
+.events__insight + .events__insight { border-top: 1px solid var(--dark-line); }
+.events__insight-kicker { font-size: clamp(11px, 1.4vh, 13px); font-weight: 600; letter-spacing: .04em; color: #9cc3ff; }
+.events__insight-title { font-size: clamp(16px, 2.1vh, 21px); font-weight: 500; letter-spacing: -.005em; color: #fff; }
+.events .events__insights .cta--soft .cta__in { height: clamp(30px, 4vh, 36px); font-size: clamp(12px, 1.5vh, 14px); }
+/* Inter descenders overflow the tight 1.08 line box by ~.05em: pad so nothing is clipped. */
+.events .sec-title { padding-bottom: .08em; }
+</style>
+
+<section class="events fold is-dark" id="events" data-figma="9294:27">
+  <div class="events__inner container">
+    <div class="sec-head"><h2 class="sec-title events__title">Connect With Ideas That<br>Shape Tomorrow</h2></div>
+
+    <div class="events__stage">
+      <article class="events__feature">
+        <div class="events__feature-bg"><img src="assets/hero-house-of-lords.png" alt="Westminster and the House of Lords"></div>
+        <p class="events__date"><time datetime="2026-11-26">26 NOV<br>2026</time></p>
+        <div class="events__details">
+          <p class="events__kicker">UPCOMING · HOUSE OF LORDS, LONDON</p>
+          <h3 class="events__event-title">AdamasTech at the House of Lords</h3>
+          <a class="cta" href="#events"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>View event / register</span></a>
+        </div>
+      </article>
+
+      <aside class="events__insights card-dark" aria-label="More ideas and insights">
+        <article class="events__insight">
+          <p class="events__insight-kicker">INSIGHT · TRUSTED CLOUD</p>
+          <h3 class="events__insight-title">Building data sovereignty into your cloud strategy</h3>
+          <a class="cta cta--soft" href="#events"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read insight</span></a>
+        </article>
+        <article class="events__insight">
+          <p class="events__insight-kicker">POINT OF VIEW · ENTERPRISE AI</p>
+          <h3 class="events__insight-title">Where agentic workflows can create practical value</h3>
+          <a class="cta cta--soft" href="#events"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read insight</span></a>
+        </article>
+        <article class="events__insight">
+          <p class="events__insight-kicker">TECH &amp; RESILIENCE · RESOURCES</p>
+          <h3 class="events__insight-title">Modernisation without compromising operational continuity</h3>
+          <a class="cta cta--soft" href="#events"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Explore resources</span></a>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>

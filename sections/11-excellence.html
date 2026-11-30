@@ -1,0 +1,122 @@
+<!-- Fold 11 · Technology excellence · Figma 9396:26 (modelled on Microsoft Copilot "How it works")
+     Light fold: big left-aligned heading; left = accordion of the four strengths (one open at a time, 3px blue bar
+     on the open item); right = large light panel (#F4F6FA, radius 24). The panel is empty in Figma: here it shows the
+     open item's 3D icon (white background multiplied onto the panel), crossfading when the open item changes. -->
+<style>
+.excel {
+  background: #fff;
+  --x-title: clamp(32px, 6.5vh, 60px);
+  --x-gap: clamp(20px, 5.5vh, 48px);
+  --x-panel: min(65vh, var(--fold-inner) - 1.2 * var(--x-title) - var(--x-gap));
+}
+.excel__title { font-size: var(--x-title); font-weight: 600; line-height: 1.15; letter-spacing: -.027em; color: var(--ink); padding-bottom: .04em; }
+.excel__row { margin-top: var(--x-gap); display: grid; grid-template-columns: minmax(0, 560fr) minmax(0, 664fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+
+/* Accordion (Figma 560 wide; closed item 80 tall, title 22px; open body 17px/27) */
+.excel__acc { min-width: 0; }
+.excel__item { position: relative; border-bottom: 1px solid #e5e7eb; }
+.excel__item::before { content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: 3px; border-radius: 2px; background: var(--blue);
+  opacity: 0; transform: scaleY(.4); transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1); }
+.excel__item.is-open::before { opacity: 1; transform: none; }
+.excel__h { margin: 0; }
+.excel__btn {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; border: 0; background: none; text-align: left;
+  padding: clamp(16px, 3vh, 26px) 12px clamp(16px, 3vh, 26px) 35px;
+  font: 600 clamp(18px, 2.75vh, 24px)/1.25 var(--font); letter-spacing: -.014em; color: var(--ink);
+  transition: padding .35s cubic-bezier(.22, 1, .36, 1), color .2s ease;
+}
+.excel__btn:hover { color: var(--blue); }
+.excel__btn:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 6px; }
+.excel__item.is-open .excel__btn { padding-bottom: clamp(10px, 2.25vh, 18px); }
+.excel__chev { width: 20px; height: 20px; flex: none; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.excel__item.is-open .excel__chev { transform: rotate(180deg); }
+/* Smooth height: 0fr → 1fr grid row */
+.excel__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.22, 1, .36, 1); }
+.excel__item.is-open .excel__panel { grid-template-rows: 1fr; }
+.excel__panel-in { min-height: 0; overflow: hidden; }
+.excel__body { padding: 0 12px clamp(18px, 3.75vh, 30px) 35px; font-size: clamp(14px, 2.125vh, 17px); line-height: 1.6; color: var(--ink-muted);
+  opacity: 0; transition: opacity .3s ease; }
+.excel__item.is-open .excel__body { opacity: 1; transition-delay: .1s; }
+
+/* Visual panel (Figma 664×520, #F4F6FA, radius 24) */
+.excel__stage { position: relative; height: var(--x-panel); border-radius: 24px; background: #f4f6fa; overflow: hidden; }
+.excel__vis {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 2vh, 20px);
+  opacity: 0; transform: scale(.96); transition: opacity .45s ease, transform .6s cubic-bezier(.22, 1, .36, 1); pointer-events: none;
+}
+.excel__vis.is-active { opacity: 1; transform: none; }
+.excel__vis > img { width: auto; height: 68%; max-width: 80%; object-fit: contain; mix-blend-mode: multiply; }
+.excel__vis--quality > img { height: 56%; }
+/* ISO / CMMI strip: crop from the shared atlas (same crop as before); base.css multiplies its white away. */
+.excel__media--certs { position: relative; overflow: hidden; width: min(60%, 340px); aspect-ratio: 266 / 68; }
+.excel__media--certs img { position: absolute; max-width: none; }
+@media (prefers-reduced-motion: reduce) {
+  .excel__panel, .excel__vis, .excel__chev, .excel__item::before, .excel__body, .excel__btn { transition: none; }
+}
+</style>
+
+<section class="excel fold" id="excellence" data-figma="9294:29">
+  <div class="container">
+    <h2 class="excel__title">Develop Innovations That Propel Your Business</h2>
+    <div class="excel__row">
+      <div class="excel__acc" data-excel-acc>
+        <div class="excel__item is-open">
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-1" aria-expanded="true" aria-controls="excel-pan-1" data-vis="1">Customised Solutions<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="excel__panel" id="excel-pan-1" role="region" aria-labelledby="excel-btn-1"><div class="excel__panel-in"><p class="excel__body">A client-centric approach that emphasises collaboration, understanding goals, and creating customised solutions for growth.</p></div></div>
+        </div>
+        <div class="excel__item">
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-2" aria-expanded="false" aria-controls="excel-pan-2" data-vis="2">Proven Expertise<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="excel__panel" id="excel-pan-2" role="region" aria-labelledby="excel-btn-2" inert><div class="excel__panel-in"><p class="excel__body">Extensive implementation experience, delivering tailored solutions that drive measurable results.</p></div></div>
+        </div>
+        <div class="excel__item">
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-3" aria-expanded="false" aria-controls="excel-pan-3" data-vis="3">Certified Quality<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="excel__panel" id="excel-pan-3" role="region" aria-labelledby="excel-btn-3" inert><div class="excel__panel-in"><p class="excel__body">ISO 9001, ISO 27001 certified, and CMMI Level 3, ensuring high standards of quality, security and compliance.</p></div></div>
+        </div>
+        <div class="excel__item">
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-4" aria-expanded="false" aria-controls="excel-pan-4" data-vis="4">Comprehensive Services<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="excel__panel" id="excel-pan-4" role="region" aria-labelledby="excel-btn-4" inert><div class="excel__panel-in"><p class="excel__body">Offering full-cycle support from consultation to deployment, ensuring seamless integration and long-term success.</p></div></div>
+        </div>
+      </div>
+
+      <div class="excel__stage">
+        <div class="excel__vis is-active" data-vis="1"><img src="assets/ai-icon-customised.jpg" alt="Customised solutions illustration"></div>
+        <div class="excel__vis" data-vis="2" aria-hidden="true"><img src="assets/ai-icon-expertise.jpg" alt="Proven expertise illustration"></div>
+        <div class="excel__vis excel__vis--quality" data-vis="3" aria-hidden="true">
+          <img src="assets/ai-icon-quality.jpg" alt="Certified quality illustration">
+          <div class="excel__media--certs"><img src="assets/figma-atlas.png" alt="ISO 9001, ISO 27001 and CMMI Level 3 certification marks" style="height:21402.94%;left:-310.15%;top:-16654.41%;width:589.1%"></div>
+        </div>
+        <div class="excel__vis" data-vis="4" aria-hidden="true"><img src="assets/ai-icon-services.jpg" alt="Comprehensive services illustration"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var acc = document.querySelector('[data-excel-acc]');
+  if (!acc) return;
+  var btns = acc.querySelectorAll('.excel__btn');
+  var vis = document.querySelectorAll('.excel__stage .excel__vis');
+  function open(btn) {
+    btns.forEach(function (b) {
+      var on = b === btn, item = b.closest('.excel__item'), pan = document.getElementById(b.getAttribute('aria-controls'));
+      b.setAttribute('aria-expanded', on ? 'true' : 'false');
+      item.classList.toggle('is-open', on);
+      if (on) pan.removeAttribute('inert'); else pan.setAttribute('inert', '');
+    });
+    vis.forEach(function (v) {
+      var on = v.getAttribute('data-vis') === btn.getAttribute('data-vis');
+      v.classList.toggle('is-active', on);
+      if (on) v.removeAttribute('aria-hidden'); else v.setAttribute('aria-hidden', 'true');
+    });
+  }
+  btns.forEach(function (b, i) {
+    b.addEventListener('click', function () { open(b); });
+    b.addEventListener('keydown', function (e) {
+      var k = e.key, n = btns.length, j = null;
+      if (k === 'ArrowDown') j = (i + 1) % n; else if (k === 'ArrowUp') j = (i - 1 + n) % n;
+      else if (k === 'Home') j = 0; else if (k === 'End') j = n - 1;
+      if (j !== null) { e.preventDefault(); btns[j].focus(); }
+    });
+  });
+})();
+</script>

@@ -1,0 +1,66 @@
+<!-- Fold 05 · Products and solutions · Figma 9294:23
+     Design language v2: light fold, centred header, three white .card product cards with the photo inset
+     on top (12px corners) and title / tagline / modules / "Visit site" (.cta--soft) below.
+     Figma 9393:26 update: new heading, 3D glass illustrations (398×256 photo slot), no "All solutions" button.
+     Photo height is capped by viewport height so the fold fits one screen. -->
+<style>
+.solutions__inner { display: flex; flex-direction: column; align-items: center; } .solutions__inner > .sec-head { align-self: stretch; } /* header left-aligned (review) */
+.solutions__inner { gap: clamp(18px, 4vh, 48px); }
+
+.solutions__cards { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.7vw, 24px); align-items: stretch; }
+.solutions__card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: clamp(6px, 1vh, 10px); color: var(--ink);
+  transition: transform .25s ease, box-shadow .25s ease; }
+.solutions__card:hover { transform: translateY(-4px); box-shadow: 0 4px 16px rgba(255, 255, 255, .16), 0 20px 40px -4px rgba(16, 40, 90, .12), 0 2px 6px -1px rgba(0, 0, 0, .12); }
+.solutions__photo { position: relative; width: 100%; aspect-ratio: 398 / 256; max-height: clamp(130px, 32vh, 340px); overflow: hidden; border-radius: 12px; }
+/* Wide illustrations: keep the Figma crop (Arivoo shifted left of centre, AIR-MIND toward the panels on the right). */
+.solutions__card--arivoo .solutions__photo img { object-position: 30% 50%; }
+.solutions__card--airmind .solutions__photo img { object-position: 82% 50%; }
+.solutions__photo img { transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.solutions__card:hover .solutions__photo img { transform: scale(1.05); }
+.solutions__desc { flex: 1; padding: clamp(10px, 2vh, 22px) clamp(8px, 1vw, 14px) clamp(4px, .8vh, 8px); display: flex; flex-direction: column; align-items: flex-start; gap: clamp(4px, .9vh, 10px); line-height: 1.3; }
+.solutions__name { font-size: clamp(20px, 2.9vh, 30px); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.solutions__tagline { font-size: clamp(14px, 1.63vh, 17px); font-weight: 400; color: var(--ink-muted); }
+.solutions__modules { font-size: clamp(12px, 1.34vh, 14px); font-weight: 500; color: var(--blue); }
+.solutions__desc .cta { margin-top: auto; padding-top: clamp(4px, 1vh, 10px); }
+.solutions__desc .cta--soft .cta__in { height: clamp(30px, 3.6vh, 36px); font-size: clamp(12px, 1.45vh, 14px); }
+.solutions__card:hover .cta__ico svg { translate: 2px 0; }
+</style>
+
+<section class="solutions fold" id="solutions" data-figma="9294:23">
+  <div class="solutions__inner container">
+    <div class="sec-head">
+      <h2 class="sec-title">Built Solutions for Complex<br>Business Needs</h2>
+      <p class="sec-sub">Focused platforms and accelerators designed around practical operational needs.</p>
+    </div>
+
+    <div class="solutions__cards">
+      <a class="solutions__card solutions__card--arivoo card" href="#solutions">
+        <div class="solutions__photo"><img class="hd" src="assets/fig-solutions-arivoo.jpg" alt="Arivoo — connected glass modules around a central education hub"></div>
+        <div class="solutions__desc">
+          <h3 class="solutions__name">Arivoo</h3>
+          <p class="solutions__tagline">Intelligent Education Ecosystem</p>
+          <p class="solutions__modules">School ERP · Campus LMS · Campus ERP</p>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+        </div>
+      </a>
+      <a class="solutions__card solutions__card--aeye card" href="#solutions">
+        <div class="solutions__photo"><img class="hd" src="assets/fig-solutions-aeye.jpg" alt="A-EYE — video feeds flowing into an analytics screen"></div>
+        <div class="solutions__desc">
+          <h3 class="solutions__name">A-EYE</h3>
+          <p class="solutions__tagline">AI-driven video analytics</p>
+          <p class="solutions__modules">Intelligent surveillance</p>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+        </div>
+      </a>
+      <a class="solutions__card solutions__card--airmind card" href="#solutions">
+        <div class="solutions__photo"><img class="hd" src="assets/fig-solutions-airmind.jpg" alt="AIR-MIND — glass panels showing business charts"></div>
+        <div class="solutions__desc">
+          <h3 class="solutions__name">AIR-MIND</h3>
+          <p class="solutions__tagline">AI-native business intelligence</p>
+          <p class="solutions__modules">Intelligent business insights</p>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

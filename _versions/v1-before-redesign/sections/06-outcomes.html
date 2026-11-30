@@ -1,0 +1,86 @@
+<!-- Fold 06 · Client outcomes · Figma 9294:24 -->
+<style>
+/* One fold = one screen: heading sizes scale with viewport height, and the card row takes
+   whatever height is left in --fold-inner (capped at the Figma 590px). */
+.outcomes {
+  background: #f2f8fc;
+  --o-eyebrow: clamp(16px, 2.2vh, 23px);
+  --o-title: clamp(28px, 4.2vh, 44px);
+  --o-gap: clamp(10px, 1.9vh, 20px);
+  --o-head: calc(1.3 * var(--o-eyebrow) + 2.6 * var(--o-title) + 2 * var(--o-gap) + 4px);
+  --o-h: clamp(300px, calc(var(--fold-inner) - var(--o-head)), 590px);
+}
+.outcomes__inner { display: flex; flex-direction: column; gap: var(--o-gap); }
+.outcomes__eyebrow { font-size: var(--o-eyebrow); font-weight: 600; line-height: 1.3; color: var(--c-blue); }
+.outcomes__title { font-size: var(--o-title); font-weight: 600; line-height: 1.3; color: var(--c-text); }
+
+/* Figma (1419 wide): featured card spans cols 1–2 (970 + 110 = 1080); the side column spans
+   cols 2–3 (110 + 339), so it overlaps the featured image by 110/1419 of the width, offset 40px
+   from the top. Columns are proportional so the overlap scales with the container. */
+.outcomes__grid { display: grid; grid-template-columns: minmax(0, 970fr) minmax(0, 110fr) minmax(0, 339fr); align-items: start; }
+
+.outcomes__feature {
+  grid-column: 1 / 3; grid-row: 1; position: relative; height: var(--o-h); padding: clamp(24px, 3.8vh, 40px);
+  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(10px, 2.5vh, 26px);
+  border-radius: 22px; overflow: hidden; background: #051d35; color: #fff; line-height: 1.3;
+}
+/* Crop box keeps the Figma 1080×590 ratio at full card height and is centred,
+   so a narrower card trims the sides (cover) instead of distorting the crop. */
+.outcomes__photo { position: absolute; top: 0; left: 50%; height: 100%; aspect-ratio: 1080 / 590; min-width: 100%; transform: translateX(-50%); overflow: hidden; }
+.outcomes__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } /* HD source (hero photo) */
+.outcomes__feature::after { content: ""; position: absolute; inset: 0; background: rgba(6,30,55,.65); }
+.outcomes__feature > :not(.outcomes__photo) { position: relative; z-index: 1; }
+.outcomes__kicker { max-width: 500px; font-size: clamp(13px, 1.35vh, 14px); font-weight: 600; color: #5bcbf2; }
+.outcomes__headline { max-width: 600px; font-size: clamp(22px, 2.9vh, 30px); font-weight: 600; color: #fff; }
+.outcomes__stat { max-width: 400px; padding-top: clamp(4px, 5.7vh, 59px); display: flex; flex-direction: column; gap: clamp(4px, 1vh, 10px); }
+.outcomes__stat-value { font-size: clamp(40px, 5.9vh, 62px); font-weight: 500; color: #5bd3f6; }
+.outcomes__stat-label { font-size: clamp(14px, 1.55vh, 16px); font-weight: 400; }
+.outcomes__read { max-width: 360px; font-size: clamp(15px, 1.65vh, 17px); font-weight: 600; color: #fff; white-space: pre-wrap; }
+.outcomes__read:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.outcomes__side { grid-column: 2 / 4; grid-row: 1; z-index: 2; margin-top: clamp(16px, 3.8vh, 40px); display: flex; flex-direction: column; gap: clamp(10px, 1.9vh, 20px); line-height: 1.3; }
+.outcomes__card {
+  min-height: min(245px, calc((var(--o-h) - 3.8vh - 1.9vh) / 2)); padding: clamp(16px, 2.7vh, 28px); border-radius: 24px; background: #fff;
+  display: flex; flex-direction: column; gap: clamp(6px, 1.35vh, 14px); overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.outcomes__card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(5,29,53,.12); }
+.outcomes__card-kicker { font-size: clamp(12px, 1.35vh, 14px); font-weight: 600; color: var(--c-blue); }
+.outcomes__card-title { font-size: clamp(16px, 2vh, 21px); font-weight: 600; color: var(--c-text); }
+.outcomes__card-text { font-size: clamp(14px, 1.55vh, 16px); font-weight: 400; color: #687786; }
+.outcomes__card-link { font-size: clamp(14px, 1.45vh, 15px); font-weight: 600; color: var(--c-blue); white-space: pre-wrap; }
+</style>
+
+<section class="outcomes fold" id="case-studies" data-figma="9294:24">
+  <div class="outcomes__inner container">
+    <h2 class="outcomes__title">Real Challenges. Meaningful<br>Transformation.</h2>
+
+    <div class="outcomes__grid">
+      <article class="outcomes__feature">
+        <div class="outcomes__photo" aria-hidden="true"><img src="assets/hero-sap-treasury.png" alt=""></div>
+        <p class="outcomes__kicker">FINANCE &amp; RISK MANAGEMENT</p>
+        <h3 class="outcomes__headline">From fragmented cash<br>positions to a clear,<br>connected forecast.</h3>
+        <div class="outcomes__stat">
+          <p class="outcomes__stat-value">30%</p>
+          <p class="outcomes__stat-label">Improvement in cash forecasting</p>
+        </div>
+        <a class="outcomes__read" href="#case-studies">Read Case Study  →</a>
+      </article>
+
+      <div class="outcomes__side">
+        <article class="outcomes__card">
+          <p class="outcomes__card-kicker">CLOUD MODERNISATION</p>
+          <h3 class="outcomes__card-title">Building a resilient foundation for mission-critical operations.</h3>
+          <p class="outcomes__card-text">A secure cloud architecture designed for agility, continuity, and scale.</p>
+          <a class="outcomes__card-link" href="#case-studies">Read Case Study  →</a>
+        </article>
+        <article class="outcomes__card">
+          <p class="outcomes__card-kicker">EDUCATION TECHNOLOGY</p>
+          <h3 class="outcomes__card-title">Connecting the entire learning journey through Arivoo.</h3>
+          <p class="outcomes__card-text">One digital ecosystem for institutions and seamless student experiences.</p>
+          <a class="outcomes__card-link" href="#solutions">Visit Arivoo  →</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

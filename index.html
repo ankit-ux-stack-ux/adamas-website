@@ -1,0 +1,1552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adamas Tech Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css?v=1796039519">
+</head>
+<body>
+<!-- Fold 01 · Hero and navigation · Figma 9293:744
+     Design language v2 (review: "redesign using bdemerson.com, keep the font"):
+     - Dark rounded panel; copy centred (the 3D side visual was removed for now in review).
+     - Only "Book a consultation" carries an arrow (on the right); "Explore services" is a quiet outline; nav CTA has no icon.
+     - Floating dark-glass nav, fixed to the top of the window; hides while scrolling down, returns on scroll up.
+     - Buttons use the shared .cta style; the three feature cards sit along the bottom as dark-glass photo cards.
+     - Page-load motion: panel fades in, copy rises, the 3D panels slide in one by one and then float gently. -->
+
+<!-- Shared icon sprite (used by every fold): simple arrow (review: replaced the pixel-arrow pattern) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pix" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<style>
+/* ---------- Nav (fixed, dark glass) ---------- */
+.nav {
+  position: fixed; z-index: 50; top: clamp(22px, 3.4vh, 36px); left: 50%; translate: -50% 0;
+  width: min(var(--page-max), 100% - 2 * var(--page-gutter));
+  display: flex; align-items: center; gap: 20px; height: clamp(52px, 6.4vh, 62px); padding: 0 6px 0 16px;
+  border-radius: 15px; background: rgba(30, 34, 46, .8); border: 1px solid rgba(255, 255, 255, .16);
+  backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .06);
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .35s ease;
+}
+.nav.is-hidden { transform: translateY(calc(-100% - 24px)); opacity: 0; }
+.nav__logo img { height: clamp(30px, 3.8vh, 38px); width: auto; filter: brightness(0) invert(1); } /* white logo on the dark nav, as in the reference */
+.nav__links { flex: 1; display: flex; justify-content: center; gap: clamp(16px, 2vw, 30px); }
+.nav__item { display: inline-flex; align-items: center; gap: 2px; padding: 6px 0; border: 0; background: none;
+  font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .86); transition: color .2s ease; }
+.nav__item:hover { color: #fff; }
+.nav__item img { width: 18px; height: 18px; opacity: .7; transform: rotate(-90deg) scaleY(-1); }
+.nav__locale { font-size: 13px; }
+.nav .cta__in { height: clamp(36px, 4.6vh, 46px); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; isolation: isolate; height: 100vh; height: 100svh; color: #fff;
+  display: flex; flex-direction: column;
+  padding: calc(clamp(22px, 3.4vh, 36px) + clamp(52px, 6.4vh, 62px) + clamp(12px, 3vh, 40px)) 0 clamp(22px, 4vh, 48px);
+}
+.hero__grid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; text-align: center; } /* side visual removed for now (review) */
+.hero__copy { max-width: 920px; display: flex; flex-direction: column; align-items: center; }
+.hero__title { font-size: clamp(38px, 6.4vh, 70px); font-weight: 600; line-height: 1.06; letter-spacing: -.028em; text-wrap: balance; }
+.hero__lede { max-width: 680px; margin-top: clamp(14px, 2.4vh, 26px); font-size: clamp(15px, 2vh, 19px); line-height: 1.55; color: var(--on-dark-muted); }
+/* Secondary hero action: quiet outline, no icon (review: "Explore services has too much emphasis") */
+.hero__ghost { display: inline-flex; align-items: center; height: calc(clamp(38px, 4.6vh, 46px) + 5px); padding: 0 20px; border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, .2); color: rgba(255, 255, 255, .82); font-size: clamp(13px, 1.5vh, 15px); font-weight: 500;
+  transition: border-color .2s ease, color .2s ease, background .2s ease; }
+.hero__ghost:hover { border-color: rgba(255, 255, 255, .45); color: #fff; background: rgba(255, 255, 255, .04); }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: clamp(18px, 3.4vh, 36px); }
+
+
+/* Bottom rail: three feature cards */
+.hero__rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); margin-top: clamp(14px, 3vh, 36px); }
+.feature-card { position: relative; overflow: hidden; height: clamp(104px, 16vh, 180px); border-radius: 16px;
+  border: 1px solid var(--dark-line); display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(12px, 2vh, 20px); color: #fff;
+  transition: transform .25s ease, border-color .25s ease; }
+.feature-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.feature-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 7, 13, .92) 0%, rgba(5, 7, 13, .55) 55%, rgba(5, 7, 13, .15) 100%); }
+.feature-card:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .45); }
+.feature-card:hover > img { transform: scale(1.05); }
+.feature-card__caption { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.feature-card__kicker { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #9cc3ff; }
+.feature-card__title { margin-top: 4px; font-size: clamp(14px, 1.9vh, 18px); font-weight: 600; line-height: 1.25; }
+.feature-card__go { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: #fff; color: var(--blue); transition: translate .2s ease; }
+.feature-card__go svg { width: 14px; height: 14px; }
+.feature-card:hover .feature-card__go { translate: 3px 0; }
+
+/* Load motion */
+.hero::before { animation: hero-fade 1.2s ease both; }
+.hero__title  { animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) .2s both; }
+.hero__lede   { animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) .35s both; }
+.hero__actions{ animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) .5s both; }
+.feature-card { animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) both; }
+.feature-card:nth-child(1) { animation-delay: .9s; } .feature-card:nth-child(2) { animation-delay: 1s; } .feature-card:nth-child(3) { animation-delay: 1.1s; }
+.nav { animation: nav-drop .8s cubic-bezier(.22, 1, .36, 1) .1s both; }
+@keyframes hero-fade { from { opacity: 0; } }
+@keyframes hero-rise { from { opacity: 0; translate: 0 24px; } }
+@keyframes nav-drop { from { opacity: 0; translate: -50% -20px; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .hero__title, .hero__lede, .hero__actions, .feature-card, .nav { animation: none; }
+}
+</style>
+
+<nav class="nav" aria-label="Main">
+  <a class="nav__logo" href="#top"><img src="assets/logo.png" alt="Adamas Tech Consulting"></a>
+  <div class="nav__links">
+    <button class="nav__item" type="button">About Us<img src="assets/chevron-nav.svg" alt=""></button>
+    <button class="nav__item" type="button">Services<img src="assets/chevron-nav.svg" alt=""></button>
+    <button class="nav__item" type="button">Solutions<img src="assets/chevron-nav.svg" alt=""></button>
+    <a class="nav__item" href="#case-studies">Case Studies</a>
+    <button class="nav__item" type="button">Insights<img src="assets/chevron-nav.svg" alt=""></button>
+  </div>
+  <button class="nav__item nav__locale" type="button">🇮🇳 India<img src="assets/chevron-nav.svg" alt=""></button>
+  <a class="cta cta--light cta--plain" href="#contact"><span class="cta__in">Talk to an expert</span></a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero__grid container">
+    <div class="hero__copy">
+      <h1 class="hero__title">Powering Enterprise Excellence With Cloud, SAP &amp; AI</h1>
+      <p class="hero__lede">Accelerating digital sovereignty, automated e-invoicing compliance, and mission-critical cloud modernisation for governments and top enterprises across India.</p>
+      <div class="hero__actions">
+        <a class="cta cta--end" href="#contact"><span class="cta__in">Book a consultation<span class="cta__ico"><svg><use href="#pix"/></svg></span></span></a>
+        <a class="hero__ghost" href="#services">Explore services</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__rail container">
+    <a class="feature-card" href="#contact">
+      <img src="assets/hero-house-of-lords.png" alt="House of Lords — Westminster at dusk">
+      <div class="feature-card__caption">
+        <div><p class="feature-card__kicker">Event · 26 November 2026</p><p class="feature-card__title">Join us at the House of Lords, London</p></div>
+        <span class="feature-card__go" aria-hidden="true"><svg><use href="#pix"/></svg></span>
+      </div>
+    </a>
+    <a class="feature-card" href="#solutions">
+      <img src="assets/hero-arivoo.png" alt="Arivoo — Student on a university campus">
+      <div class="feature-card__caption">
+        <div><p class="feature-card__kicker">Solutions</p><p class="feature-card__title">Arivoo runs universities, schools and learning programmes</p></div>
+        <span class="feature-card__go" aria-hidden="true"><svg><use href="#pix"/></svg></span>
+      </div>
+    </a>
+    <a class="feature-card" href="#case-studies">
+      <img src="assets/hero-sap-treasury.png" alt="SAP Treasury — Finance analytics workspace">
+      <div class="feature-card__caption">
+        <div><p class="feature-card__kicker">Case study</p><p class="feature-card__title">How SAP Treasury improved cash forecasting by 30%</p></div>
+        <span class="feature-card__go" aria-hidden="true"><svg><use href="#pix"/></svg></span>
+      </div>
+    </a>
+  </div>
+</header>
+
+<script>
+(() => {
+  // Nav: hide while scrolling down, show again on scroll up (and always near the top).
+  const nav = document.querySelector('.nav');
+  if (!nav) return;
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    nav.classList.toggle('is-hidden', y > 160 && y > last + 2);
+    if (y < last - 2 || y <= 160) nav.classList.remove('is-hidden');
+    last = y;
+  }, { passive: true });
+})();
+</script>
+
+<!-- Fold 02 · Latest stories · Figma 9294:19
+     Changes from Figma (agreed in review, option B):
+     - Carousel arrows replaced by a grid: one featured story on the left, three compact stories stacked on the right.
+     - "View all stories" removed (Figma review).
+     - Every card is fully clickable, carries a type label, and shares the hero cards' hover.
+     - Empty space under the fold trimmed (equal top/bottom padding).
+     Design language v2: light fold, centred header, .card story cards, 12px image corners,
+     "Read …" cues as .cta--soft (spans: the whole card is the link), "View all stories" as a centred .cta under the grid.
+     The fold content fills --fold-inner; the featured photo absorbs the spare height so the fold never spills.
+     Side stories are the three articles that used to be fold 11 (removed in review; file kept in sections/_removed/). Article pages do not exist yet, so the cards link to "#". -->
+<style>
+.stories__inner { height: var(--fold-inner); display: flex; flex-direction: column; gap: clamp(14px, 3vh, 32px); }
+.stories__head { flex: none; }
+.stories__grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: clamp(16px, 1.7vw, 24px); }
+.stories__foot { flex: none; display: flex; justify-content: center; }
+
+/* Shared card behaviour (matches hero cards: lift + photo zoom). */
+.story { display: flex; min-height: 0; overflow: hidden; color: inherit; transition: transform .25s ease, box-shadow .25s ease; }
+.story:hover { transform: translateY(-4px); box-shadow: 0 4px 16px rgba(255, 255, 255, .16), 0 20px 40px -4px rgba(16, 40, 90, .12), 0 2px 6px -1px rgba(0, 0, 0, .12); }
+.story__media { position: relative; overflow: hidden; flex: none; border-radius: 12px; }
+.story__media img { position: absolute; max-width: none; transition: transform .6s cubic-bezier(.22, 1, .36, 1); transform-origin: center; }
+.story:hover .story__media img { transform: scale(1.05); }
+.story__meta { font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: .02em; color: var(--blue); }
+.story__meta span { color: var(--ink-muted); font-weight: 500; }
+.story__headline { font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); transition: color .2s ease; }
+.story:hover .story__headline { color: var(--blue); }
+.story:hover .cta__ico svg { translate: 2px 0; }
+
+/* Featured (left): photo on top (inset, 12px corners), copy below. The photo takes the spare height. */
+.story--feature { flex-direction: column; padding: clamp(6px, 1vh, 10px); }
+.story--feature .story__media { flex: 1 1 0; min-height: 60px; }
+.story__crop { position: absolute; inset: 0; }
+.story--feature .story__copy { flex: none; padding: clamp(10px, 2vh, 22px) clamp(10px, 1.2vw, 18px) clamp(6px, 1.2vh, 12px); display: flex; flex-direction: column; align-items: flex-start; gap: clamp(5px, 1.1vh, 12px); }
+.story--feature .story__meta { font-size: clamp(12px, 1.5vh, 15px); }
+.story--feature .story__headline { font-size: clamp(19px, 2.7vh, 28px); }
+.story__summary { font-size: clamp(13px, 1.63vh, 17px); line-height: 1.4; color: var(--ink-muted); }
+.story--feature .cta { margin-top: clamp(2px, .6vh, 8px); }
+
+/* Compact (right): square thumbnail + copy, three stacked. */
+.stories__side { min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.7vh, 18px); }
+.story--compact { align-items: center; gap: clamp(14px, 1.4vw, 20px); padding: clamp(6px, 1vh, 10px); }
+/* Thumbnail stays square; its size follows the card (and so the screen) height. */
+.story--compact .story__media { height: 100%; max-height: calc(var(--fold-inner) * .22); aspect-ratio: 1 / 1; }
+.story--compact .story__copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(4px, .9vh, 10px); padding-right: 10px; }
+.story--compact .story__meta { font-size: clamp(11px, 1.25vh, 13px); }
+.story--compact .story__headline { font-size: clamp(15px, 1.82vh, 19px); }
+.story--compact .cta--soft .cta__in { height: clamp(28px, 3.4vh, 36px); font-size: clamp(12px, 1.4vh, 14px); }
+</style>
+
+<section class="stories fold" id="stories" data-figma="9294:19">
+  <div class="stories__inner container">
+    <div class="stories__head sec-head sec-head--left">
+      <h2 class="sec-title">Latest Insights, Success Stories<br>and What’s Next</h2>
+      <p class="sec-sub">Explore our latest news, client success stories, industry insights and<br>upcoming events shaping enterprise digital future.</p>
+    </div>
+
+    <div class="stories__grid">
+      <a class="story story--feature card" href="#stories">
+        <div class="story__media">
+          <div class="story__crop"><img class="hd" src="assets/ai-office-building.jpg" alt="Modern technology office building at dusk"></div>
+        </div>
+        <div class="story__copy">
+          <p class="story__meta">COMPANY NEWS <span>· 28 OCTOBER 2026</span></p>
+          <h3 class="story__headline">Adamas accelerates enterprise transformation with AI-driven solutions</h3>
+          <p class="story__summary">Discover how Adamas Tech Consulting is helping enterprises build resilient cloud foundations, modernise core systems, and make more confident business decisions.</p>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read full story</span></span>
+        </div>
+      </a>
+
+      <div class="stories__side">
+        <a class="story story--compact card" href="#">
+          <div class="story__media">
+            <img class="hd" src="assets/ai-data-illustration.jpg" alt="Enterprise data illustration">
+          </div>
+          <div class="story__copy">
+            <p class="story__meta">INSIGHT <span>· DATA INTELLIGENCE</span></p>
+            <h3 class="story__headline">Turning trusted enterprise data into sharper business decisions</h3>
+            <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read more</span></span>
+          </div>
+        </a>
+        <a class="story story--compact card" href="#">
+          <div class="story__media">
+            <img class="hd" src="assets/ai-lock-illustration.jpg" alt="Digital security lock illustration">
+          </div>
+          <div class="story__copy">
+            <p class="story__meta">INSIGHT <span>· DIGITAL RESILIENCE</span></p>
+            <h3 class="story__headline">Modernising critical systems with security built in</h3>
+            <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read more</span></span>
+          </div>
+        </a>
+        <a class="story story--compact card" href="#">
+          <div class="story__media"><img class="hd" src="assets/ai-ai-core.jpg" alt="Glowing AI chip illustration"></div>
+          <div class="story__copy">
+            <p class="story__meta">POINT OF VIEW <span>· ENTERPRISE AI</span></p>
+            <h3 class="story__headline">Responsible AI starts with the right operating model</h3>
+            <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read more</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fold 03 · Partners and certifications · Figma 9294:20
+     Review: restored to the original Figma layout (title left, paragraph right, one logo strip) — the v2 tile
+     layout was rolled back. The redesign-era version is kept at scratchpad/03-partners-v2-tiles.html. -->
+<style>
+.partners { background: #fff; }
+.partners__inner { display: flex; flex-direction: column; gap: clamp(32px, 6.2vh, 65px); }
+.partners__intro { display: grid; grid-template-columns: 680fr 520fr; align-items: start; gap: 90px; min-height: 110px; line-height: 1.3; }
+.partners__titles { min-width: 0; display: flex; flex-direction: column; gap: 14px; font-weight: 600; }
+.partners__kicker { font-size: 22px; color: var(--c-blue); }
+.partners__title { font-size: 30px; font-weight: 600; line-height: 1.3; color: var(--c-text); }
+.partners__lede { min-width: 0; font-size: 18px; color: #687786; }
+.partners__logos { position: relative; width: 100%; aspect-ratio: 1310 / 110; overflow: hidden; }
+.partners__logos img { position: absolute; max-width: none; width: 119.62%; height: 13230.91%; left: -9.92%; top: -2040.91%; }
+</style>
+
+<section class="partners fold" id="partners" data-figma="9294:20">
+  <div class="partners__inner container">
+    <div class="partners__intro">
+      <div class="partners__titles">
+        <h2 class="partners__title">Trusted Partners &amp; Certified Excellence</h2>
+      </div>
+      <p class="partners__lede">Adamas Tech Consulting collaborates with industry-leading partners and holds key certifications, ensuring top-tier solutions and expertise for every project.</p>
+    </div>
+    <div class="partners__logos"><img src="assets/figma-atlas.png" alt="AWS Partner Network, Cloudera, SAP Partner Open Ecosystem, Google Developers Agency Program"></div>
+  </div>
+</section>
+
+<!-- Fold 04 · Technology services · Figma 9294:22
+     Redesigned in review from a reference screenshot (tabbed "product panel"), in this page's design language:
+     - 4 service tabs across the top (icon, name, one-line summary) on a thin track; active tab is blue with a progress bar.
+     - Review 2: less boxy — no outer frame or tab boxes; description sits under the heading; floating rounded card.
+     - Below: copy on the left (headline, paragraph, 2×2 features, outline CTA), a live UI mock on the right
+       over a soft blue/cyan gradient — sharp HTML, no images.
+     - Tabs auto-advance every 5s (progress bar); hovering pauses, clicking stops autoplay. Reduced-motion: no autoplay.
+     Design language v2: dark fold (rounded near-black panel), centred header, blue active tab, .cta buttons,
+       dark-blue glowing visual area; the white UI mock floats in it. The fold fills --fold-inner and the panel takes the rest.
+     Copy for Digital Transformation, Data & AI and SAP is DRAFT (only Cloud had copy in Figma). Numbers in the UI mocks are illustrative. -->
+<style>
+/* Dark fold (design language v2): white / grey type, blue active tab, glowing dark-blue visual area.
+   The UI mock stays white: it depicts a product screen. */
+.services { --svc-line: #e3ebf3; --svc-ink: #0d1b3a; --svc-muted: #687786; --svc-accent: #5aa2ff; }
+.svc { height: var(--fold-inner); display: flex; flex-direction: column; gap: clamp(12px, 2.2vh, 28px); }
+
+.svc__head { flex: none; position: relative; padding-bottom: clamp(14px, 3vh, 36px); }
+/* Separates the intro from the tabs: a hairline that fades out at both ends. */
+.svc__head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, rgba(90,162,255,0) 0%, rgba(90,162,255,.38) 22%, rgba(91,203,242,.38) 78%, rgba(91,203,242,0) 100%); }
+
+.svc__frame { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: clamp(12px, 2.4vh, 30px); }
+
+.svc__tabs { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 36px); }
+.svc__tab { position: relative; text-align: left; border: 0; background: transparent; padding: 0 0 clamp(10px, 1.8vh, 20px);
+  display: flex; flex-direction: column; gap: clamp(3px, .7vh, 8px); color: #fff; opacity: .72; transition: opacity .25s ease; }
+.svc__tab:hover, .svc__tab[aria-selected="true"] { opacity: 1; }
+.svc__glyph { width: clamp(24px, 3.4vh, 36px); height: clamp(24px, 3.4vh, 36px); margin-bottom: clamp(2px, .6vh, 8px); }
+.svc__glyph .g1, .svc__glyph .g2 { fill: rgba(255,255,255,.2); transition: fill .3s ease; }
+.svc__tab[aria-selected="true"] .g1 { fill: var(--svc-accent); }
+.svc__tab[aria-selected="true"] .g2 { fill: #5bcbf2; }
+.svc__tab-name { font-size: clamp(16px, 2.2vh, 23px); font-weight: 600; line-height: 1.2; color: #fff; transition: color .25s ease; }
+.svc__tab[aria-selected="true"] .svc__tab-name { color: var(--svc-accent); }
+.svc__tab-sub { font-size: clamp(12px, 1.55vh, 16px); line-height: 1.35; color: var(--on-dark-muted); }
+.svc__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: rgba(255,255,255,.12); overflow: hidden; } /* thin track under every tab */
+.svc__bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #2f7bf0, #5bcbf2); }
+.svc__tab[aria-selected="true"] .svc__bar i { width: var(--p, 100%); }
+
+/* Panel: copy left, glowing visual right; it takes the remaining fold height. */
+.svc__panel { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 3vw, 56px); align-items: stretch; }
+.svc__panel[hidden] { display: none; }
+.svc__panel:not([hidden]) .svc__copy, .svc__panel:not([hidden]) .svc__mock { animation: svc-in .5s cubic-bezier(.22, 1, .36, 1) both; }
+.svc__panel:not([hidden]) .svc__mock { animation-delay: .08s; }
+@keyframes svc-in { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+
+.svc__copy { min-height: 0; padding: clamp(4px, 1.4vh, 20px) 0 2px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: clamp(8px, 1.7vh, 20px); }
+.svc__h { font-size: clamp(24px, 3.8vh, 42px); font-weight: 600; line-height: 1.15; letter-spacing: -.015em; color: #fff; }
+.svc__p { max-width: 540px; font-size: clamp(13px, 1.75vh, 18px); line-height: 1.5; color: var(--on-dark-muted); }
+.svc__features { list-style: none; margin: clamp(0px, .5vh, 6px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.4vh, 16px) 28px; width: 100%; }
+.svc__features li { display: flex; align-items: center; gap: 10px; font-size: clamp(13px, 1.7vh, 17px); font-weight: 500; color: rgba(255,255,255,.9); }
+.svc__features svg { flex: none; width: 22px; height: 22px; stroke: #7db8ff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.svc__copy .cta { margin-top: clamp(4px, 1.4vh, 16px); }
+
+/* Visual: dark-blue glowing area with the white product mock floating in it. */
+.svc__visual { position: relative; overflow: hidden; border-radius: 24px; border: 1px solid rgba(110,170,255,.16);
+  background:
+    radial-gradient(60% 55% at 80% 8%, rgba(46,124,246,.55), transparent 70%),
+    radial-gradient(55% 60% at 6% 100%, rgba(91,203,242,.32), transparent 70%),
+    radial-gradient(40% 40% at 50% 55%, rgba(18,102,223,.25), transparent 75%),
+    #0b1226;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 60px rgba(18,102,223,.18); }
+/* Floating card: rounded on all sides, inset from the glow area's edges. */
+.svc__mock { position: absolute; inset: clamp(12px, 3vh, 40px) clamp(20px, 3vw, 52px) clamp(12px, 3vh, 40px) clamp(28px, 5vw, 80px);
+  background: #fff; border-radius: 20px; padding: clamp(14px, 2.6vh, 32px) clamp(18px, 2.2vw, 34px);
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255,255,255,.4), 0 0 50px rgba(46,124,246,.35);
+  display: flex; flex-direction: column; gap: clamp(6px, 1.3vh, 14px); font-size: clamp(13px, 1.6vh, 15px); color: var(--svc-ink); }
+.svc__mock .m__rule { display: none; } /* fewer lines = less boxy */
+
+/* Mock UI parts */
+.m__top { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.m__label { font-size: clamp(12px, 1.5vh, 14px); color: var(--c-blue); font-weight: 500; }
+.m__big { font-size: clamp(22px, 3.3vh, 34px); font-weight: 600; letter-spacing: -.01em; line-height: 1.15; color: var(--svc-ink); }
+.m__meta { font-size: clamp(12px, 1.5vh, 14px); color: var(--svc-muted); white-space: nowrap; }
+.m__rule { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--svc-muted); }
+.m__rule::before, .m__rule::after { content: ""; flex: 1; height: 1px; background: var(--svc-line); }
+.m__progress { height: 8px; border-radius: 99px; background: #edf2f8; overflow: hidden; }
+.m__progress i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--c-blue), #5bcbf2); }
+.m__row { display: flex; align-items: center; gap: 12px; padding: clamp(5px, 1.1vh, 12px) 2px; }
+/* Short screens: the mock is decoration, so drop its 4th sample row rather than cut its button. */
+@media (max-height: 860px) { .m__list .m__row:nth-child(4) { display: none; } }
+.m__row + .m__row { border-top: 1px solid var(--svc-line); }
+.m__row b { font-weight: 500; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--svc-ink); }
+.m__row svg { flex: none; width: 20px; height: 20px; stroke: var(--c-blue); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.m__tag { flex: none; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; }
+.m__tag--ok { background: #e6f6ee; color: #137a48; }
+.m__tag--run { background: #fff3e0; color: #a35c00; }
+.m__tag--wait { background: #eef2f7; color: #5b6b7e; }
+.m__btn { margin-top: auto; border: 0; border-radius: 999px; padding: clamp(9px, 1.5vh, 15px); text-align: center;
+  font-size: clamp(13px, 1.7vh, 16px); font-weight: 600; color: #fff; background: linear-gradient(90deg, var(--c-blue), #3f8df0); }
+.m__chart { width: 100%; flex: 0 1 auto; min-height: 40px; height: clamp(60px, 13vh, 140px); }
+.m__stat { display: flex; gap: 10px; }
+.m__stat div { flex: 1; background: #f3f7fd; border-radius: 14px; padding: clamp(7px, 1.2vh, 12px) 14px; }
+.m__stat small { display: block; font-size: 12px; color: var(--svc-muted); }
+.m__stat strong { font-size: clamp(16px, 2.2vh, 22px); font-weight: 600; color: var(--svc-ink); }
+.m__stat strong.m__up { color: #137a48; }
+
+@media (prefers-reduced-motion: reduce) {
+  .svc__panel:not([hidden]) .svc__copy, .svc__panel:not([hidden]) .svc__mock { animation: none; }
+}
+</style>
+
+<!-- Small stroke icon set, referenced with <use>. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .5-7.97A6 6 0 0 0 6.1 9.5 4.25 4.25 0 0 0 7 18Z"/><path d="M12 15v-5m-2.2 2.2L12 10l2.2 2.2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 3 8.2 7 10 4-1.8 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 15.5h6"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="5" rx="1.5"/><rect x="15" y="15" width="6" height="5" rx="1.5"/><path d="M9 6.5h4a2 2 0 0 1 2 2v6.5"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.5 2.5M15.2 15.2l2.5 2.5M6.3 17.7l2.5-2.5M15.2 8.8l2.5-2.5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.7-2.7-3-6-3"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
+</svg>
+
+<section class="services fold is-dark" id="services" data-figma="9294:22">
+  <div class="svc container">
+    <div class="svc__head sec-head">
+      <h2 class="sec-title">Transforming Enterprise Capabilities Through Technology</h2>
+      <p class="sec-sub">Cloud, SAP, digital and AI capabilities designed for complex operations across India’s institutions and fast-growing business groups.</p>
+    </div>
+
+    <div class="svc__frame">
+      <div class="svc__tabs" role="tablist" aria-label="Service areas">
+        <button class="svc__tab" type="button" role="tab" id="svc-tab-cloud" aria-controls="svc-panel-cloud" aria-selected="true">
+          <svg class="svc__glyph" viewBox="0 0 38 38" aria-hidden="true"><rect class="g1" x="4" y="4" width="13" height="30" rx="6.5"/><circle class="g2" cx="27" cy="12" r="8"/></svg>
+          <span class="svc__tab-name">Cloud Services</span>
+          <span class="svc__tab-sub">Secure, scalable foundations on AWS</span>
+          <span class="svc__bar"><i></i></span>
+        </button>
+        <button class="svc__tab" type="button" role="tab" id="svc-tab-digital" aria-controls="svc-panel-digital" aria-selected="false" tabindex="-1">
+          <svg class="svc__glyph" viewBox="0 0 38 38" aria-hidden="true"><rect class="g1" x="4" y="4" width="13" height="30" rx="6.5"/><rect class="g2" x="21" y="15" width="13" height="19" rx="6.5"/></svg>
+          <span class="svc__tab-name">Digital Transformation</span>
+          <span class="svc__tab-sub">Modern processes, end to end</span>
+          <span class="svc__bar"><i></i></span>
+        </button>
+        <button class="svc__tab" type="button" role="tab" id="svc-tab-data" aria-controls="svc-panel-data" aria-selected="false" tabindex="-1">
+          <svg class="svc__glyph" viewBox="0 0 38 38" aria-hidden="true"><rect class="g1" x="4" y="14" width="13" height="20" rx="6.5"/><rect class="g2" x="21" y="4" width="13" height="30" rx="6.5"/></svg>
+          <span class="svc__tab-name">Data &amp; AI Services</span>
+          <span class="svc__tab-sub">Turn trusted data into decisions</span>
+          <span class="svc__bar"><i></i></span>
+        </button>
+        <button class="svc__tab" type="button" role="tab" id="svc-tab-sap" aria-controls="svc-panel-sap" aria-selected="false" tabindex="-1">
+          <svg class="svc__glyph" viewBox="0 0 38 38" aria-hidden="true"><rect class="g1" x="4" y="4" width="13" height="13" rx="4"/><rect class="g2" x="21" y="4" width="13" height="13" rx="4"/><rect class="g2" x="4" y="21" width="13" height="13" rx="4"/><rect class="g1" x="21" y="21" width="13" height="13" rx="4"/></svg>
+          <span class="svc__tab-name">SAP &amp; Enterprise</span>
+          <span class="svc__tab-sub">Run SAP with confidence</span>
+          <span class="svc__bar"><i></i></span>
+        </button>
+      </div>
+
+      <!-- Cloud -->
+      <div class="svc__panel" id="svc-panel-cloud" role="tabpanel" aria-labelledby="svc-tab-cloud">
+        <div class="svc__copy">
+          <h3 class="svc__h">Modern cloud foundations that scale with you</h3>
+          <p class="svc__p">Adamas Tech Consulting helps enterprises, institutions, and public-sector organisations design modern cloud foundations, optimise operations, and apply AI on AWS for measurable business outcomes.</p>
+          <ul class="svc__features">
+            <li><svg><use href="#i-cloud"/></svg>Migration &amp; Modernisation</li>
+            <li><svg><use href="#i-shield"/></svg>DevOps &amp; SecOps</li>
+            <li><svg><use href="#i-gear"/></svg>Managed Services &amp; AIOps</li>
+            <li><svg><use href="#i-compass"/></svg>Cloud Advisory &amp; Consultation</li>
+          </ul>
+          <a class="cta" href="#services"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Explore More</span></a>
+        </div>
+        <div class="svc__visual" aria-hidden="true">
+          <div class="svc__mock">
+            <div class="m__top"><div><p class="m__label">Migration wave 2</p><p class="m__big">72% complete</p></div><p class="m__meta">AWS · Mumbai region</p></div>
+            <div class="m__progress"><i style="width:72%"></i></div>
+            <p class="m__rule">Workloads</p>
+            <div class="m__list">
+              <div class="m__row"><svg><use href="#i-grid"/></svg><b>SAP ERP</b><span class="m__tag m__tag--ok">Migrated</span></div>
+              <div class="m__row"><svg><use href="#i-window"/></svg><b>Student portal</b><span class="m__tag m__tag--ok">Migrated</span></div>
+              <div class="m__row"><svg><use href="#i-db"/></svg><b>Data warehouse</b><span class="m__tag m__tag--run">In progress</span></div>
+              <div class="m__row"><svg><use href="#i-doc"/></svg><b>Legacy CRM</b><span class="m__tag m__tag--wait">Planned</span></div>
+            </div>
+            <span class="m__btn">View migration plan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Digital transformation -->
+      <div class="svc__panel" id="svc-panel-digital" role="tabpanel" aria-labelledby="svc-tab-digital" hidden>
+        <div class="svc__copy">
+          <h3 class="svc__h">Digitise the processes that run your business</h3>
+          <p class="svc__p">From automated e-invoicing compliance to connected workflows and modern portals, we redesign how work moves across finance, operations and citizen services.</p>
+          <ul class="svc__features">
+            <li><svg><use href="#i-doc"/></svg>E-invoicing compliance</li>
+            <li><svg><use href="#i-flow"/></svg>Process automation</li>
+            <li><svg><use href="#i-window"/></svg>Portals &amp; apps</li>
+            <li><svg><use href="#i-bolt"/></svg>Power Platform solutions</li>
+          </ul>
+          <a class="cta" href="#services"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Explore More</span></a>
+        </div>
+        <div class="svc__visual" aria-hidden="true">
+          <div class="svc__mock">
+            <div class="m__top"><div><p class="m__label">E-invoices today</p><p class="m__big">1,248</p></div><p class="m__meta">Auto-filed to IRP</p></div>
+            <p class="m__rule">Latest invoices</p>
+            <div class="m__list">
+              <div class="m__row"><svg><use href="#i-doc"/></svg><b>INV-24081 · ₹4,82,000</b><span class="m__tag m__tag--ok">IRN generated</span></div>
+              <div class="m__row"><svg><use href="#i-doc"/></svg><b>INV-24082 · ₹1,16,500</b><span class="m__tag m__tag--ok">IRN generated</span></div>
+              <div class="m__row"><svg><use href="#i-doc"/></svg><b>INV-24083 · ₹9,70,250</b><span class="m__tag m__tag--run">Validating</span></div>
+              <div class="m__row"><svg><use href="#i-doc"/></svg><b>INV-24084 · ₹62,300</b><span class="m__tag m__tag--wait">Queued</span></div>
+            </div>
+            <span class="m__btn">Submit batch to IRP</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Data & AI -->
+      <div class="svc__panel" id="svc-panel-data" role="tabpanel" aria-labelledby="svc-tab-data" hidden>
+        <div class="svc__copy">
+          <h3 class="svc__h">Turn trusted data into sharper decisions</h3>
+          <p class="svc__p">Build a governed data estate, then apply analytics and AI where it creates measurable value — from cash forecasting to video analytics.</p>
+          <ul class="svc__features">
+            <li><svg><use href="#i-db"/></svg>Data platforms &amp; governance</li>
+            <li><svg><use href="#i-chart"/></svg>BI &amp; dashboards</li>
+            <li><svg><use href="#i-spark"/></svg>AI &amp; agentic workflows</li>
+            <li><svg><use href="#i-eye"/></svg>Video analytics</li>
+          </ul>
+          <a class="cta" href="#services"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Explore More</span></a>
+        </div>
+        <div class="svc__visual" aria-hidden="true">
+          <div class="svc__mock">
+            <div class="m__top"><div><p class="m__label">Cash forecast · next 12 weeks</p><p class="m__big">₹38.4 Cr</p></div><p class="m__meta">Updated 5 min ago</p></div>
+            <svg class="m__chart" viewBox="0 0 300 120" preserveAspectRatio="none">
+              <defs><linearGradient id="svc-area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1263dc" stop-opacity=".25"/><stop offset="1" stop-color="#1263dc" stop-opacity="0"/></linearGradient></defs>
+              <g fill="#e6eef9"><rect x="8" y="70" width="14" height="50" rx="3"/><rect x="45" y="58" width="14" height="62" rx="3"/><rect x="82" y="76" width="14" height="44" rx="3"/><rect x="119" y="50" width="14" height="70" rx="3"/><rect x="156" y="62" width="14" height="58" rx="3"/><rect x="193" y="40" width="14" height="80" rx="3"/><rect x="230" y="46" width="14" height="74" rx="3"/><rect x="267" y="28" width="14" height="92" rx="3"/></g>
+              <path d="M15 72 L52 60 L89 70 L126 48 L163 56 L200 36 L237 40 L274 22 L274 120 L15 120Z" fill="url(#svc-area)"/>
+              <path d="M15 72 L52 60 L89 70 L126 48 L163 56 L200 36 L237 40 L274 22" fill="none" stroke="#1263dc" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="274" cy="22" r="5" fill="#fff" stroke="#1263dc" stroke-width="2.5"/>
+            </svg>
+            <div class="m__stat">
+              <div><small>Forecast accuracy</small><strong class="m__up">+30%</strong></div>
+              <div><small>Data sources</small><strong>14</strong></div>
+            </div>
+            <span class="m__btn">Ask AIR-MIND</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SAP -->
+      <div class="svc__panel" id="svc-panel-sap" role="tabpanel" aria-labelledby="svc-tab-sap" hidden>
+        <div class="svc__copy">
+          <h3 class="svc__h">SAP that powers finance, treasury and operations</h3>
+          <p class="svc__p">Implementation, migration to S/4HANA and managed support for SAP landscapes, with deep expertise in finance and treasury.</p>
+          <ul class="svc__features">
+            <li><svg><use href="#i-grid"/></svg>S/4HANA migration</li>
+            <li><svg><use href="#i-coins"/></svg>SAP Treasury &amp; Finance</li>
+            <li><svg><use href="#i-cloud"/></svg>SAP on AWS</li>
+            <li><svg><use href="#i-headset"/></svg>Application managed services</li>
+          </ul>
+          <a class="cta" href="#services"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Explore More</span></a>
+        </div>
+        <div class="svc__visual" aria-hidden="true">
+          <div class="svc__mock">
+            <div class="m__top"><div><p class="m__label">S/4HANA readiness</p><p class="m__big">84%</p></div><p class="m__meta">Go-live in 6 weeks</p></div>
+            <div class="m__progress"><i style="width:84%"></i></div>
+            <p class="m__rule">Modules</p>
+            <div class="m__list">
+              <div class="m__row"><svg><use href="#i-coins"/></svg><b>Finance (FI/CO)</b><span class="m__tag m__tag--ok">Ready</span></div>
+              <div class="m__row"><svg><use href="#i-chart"/></svg><b>Treasury</b><span class="m__tag m__tag--ok">Ready</span></div>
+              <div class="m__row"><svg><use href="#i-flow"/></svg><b>Procurement</b><span class="m__tag m__tag--run">Testing</span></div>
+              <div class="m__row"><svg><use href="#i-gear"/></svg><b>Cut-over</b><span class="m__tag m__tag--wait">Planned</span></div>
+            </div>
+            <span class="m__btn">Book readiness assessment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('services');
+  if (!root) return;
+  const tabs = [...root.querySelectorAll('.svc__tab')];
+  const frame = root.querySelector('.svc__frame');
+  const DURATION = 5000; // bar fills in 5s, then the next tab opens
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = 0, start = performance.now(), paused = false, stopped = reduce, pausedAt = 0;
+
+  const select = (i, focus) => {
+    current = i;
+    tabs.forEach((t, j) => {
+      const on = j === i;
+      t.setAttribute('aria-selected', on);
+      t.tabIndex = on ? 0 : -1;
+      t.style.setProperty('--p', on && !stopped ? '0%' : '100%');
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (focus) tabs[i].focus();
+    start = performance.now();
+  };
+
+  // Autoplay: progress bar fills, then the next tab opens. Hover pauses; any click/key stops it.
+  const tick = (now) => {
+    if (!stopped) {
+      if (!paused) {
+        const p = Math.min(1, (now - start) / DURATION);
+        tabs[current].style.setProperty('--p', (p * 100).toFixed(2) + '%');
+        if (p >= 1) select((current + 1) % tabs.length);
+      }
+      requestAnimationFrame(tick);
+    }
+  };
+  const stop = () => { stopped = true; tabs[current].style.setProperty('--p', '100%'); };
+
+  frame.addEventListener('mouseenter', () => { paused = true; pausedAt = performance.now(); });
+  frame.addEventListener('mouseleave', () => { if (paused) { start += performance.now() - pausedAt; paused = false; } });
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => { stop(); select(i); });
+    tab.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault(); stop(); select((i + d + tabs.length) % tabs.length, true);
+    });
+  });
+
+  select(0);
+  // Start autoplay only once the fold is on screen.
+  new IntersectionObserver((entries, obs) => {
+    if (entries[0].isIntersecting) { start = performance.now(); requestAnimationFrame(tick); obs.disconnect(); }
+  }, { threshold: 0.4 }).observe(root);
+})();
+</script>
+
+<!-- Fold 05 · Products and solutions · Figma 9294:23
+     Design language v2: light fold, centred header, three white .card product cards with the photo inset
+     on top (12px corners) and title / tagline / modules / "Visit site" (.cta--soft) below.
+     Figma 9393:26 update: new heading, 3D glass illustrations (398×256 photo slot), no "All solutions" button.
+     Photo height is capped by viewport height so the fold fits one screen. -->
+<style>
+.solutions__inner { display: flex; flex-direction: column; align-items: center; } .solutions__inner > .sec-head { align-self: stretch; } /* header left-aligned (review) */
+.solutions__inner { gap: clamp(18px, 4vh, 48px); }
+
+.solutions__cards { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.7vw, 24px); align-items: stretch; }
+.solutions__card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: clamp(6px, 1vh, 10px); color: var(--ink);
+  transition: transform .25s ease, box-shadow .25s ease; }
+.solutions__card:hover { transform: translateY(-4px); box-shadow: 0 4px 16px rgba(255, 255, 255, .16), 0 20px 40px -4px rgba(16, 40, 90, .12), 0 2px 6px -1px rgba(0, 0, 0, .12); }
+.solutions__photo { position: relative; width: 100%; aspect-ratio: 398 / 256; max-height: clamp(130px, 32vh, 340px); overflow: hidden; border-radius: 12px; }
+/* Wide illustrations: keep the Figma crop (Arivoo shifted left of centre, AIR-MIND toward the panels on the right). */
+.solutions__card--arivoo .solutions__photo img { object-position: 30% 50%; }
+.solutions__card--airmind .solutions__photo img { object-position: 82% 50%; }
+.solutions__photo img { transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.solutions__card:hover .solutions__photo img { transform: scale(1.05); }
+.solutions__desc { flex: 1; padding: clamp(10px, 2vh, 22px) clamp(8px, 1vw, 14px) clamp(4px, .8vh, 8px); display: flex; flex-direction: column; align-items: flex-start; gap: clamp(4px, .9vh, 10px); line-height: 1.3; }
+.solutions__name { font-size: clamp(20px, 2.9vh, 30px); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.solutions__tagline { font-size: clamp(14px, 1.63vh, 17px); font-weight: 400; color: var(--ink-muted); }
+.solutions__modules { font-size: clamp(12px, 1.34vh, 14px); font-weight: 500; color: var(--blue); }
+.solutions__desc .cta { margin-top: auto; padding-top: clamp(4px, 1vh, 10px); }
+.solutions__desc .cta--soft .cta__in { height: clamp(30px, 3.6vh, 36px); font-size: clamp(12px, 1.45vh, 14px); }
+.solutions__card:hover .cta__ico svg { translate: 2px 0; }
+</style>
+
+<section class="solutions fold" id="solutions" data-figma="9294:23">
+  <div class="solutions__inner container">
+    <div class="sec-head">
+      <h2 class="sec-title">Built Solutions for Complex<br>Business Needs</h2>
+      <p class="sec-sub">Focused platforms and accelerators designed around practical operational needs.</p>
+    </div>
+
+    <div class="solutions__cards">
+      <a class="solutions__card solutions__card--arivoo card" href="#solutions">
+        <div class="solutions__photo"><img class="hd" src="assets/fig-solutions-arivoo.jpg" alt="Arivoo — connected glass modules around a central education hub"></div>
+        <div class="solutions__desc">
+          <h3 class="solutions__name">Arivoo</h3>
+          <p class="solutions__tagline">Intelligent Education Ecosystem</p>
+          <p class="solutions__modules">School ERP · Campus LMS · Campus ERP</p>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+        </div>
+      </a>
+      <a class="solutions__card solutions__card--aeye card" href="#solutions">
+        <div class="solutions__photo"><img class="hd" src="assets/fig-solutions-aeye.jpg" alt="A-EYE — video feeds flowing into an analytics screen"></div>
+        <div class="solutions__desc">
+          <h3 class="solutions__name">A-EYE</h3>
+          <p class="solutions__tagline">AI-driven video analytics</p>
+          <p class="solutions__modules">Intelligent surveillance</p>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+        </div>
+      </a>
+      <a class="solutions__card solutions__card--airmind card" href="#solutions">
+        <div class="solutions__photo"><img class="hd" src="assets/fig-solutions-airmind.jpg" alt="AIR-MIND — glass panels showing business charts"></div>
+        <div class="solutions__desc">
+          <h3 class="solutions__name">AIR-MIND</h3>
+          <p class="solutions__tagline">AI-native business intelligence</p>
+          <p class="solutions__modules">Intelligent business insights</p>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Fold 06 · Client outcomes · Figma 9294:24 (updated to 9393:72)
+     Design language v2: dark rounded panel (is-dark). The section heading is the featured case's two-tone headline
+     (muted grey + bold white); the featured card shows the 30% stat on the glass-panels illustration, with two
+     dark-glass .card-dark side cards overlapping it; links use the shared .cta--soft button. -->
+<style>
+/* One fold = one screen: the title scales with viewport height (same clamp as .sec-title, 2 lines), and the
+   card row takes whatever height is left in --fold-inner (capped at the Figma 590px). */
+.outcomes {
+  --o-title: clamp(28px, 4.65vh, 52px); /* Figma 9393:72: ~37px at 800 tall */
+  --o-gap: clamp(16px, 3.4vh, 40px);
+  --o-head: calc(2 * 1.08 * var(--o-title) + 4px);
+  --o-h: clamp(300px, calc(var(--fold-inner) - var(--o-head) - var(--o-gap)), 590px);
+}
+.outcomes__title { font-size: var(--o-title); font-weight: 500; color: #b4b4b6; }
+.outcomes__title strong { font-weight: 700; color: #fff; }
+.outcomes__inner { display: flex; flex-direction: column; gap: var(--o-gap); }
+
+/* Figma (1419 wide): featured card spans cols 1–2 (970 + 110 = 1080); the side column spans
+   cols 2–3 (110 + 339), so it overlaps the featured image by 110/1419 of the width, offset 40px
+   from the top. Columns are proportional so the overlap scales with the container. */
+.outcomes__grid { display: grid; grid-template-columns: minmax(0, 970fr) minmax(0, 110fr) minmax(0, 339fr); align-items: start; }
+
+.outcomes__feature {
+  grid-column: 1 / 3; grid-row: 1; position: relative; height: var(--o-h); padding: clamp(24px, 3.8vh, 44px);
+  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(10px, 2.3vh, 24px);
+  justify-content: center; border-radius: 22px; overflow: hidden; background: #05060c; color: #fff; line-height: 1.3;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px rgba(0, 0, 0, .35);
+}
+/* Glass-panels illustration fills the card (cover); a light left scrim keeps the stat readable. */
+.outcomes__photo { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.outcomes__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+.outcomes__feature::after { content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(90deg, rgba(5, 6, 12, .55) 0%, rgba(5, 6, 12, .15) 40%, transparent 70%); }
+.outcomes__feature > :not(.outcomes__photo) { position: relative; z-index: 1; }
+/* Stat sits in the vertical middle of the card (Figma), the CTA pinned to the bottom-left. */
+.outcomes__stat { max-width: 400px; margin-top: auto; display: flex; flex-direction: column; gap: clamp(2px, .6vh, 6px); }
+.outcomes__stat-value { font-size: clamp(48px, 10vh, 96px); font-weight: 500; line-height: 1.05; padding-bottom: .04em; letter-spacing: -.03em; color: #fff; }
+.outcomes__stat-label { font-size: clamp(13px, 1.9vh, 16px); font-weight: 400; color: rgba(226, 232, 240, .6); }
+.outcomes__feature .cta { margin-top: auto; }
+
+.outcomes__side { grid-column: 2 / 4; grid-row: 1; z-index: 2; margin-top: clamp(16px, 3.8vh, 40px); display: flex; flex-direction: column; gap: clamp(10px, 1.9vh, 20px); line-height: 1.3; }
+/* Dark glass so the cards read over the photo. More specific than base.css's old light-card outline rule. */
+.outcomes .outcomes__card.card-dark {
+  min-height: min(245px, calc((var(--o-h) - 3.8vh - 1.9vh) / 2)); padding: clamp(16px, 2.6vh, 28px);
+  background: rgba(20, 26, 40, .72); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  border-color: rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 48px rgba(0, 0, 0, .4);
+  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(6px, 1.3vh, 14px); overflow: hidden;
+  transition: transform .2s ease, border-color .2s ease;
+}
+.outcomes .outcomes__card.card-dark:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .4); }
+.outcomes__card-kicker { font-size: clamp(12px, 1.35vh, 14px); font-weight: 600; letter-spacing: .04em; color: #7fb6ff; }
+.outcomes__card-title { font-size: clamp(16px, 2vh, 21px); font-weight: 600; color: #fff; }
+.outcomes__card-text { font-size: clamp(13px, 1.55vh, 16px); font-weight: 400; color: var(--on-dark-muted); }
+.outcomes__card .cta { margin-top: auto; }
+.outcomes .cta--soft .cta__in { height: clamp(32px, 4.2vh, 38px); }
+</style>
+
+<section class="outcomes fold is-dark" id="case-studies" data-figma="9294:24">
+  <div class="outcomes__inner container">
+    <div class="sec-head">
+      <h2 class="sec-title outcomes__title">From fragmented cash positions to a<br><strong>clear, connected forecast.</strong></h2>
+    </div>
+
+    <div class="outcomes__grid">
+      <article class="outcomes__feature">
+        <div class="outcomes__photo" aria-hidden="true"><img src="assets/fig-outcomes-glass.jpg" alt=""></div>
+        <div class="outcomes__stat">
+          <p class="outcomes__stat-value">30%</p>
+          <p class="outcomes__stat-label">Improvement in cash forecasting</p>
+        </div>
+        <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read Case Study</span></a>
+      </article>
+
+      <div class="outcomes__side">
+        <article class="outcomes__card card-dark">
+          <p class="outcomes__card-kicker">CLOUD MODERNISATION</p>
+          <h3 class="outcomes__card-title">Building a resilient foundation for mission-critical operations.</h3>
+          <p class="outcomes__card-text">A secure cloud architecture designed for agility, continuity, and scale.</p>
+          <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read Case Study</span></a>
+        </article>
+        <article class="outcomes__card card-dark">
+          <p class="outcomes__card-kicker">EDUCATION TECHNOLOGY</p>
+          <h3 class="outcomes__card-title">Connecting the entire learning journey through Arivoo.</h3>
+          <p class="outcomes__card-text">One digital ecosystem for institutions and seamless student experiences.</p>
+          <a class="cta cta--soft" href="#solutions"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit Arivoo</span></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fold 07 · Industries · Figma 9294:25
+     Redesigned in review from a reference screenshot, in this page's design language:
+     - Left card: letter-spaced "ALL INDUSTRIES" label, 12 industries on a thin vertical track; the selected one gets a
+       blue track segment, a pixel-arrow icon and blue text.
+     - Right card: big heading + intro, then two cards — the selected industry (wide, with a line illustration around its
+       icon) and a peek at the next industry (narrow, fading title). Clicking/arrow keys swap both.
+     - No small chip above the heading: those labels were removed everywhere in review.
+     - Design language v2: nav card, panel and both industry cards are shared .card surfaces (gradient border + layered shadow).
+     One-line industry copy is DRAFT (Figma only had Healthcare and Financial Services text). -->
+<style>
+.industries { --ind-line: #e8edf4; --ind-muted: #5b6678; }
+.ind {
+  display: grid; grid-template-columns: minmax(0, 335fr) minmax(0, 1046fr); gap: clamp(20px, 2.4vw, 36px);
+  height: min(760px, var(--fold-inner)); align-items: stretch;
+}
+/* Both halves are shared .card surfaces (white, gradient border, layered shadow); big panels get a 24px radius. */
+.industries .ind__nav.card, .industries .ind__panel.card { min-height: 0; overflow: hidden; border-radius: 24px; }
+
+/* Left: industry list on a track */
+.ind__nav { display: flex; flex-direction: column; padding: clamp(20px, 3.4vh, 40px) clamp(20px, 2.2vw, 36px); }
+.ind__label { font-size: clamp(12px, 1.45vh, 15px); font-weight: 500; letter-spacing: .2em; color: var(--c-text); }
+.ind__list { list-style: none; margin: clamp(14px, 3vh, 36px) 0 0; padding: 0; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid var(--ind-line); }
+.ind__item { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; text-align: left;
+  padding: clamp(2px, .5vh, 6px) 0 clamp(2px, .5vh, 6px) clamp(16px, 1.6vw, 24px);
+  font-size: clamp(14px, 1.75vh, 18px); font-weight: 500; color: #3a4558; transition: color .2s ease; }
+.ind__item::before { content: ""; position: absolute; left: -1px; top: -4px; bottom: -4px; width: 2px; border-radius: 2px;
+  background: var(--c-blue); transform: scaleY(0); transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.ind__item:hover { color: var(--c-blue); }
+.ind__item[aria-pressed="true"] { color: var(--c-blue); }
+.ind__item[aria-pressed="true"]::before { transform: scaleY(1); }
+.ind__pix { width: 0; height: 16px; flex: none; overflow: hidden; transition: width .25s ease; }
+.ind__item[aria-pressed="true"] .ind__pix { width: 16px; }
+.ind__item:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 2px; border-radius: 6px; }
+
+/* Right: heading + two cards */
+.industries .ind__panel { display: flex; flex-direction: column; padding: clamp(22px, 4vh, 48px) clamp(24px, 2.6vw, 40px); }
+.ind__title { font-size: clamp(36px, 6.2vh, 72px); font-weight: 600; line-height: 1.1; letter-spacing: -.025em; color: var(--c-text); }
+.ind__lede { max-width: 760px; margin-top: clamp(10px, 2.2vh, 26px); font-size: clamp(15px, 2.05vh, 22px); line-height: 1.45; color: var(--ind-muted); }
+.ind__cards { flex: 1; min-height: 0; margin-top: clamp(16px, 4vh, 56px); display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(14px, 1.6vw, 24px); }
+.ind__card { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: 16px;
+  padding: clamp(16px, 3vh, 34px) clamp(18px, 1.8vw, 30px); display: flex; flex-direction: column; color: inherit;
+  transition: transform .25s ease, box-shadow .25s ease; }
+.ind__card:hover { transform: translateY(-3px); box-shadow: 0 4px 16px rgba(255, 255, 255, .16), 0 20px 40px -4px rgba(18, 60, 140, .14), 0 2px 6px -1px rgba(0, 0, 0, .12); }
+.ind__card-title { position: relative; z-index: 1; font-size: clamp(24px, 3.9vh, 42px); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; color: var(--c-blue); }
+.ind__card--peek .ind__card-title { font-size: clamp(20px, 3.3vh, 34px); overflow-wrap: anywhere; background: linear-gradient(90deg, var(--c-blue) 35%, rgba(18, 99, 220, .25)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ind__card-text { position: relative; z-index: 1; margin-top: auto; max-width: 340px; font-size: clamp(14px, 1.95vh, 20px); line-height: 1.45; color: #3a4558; }
+.ind__go { position: relative; z-index: 1; margin-top: clamp(10px, 2vh, 24px); width: clamp(40px, 5.6vh, 60px); height: clamp(40px, 5.6vh, 60px); flex: none;
+  display: grid; place-items: center; border-radius: 12px; background: #fff;
+  box-shadow: inset 0 0 0 1px #e3ebf3, 0 6px 16px rgba(16, 40, 90, .08); transition: box-shadow .2s ease, transform .2s ease; }
+.ind__card:hover .ind__go { box-shadow: inset 0 0 0 1px var(--c-blue), 0 8px 20px rgba(18, 99, 220, .18); transform: translateX(3px); }
+.ind__go svg { width: 18px; height: 18px; }
+/* Illustration lives in the right half; the text keeps to the left half so they never touch. */
+.ind__art { position: absolute; right: 3%; top: 50%; translate: 0 -38%; width: min(46%, 62vh * .5); max-width: 300px; aspect-ratio: 1; pointer-events: none; }
+.ind__card--main .ind__card-text { max-width: 48%; }
+.ind__art .icon { color: #9fb4d6; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.ind__swap { animation: ind-in .45s cubic-bezier(.22, 1, .36, 1) both; }
+.ind__card--peek.ind__swap { animation-delay: .06s; }
+@keyframes ind-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .ind__swap { animation: none; } }
+</style>
+
+<!-- Icons: pixel arrow + one stroke icon per industry -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ind-pix" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="ind-healthcare" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/><path d="M7.5 12h2.3l1.4-2.4 2 4.6 1.4-2.2h2"/></symbol>
+    <symbol id="ind-finance" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.7-2.7-3-6-3"/></symbol>
+    <symbol id="ind-retail" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol>
+    <symbol id="ind-education" viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11v4.2c0 1.6 2.5 3.3 5.5 3.3s5.5-1.7 5.5-3.3V11M21.5 9v5"/></symbol>
+    <symbol id="ind-technology" viewBox="0 0 24 24"><path d="M10 18h4M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.4 10.9V16h6.8v-2.1A6 6 0 0 0 12 3Z"/><path d="M17.5 6.5H21M17.5 10.5H21M19 6.5v4"/></symbol>
+    <symbol id="ind-manufacturing" viewBox="0 0 24 24"><path d="M3 20V10.5l5 3v-3l5 3V6h4.5v14H3Z"/><path d="M7 17h2M11.5 17h2"/></symbol>
+    <symbol id="ind-government" viewBox="0 0 24 24"><path d="M3.5 9h17L12 4 3.5 9Z"/><path d="M6 9v8M10 9v8M14 9v8M18 9v8M3.5 20h17"/></symbol>
+    <symbol id="ind-energy" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></symbol>
+    <symbol id="ind-legal" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7 2.5 13h5L5 7ZM19 7l-2.5 6h5L19 7Z"/></symbol>
+    <symbol id="ind-software" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5M13 5l-2 14"/></symbol>
+    <symbol id="ind-marketing" viewBox="0 0 24 24"><path d="M4 10v4h3l8 4.5V5.5L7 10H4Z"/><path d="M18.5 9a4 4 0 0 1 0 6M7 14l1 5h2.5l-1-5"/></symbol>
+    <symbol id="ind-startups" viewBox="0 0 24 24"><path d="M14.5 3.5c3 0 6 3 6 6-1.8 4-5.6 7.2-8 8.3l-5.3-5.3c1.1-2.4 4.3-6.2 7.3-9Z"/><circle cx="15" cy="9" r="1.6"/><path d="M8.5 15.5 4 20M6 13l-2.5.5L3 16M11 18l-.5 2.5L8 21"/></symbol>
+  </g>
+</svg>
+
+<section class="industries fold" id="industries" data-figma="9294:25">
+  <div class="ind container">
+    <nav class="ind__nav card" aria-label="All industries">
+      <p class="ind__label">ALL INDUSTRIES</p>
+      <ul class="ind__list">
+        <li><button class="ind__item" type="button" aria-pressed="true"><svg class="ind__pix"><use href="#ind-pix"/></svg>Healthcare</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Financial Services</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Retail</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Education</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Technology</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Manufacturing</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Government</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Energy</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Legal (Law Firms)</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Software Development</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Marketing Agencies</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Startups</button></li>
+      </ul>
+    </nav>
+
+    <div class="ind__panel card">
+      <h2 class="ind__title">Industry Growth</h2>
+      <p class="ind__lede">We deliver smart technology solutions that help businesses improve efficiency, simplify operations, and grow faster.</p>
+      <div class="ind__cards" aria-live="polite">
+        <a class="ind__card card ind__card--main" href="#industries">
+          <h3 class="ind__card-title" data-f="title">Healthcare</h3>
+          <svg class="ind__art" viewBox="0 0 240 240" aria-hidden="true">
+            <g fill="none" stroke="#1263dc">
+              <circle cx="120" cy="120" r="112" stroke-opacity=".18" stroke-dasharray="2 5"/>
+              <circle cx="120" cy="120" r="96" stroke-opacity=".35"/>
+              <path d="M120 44 179 72 194 136 153 187H87L46 136 61 72Z" stroke-opacity=".14" fill="#fff"/>
+              <path d="M0 150H46M194 150H240M190 0V240" stroke-opacity=".16"/>
+            </g>
+            <circle cx="186" cy="34" r="3" fill="#1263dc" fill-opacity=".35"/>
+            <circle cx="44" cy="150" r="3.5" fill="#fff" stroke="#1263dc" stroke-opacity=".35"/>
+            <use class="icon" href="#ind-healthcare" data-f="icon" x="92" y="92" width="56" height="56"/>
+          </svg>
+          <p class="ind__card-text" data-f="text">Patient-centred platforms and connected systems that enable better healthcare outcomes.</p>
+          <span class="ind__go" aria-hidden="true"><svg><use href="#ind-pix" style="color:var(--c-blue)"/></svg></span>
+        </a>
+        <a class="ind__card card ind__card--peek" href="#industries">
+          <h3 class="ind__card-title" data-f="title">Financial Services</h3>
+          <p class="ind__card-text" data-f="text">Secure, resilient platforms for banking, lending and insurance.</p>
+          <span class="ind__go" aria-hidden="true"><svg><use href="#ind-pix" style="color:var(--c-blue)"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const root = document.getElementById('industries');
+  if (!root) return;
+  // Draft one-liners (Figma only had copy for Healthcare and Financial Services).
+  const DATA = [
+    ['Healthcare', 'healthcare', 'Patient-centred platforms and connected systems that enable better healthcare outcomes.'],
+    ['Financial Services', 'finance', 'Secure, resilient platforms for banking, lending and insurance.'],
+    ['Retail', 'retail', 'Unified commerce, inventory and customer data in one view.'],
+    ['Education', 'education', 'Arivoo runs universities, schools and learning programmes end to end.'],
+    ['Technology', 'technology', 'Your path to ISO 27001 and SOC 2 compliance.'],
+    ['Manufacturing', 'manufacturing', 'Connected plants, predictive maintenance and secure operations.'],
+    ['Government', 'government', 'Sovereign cloud and e-governance services citizens can trust.'],
+    ['Energy', 'energy', 'Asset tracking and analytics for resilient energy operations.'],
+    ['Legal (Law Firms)', 'legal', 'Confidential document workflows and secure client data.'],
+    ['Software Development', 'software', 'DevSecOps pipelines that ship faster and safer.'],
+    ['Marketing Agencies', 'marketing', 'Data, automation and AI that scale your client work.'],
+    ['Startups', 'startups', 'From MVP to scale on a cloud foundation built to grow.'],
+  ];
+  const items = [...root.querySelectorAll('.ind__item')];
+  const main = root.querySelector('.ind__card--main');
+  const peek = root.querySelector('.ind__card--peek');
+
+  const fill = (card, d) => {
+    card.querySelector('[data-f="title"]').textContent = d[0];
+    card.querySelector('[data-f="text"]').textContent = d[2];
+    const icon = card.querySelector('[data-f="icon"]');
+    if (icon) icon.setAttribute('href', '#ind-' + d[1]);
+    card.setAttribute('aria-label', 'Explore ' + d[0]);
+    card.classList.remove('ind__swap'); void card.offsetWidth; card.classList.add('ind__swap');
+  };
+  const select = (i, focus) => {
+    items.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+    fill(main, DATA[i]);
+    fill(peek, DATA[(i + 1) % DATA.length]);
+    if (focus) items[i].focus();
+  };
+  items.forEach((b, i) => {
+    b.addEventListener('click', () => select(i));
+    b.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault(); select((i + d + items.length) % items.length, true);
+    });
+  });
+  // The peek card opens the next industry.
+  peek.addEventListener('click', (e) => {
+    e.preventDefault();
+    const i = items.findIndex((b) => b.getAttribute('aria-pressed') === 'true');
+    select((i + 1) % items.length);
+  });
+})();
+</script>
+
+<!-- Fold 08 · About Adamas · Figma 9294:21 (updated to 9397:2226)
+     Light fold: a very light grey rounded panel inset like the dark panels (same inset/radius), two columns —
+     copy left (dark title, grey body, shared .cta), team photo right with rounded corners and a soft shadow.
+     The three highlights are light blue-tinted pills with blue icons. -->
+<style>
+.about::before { content: ""; position: absolute; inset: var(--panel-inset); z-index: -1; border-radius: var(--panel-radius); background: #f5f6f8; }
+.about__inner { display: grid; grid-template-columns: minmax(0, 660fr) minmax(0, 594fr); align-items: center; gap: clamp(32px, 6vw, 110px); }
+.about__copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(12px, 2.2vh, 24px); }
+.about__title { font-size: clamp(32px, 5.4vh, 60px); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; color: #14243d; }
+.about__text { font-size: clamp(15px, 1.95vh, 19px); line-height: 1.55; color: var(--ink-muted); }
+.about__copy .cta { margin-top: clamp(2px, .8vh, 10px); }
+.about__traits { list-style: none; margin: clamp(4px, 1.4vh, 16px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.about__trait { display: inline-flex; align-items: center; gap: 10px; padding: clamp(7px, 1vh, 10px) 16px clamp(7px, 1vh, 10px) 10px; border-radius: 999px;
+  font-size: clamp(13px, 1.55vh, 15px); font-weight: 600; color: #14243d; white-space: nowrap;
+  background: #edf3fb; box-shadow: inset 0 0 0 1px #d6e4f7; }
+.about__trait svg { width: 18px; height: 18px; flex: none; color: var(--blue); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* Photo keeps its 594:529 ratio; on short screens it narrows so its height fits the fold. */
+.about__media { position: relative; justify-self: end; width: min(100%, calc(var(--fold-inner) * 594 / 529)); aspect-ratio: 594 / 529; border-radius: 20px; overflow: hidden;
+  box-shadow: 0 2px 6px rgba(16, 40, 90, .06), 0 24px 56px -8px rgba(16, 40, 90, .16); }
+</style>
+
+<section class="about fold" id="about" data-figma="9294:21">
+  <div class="about__inner container">
+    <div class="about__copy">
+      <h2 class="about__title">Technology That Moves<br>Businesses Forward</h2>
+      <p class="about__text">Adamas Tech Consulting brings together enterprise technology expertise, strategic thinking, and implementation capabilities to help organisations solve complex business challenges and build future-ready operations.</p>
+      <p class="about__text">We connect business ambition with practical implementation across cloud, SAP, AI, data and digital platforms—supporting Indian enterprises and institutions through our engineering and technology delivery capability.</p>
+      <a class="cta" href="#about"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Discover Adamas</span></a>
+      <ul class="about__traits">
+        <li class="about__trait"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>Global delivery</li>
+        <li class="about__trait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 12 12 21 3 12Z"/><path d="M12 8v8M8 12h8"/></svg>Smarter outcomes</li>
+        <li class="about__trait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>Quality focused</li>
+      </ul>
+    </div>
+    <div class="about__media"><img class="hd" src="assets/ai-team-laptop.jpg" alt="Team collaborating around a laptop"></div>
+  </div>
+</section>
+
+<!-- Fold 09 · The Adamas difference · Figma 9397:2160 (modelled on bdemerson.com "Why Us")
+     Dark fold (.is-dark panel from base.css). A large rounded photo banner carries the heading at its lower-left;
+     six dark glass reason cards sit below it in a 3×2 grid. One fold = one screen: the banner takes whatever
+     height the cards leave inside --fold-inner, so it grows and shrinks with the viewport. -->
+<style>
+.diff { --d-gap: clamp(12px, 2vh, 18px); }
+.diff__inner { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: var(--d-gap); }
+
+/* Banner: Figma 1296×412, radius 24, photo cover + two shades (left → right, then bottom). */
+.diff__banner {
+  position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; border-radius: 24px;
+  background: #0b1226; display: flex; flex-direction: column; justify-content: flex-end;
+  padding: clamp(20px, 4vh, 44px) clamp(16px, 1.2vw, 24px) clamp(24px, 5.4vh, 48px);
+}
+.diff__banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.diff__banner::before, .diff__banner::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.diff__banner::before { background: linear-gradient(90deg, rgba(5, 7, 13, .92) 0%, rgba(5, 7, 13, .55) 55%, rgba(5, 7, 13, .15) 100%); }
+.diff__banner::after { background: linear-gradient(180deg, rgba(5, 7, 13, 0) 35%, rgba(5, 7, 13, .85) 100%); }
+.diff__copy { position: relative; z-index: 2; display: flex; flex-direction: column; gap: clamp(8px, 1.75vh, 16px); }
+.diff__title { font-size: clamp(34px, 6.75vh, 64px); font-weight: 600; line-height: 1.11; letter-spacing: -.03em; color: #fff; padding-bottom: .04em; }
+.diff__sub { max-width: 800px; font-size: clamp(14px, 2.25vh, 20px); line-height: 1.5; color: rgba(226, 232, 240, .72); }
+
+/* Reasons: 3×2 dark glass cards (Figma 421×120, radius 16, padding 26/28). */
+.diff__grid { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vh, 16px); }
+.diff__card {
+  display: flex; flex-direction: column; gap: clamp(6px, 1.25vh, 10px);
+  padding: clamp(16px, 3.25vh, 28px) clamp(18px, 2vw, 28px) clamp(18px, 3.5vh, 30px);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)), #0b0f19;
+  border: 1px solid rgba(255, 255, 255, .09); border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.diff__card:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .35);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 14px 30px -10px rgba(0, 0, 0, .6); }
+.diff__card-title { font-size: clamp(16px, 2.625vh, 22px); font-weight: 600; line-height: 1.29; letter-spacing: -.015em; color: #fff; }
+.diff__card-text { font-size: clamp(13px, 1.875vh, 16px); line-height: 1.53; color: rgba(226, 232, 240, .66); }
+</style>
+
+<section class="diff fold is-dark" id="why-adamas" data-figma="9294:26">
+  <div class="diff__inner container">
+    <div class="diff__banner">
+      <img src="assets/ai-cloud-office.jpg" alt="">
+      <div class="diff__copy">
+        <h2 class="diff__title">Why Organisations Choose Adamas</h2>
+        <p class="diff__sub">Senior practitioners across cloud, SAP, data and AI — accountable from strategy to delivery.</p>
+      </div>
+    </div>
+
+    <div class="diff__grid">
+      <article class="diff__card">
+        <h3 class="diff__card-title">Enterprise technology expertise</h3>
+        <p class="diff__card-text">Practical capabilities across complex enterprise technology environments.</p>
+      </article>
+      <article class="diff__card">
+        <h3 class="diff__card-title">End-to-end transformation</h3>
+        <p class="diff__card-text">Connecting strategy to delivery and ongoing business outcomes.</p>
+      </article>
+      <article class="diff__card">
+        <h3 class="diff__card-title">Cloud, SAP and AI expertise</h3>
+        <p class="diff__card-text">Cross-functional teams ready to build resilient enterprise foundations.</p>
+      </article>
+      <article class="diff__card">
+        <h3 class="diff__card-title">Strategic consulting</h3>
+        <p class="diff__card-text">Technology decisions grounded in business priorities and measurable outcomes.</p>
+      </article>
+      <article class="diff__card">
+        <h3 class="diff__card-title">Quality-focused delivery</h3>
+        <p class="diff__card-text">Structured delivery with consistent execution quality.</p>
+      </article>
+      <article class="diff__card">
+        <h3 class="diff__card-title">International presence</h3>
+        <p class="diff__card-text">On-the-ground expertise supported by a globally connected delivery model.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Fold 11 · Technology excellence · Figma 9396:26 (modelled on Microsoft Copilot "How it works")
+     Light fold: big left-aligned heading; left = accordion of the four strengths (one open at a time, 3px blue bar
+     on the open item); right = large light panel (#F4F6FA, radius 24). The panel is empty in Figma: here it shows the
+     open item's 3D icon (white background multiplied onto the panel), crossfading when the open item changes. -->
+<style>
+.excel {
+  background: #fff;
+  --x-title: clamp(32px, 6.5vh, 60px);
+  --x-gap: clamp(20px, 5.5vh, 48px);
+  --x-panel: min(65vh, var(--fold-inner) - 1.2 * var(--x-title) - var(--x-gap));
+}
+.excel__title { font-size: var(--x-title); font-weight: 600; line-height: 1.15; letter-spacing: -.027em; color: var(--ink); padding-bottom: .04em; }
+.excel__row { margin-top: var(--x-gap); display: grid; grid-template-columns: minmax(0, 560fr) minmax(0, 664fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+
+/* Accordion (Figma 560 wide; closed item 80 tall, title 22px; open body 17px/27) */
+.excel__acc { min-width: 0; }
+.excel__item { position: relative; border-bottom: 1px solid #e5e7eb; }
+.excel__item::before { content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: 3px; border-radius: 2px; background: var(--blue);
+  opacity: 0; transform: scaleY(.4); transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1); }
+.excel__item.is-open::before { opacity: 1; transform: none; }
+.excel__h { margin: 0; }
+.excel__btn {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; border: 0; background: none; text-align: left;
+  padding: clamp(16px, 3vh, 26px) 12px clamp(16px, 3vh, 26px) 35px;
+  font: 600 clamp(18px, 2.75vh, 24px)/1.25 var(--font); letter-spacing: -.014em; color: var(--ink);
+  transition: padding .35s cubic-bezier(.22, 1, .36, 1), color .2s ease;
+}
+.excel__btn:hover { color: var(--blue); }
+.excel__btn:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 6px; }
+.excel__item.is-open .excel__btn { padding-bottom: clamp(10px, 2.25vh, 18px); }
+.excel__chev { width: 20px; height: 20px; flex: none; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.excel__item.is-open .excel__chev { transform: rotate(180deg); }
+/* Smooth height: 0fr → 1fr grid row */
+.excel__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s cubic-bezier(.22, 1, .36, 1); }
+.excel__item.is-open .excel__panel { grid-template-rows: 1fr; }
+.excel__panel-in { min-height: 0; overflow: hidden; }
+.excel__body { padding: 0 12px clamp(18px, 3.75vh, 30px) 35px; font-size: clamp(14px, 2.125vh, 17px); line-height: 1.6; color: var(--ink-muted);
+  opacity: 0; transition: opacity .3s ease; }
+.excel__item.is-open .excel__body { opacity: 1; transition-delay: .1s; }
+
+/* Visual panel (Figma 664×520, #F4F6FA, radius 24) */
+.excel__stage { position: relative; height: var(--x-panel); border-radius: 24px; background: #f4f6fa; overflow: hidden; }
+.excel__vis {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 2vh, 20px);
+  opacity: 0; transform: scale(.96); transition: opacity .45s ease, transform .6s cubic-bezier(.22, 1, .36, 1); pointer-events: none;
+}
+.excel__vis.is-active { opacity: 1; transform: none; }
+.excel__vis > img { width: auto; height: 68%; max-width: 80%; object-fit: contain; mix-blend-mode: multiply; }
+.excel__vis--quality > img { height: 56%; }
+/* ISO / CMMI strip: crop from the shared atlas (same crop as before); base.css multiplies its white away. */
+.excel__media--certs { position: relative; overflow: hidden; width: min(60%, 340px); aspect-ratio: 266 / 68; }
+.excel__media--certs img { position: absolute; max-width: none; }
+@media (prefers-reduced-motion: reduce) {
+  .excel__panel, .excel__vis, .excel__chev, .excel__item::before, .excel__body, .excel__btn { transition: none; }
+}
+</style>
+
+<section class="excel fold" id="excellence" data-figma="9294:29">
+  <div class="container">
+    <h2 class="excel__title">Develop Innovations That Propel Your Business</h2>
+    <div class="excel__row">
+      <div class="excel__acc" data-excel-acc>
+        <div class="excel__item is-open">
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-1" aria-expanded="true" aria-controls="excel-pan-1" data-vis="1">Customised Solutions<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="excel__panel" id="excel-pan-1" role="region" aria-labelledby="excel-btn-1"><div class="excel__panel-in"><p class="excel__body">A client-centric approach that emphasises collaboration, understanding goals, and creating customised solutions for growth.</p></div></div>
+        </div>
+        <div class="excel__item">
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-2" aria-expanded="false" aria-controls="excel-pan-2" data-vis="2">Proven Expertise<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="excel__panel" id="excel-pan-2" role="region" aria-labelledby="excel-btn-2" inert><div class="excel__panel-in"><p class="excel__body">Extensive implementation experience, delivering tailored solutions that drive measurable results.</p></div></div>
+        </div>
+        <div class="excel__item">
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-3" aria-expanded="false" aria-controls="excel-pan-3" data-vis="3">Certified Quality<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="excel__panel" id="excel-pan-3" role="region" aria-labelledby="excel-btn-3" inert><div class="excel__panel-in"><p class="excel__body">ISO 9001, ISO 27001 certified, and CMMI Level 3, ensuring high standards of quality, security and compliance.</p></div></div>
+        </div>
+        <div class="excel__item">
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-4" aria-expanded="false" aria-controls="excel-pan-4" data-vis="4">Comprehensive Services<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <div class="excel__panel" id="excel-pan-4" role="region" aria-labelledby="excel-btn-4" inert><div class="excel__panel-in"><p class="excel__body">Offering full-cycle support from consultation to deployment, ensuring seamless integration and long-term success.</p></div></div>
+        </div>
+      </div>
+
+      <div class="excel__stage">
+        <div class="excel__vis is-active" data-vis="1"><img src="assets/ai-icon-customised.jpg" alt="Customised solutions illustration"></div>
+        <div class="excel__vis" data-vis="2" aria-hidden="true"><img src="assets/ai-icon-expertise.jpg" alt="Proven expertise illustration"></div>
+        <div class="excel__vis excel__vis--quality" data-vis="3" aria-hidden="true">
+          <img src="assets/ai-icon-quality.jpg" alt="Certified quality illustration">
+          <div class="excel__media--certs"><img src="assets/figma-atlas.png" alt="ISO 9001, ISO 27001 and CMMI Level 3 certification marks" style="height:21402.94%;left:-310.15%;top:-16654.41%;width:589.1%"></div>
+        </div>
+        <div class="excel__vis" data-vis="4" aria-hidden="true"><img src="assets/ai-icon-services.jpg" alt="Comprehensive services illustration"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var acc = document.querySelector('[data-excel-acc]');
+  if (!acc) return;
+  var btns = acc.querySelectorAll('.excel__btn');
+  var vis = document.querySelectorAll('.excel__stage .excel__vis');
+  function open(btn) {
+    btns.forEach(function (b) {
+      var on = b === btn, item = b.closest('.excel__item'), pan = document.getElementById(b.getAttribute('aria-controls'));
+      b.setAttribute('aria-expanded', on ? 'true' : 'false');
+      item.classList.toggle('is-open', on);
+      if (on) pan.removeAttribute('inert'); else pan.setAttribute('inert', '');
+    });
+    vis.forEach(function (v) {
+      var on = v.getAttribute('data-vis') === btn.getAttribute('data-vis');
+      v.classList.toggle('is-active', on);
+      if (on) v.removeAttribute('aria-hidden'); else v.setAttribute('aria-hidden', 'true');
+    });
+  }
+  btns.forEach(function (b, i) {
+    b.addEventListener('click', function () { open(b); });
+    b.addEventListener('keydown', function (e) {
+      var k = e.key, n = btns.length, j = null;
+      if (k === 'ArrowDown') j = (i + 1) % n; else if (k === 'ArrowUp') j = (i - 1 + n) % n;
+      else if (k === 'Home') j = 0; else if (k === 'End') j = n - 1;
+      if (j !== null) { e.preventDefault(); btns[j].focus(); }
+    });
+  });
+})();
+</script>
+
+<!-- Fold 12 · Global presence · Figma 9294:30 · design language v2 (dark panel) -->
+<style>
+/* Design language v2: dark panel fold, centred header, the pale dotted world map filtered into a
+   dark map, HTML city pins styled for dark, office cards as .card-dark (Bengaluru HQ highlighted).
+   One fold = one screen. The container is a flex column limited to the fold's inner height;
+   the map row absorbs the squeeze: it starts at the full-width map height and shrinks, and the
+   map inside is as wide as that row's height allows (aspect kept, so the map keeps its shape). */
+.presence { container-type: inline-size; }
+.presence > .container { flex: 0 1 auto; min-height: 0; max-height: calc(var(--fold-inner) - 1px); display: flex; flex-direction: column; } /* -1px: sub-pixel headroom */
+.presence > .container > * { flex-shrink: 0; }
+.presence > .container > .presence__stage {
+  flex: 0 1 calc(min(var(--page-max), 100cqw - 2 * var(--page-gutter)) * 635 / 1419); min-height: 0;
+  margin-top: clamp(14px, 2.6vh, 32px); container-type: size;
+}
+.presence__map {
+  position: relative; overflow: hidden; margin-inline: auto; width: min(100cqw, 100cqh * 1419 / 635); aspect-ratio: 1419 / 635;
+  border-radius: 20px; background: #070b14; box-shadow: inset 0 0 0 1px var(--dark-line);
+}
+/* Pale-blue map → dark map: invert, rotate hue back to blue, then tune. */
+.presence__map img.hd { filter: invert(1) hue-rotate(180deg) saturate(1.6) brightness(.9) contrast(1.15); }
+/* Soft vignette so the map edges melt into the panel. */
+.presence__map::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(120% 120% at 50% 45%, transparent 55%, rgba(5, 7, 13, .55) 100%); box-shadow: inset 0 0 0 1px var(--dark-line); }
+/* City pins: real HTML on top of the HD map. Positions are % of the map box. */
+.presence__pin { position: absolute; z-index: 1; left: var(--x); top: var(--y); width: 0; height: 0; }
+.presence__pin::before { content: ""; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 3px var(--blue), 0 0 16px 5px rgba(18, 102, 223, .6); }
+.presence__pin span { position: absolute; left: 50%; bottom: 13px; transform: translateX(-50%); white-space: nowrap;
+  padding: 4px 10px; border-radius: 999px; background: rgba(12, 18, 32, .82); color: #fff; border: 1px solid rgba(110, 170, 255, .35);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-size: clamp(11px, 1.3vh, 14px); font-weight: 600; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); }
+.presence__pin--hq::before { box-shadow: 0 0 0 3px #f28c28, 0 0 18px 6px rgba(242, 140, 40, .55); }
+.presence__pin--hq span { background: #f28c28; border-color: #f8b26a; color: #fff; }
+.presence__pin--below span { bottom: auto; top: 13px; }
+
+.presence__offices { margin-top: clamp(12px, 2vh, 24px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.7vh, 18px); align-items: stretch; }
+.presence__office.card-dark {
+  min-width: 0; min-height: clamp(130px, 19vh, 260px); padding: clamp(14px, 2.4vh, 24px); overflow: hidden;
+  display: flex; flex-direction: column; gap: clamp(6px, 1.3vh, 14px); line-height: 1.3;
+  transition: transform .25s ease, border-color .25s ease;
+}
+.presence__office.card-dark:hover { transform: translateY(-2px); border-color: rgba(110, 170, 255, .35); }
+.presence__region { font-size: clamp(11px, 1.15vh, 12px); font-weight: 600; letter-spacing: .04em; color: #9cc3ff; }
+.presence__city { font-size: clamp(17px, 2.2vh, 23px); font-weight: 600; letter-spacing: -.01em; color: #fff; }
+.presence__addr { font-size: clamp(13px, 1.5vh, 15px); line-height: 1.45; font-style: normal; color: var(--on-dark-muted); }
+/* Bengaluru HQ: blue-tinted fill + blue gradient border. */
+.presence__office--hq.card-dark {
+  background: linear-gradient(180deg, rgba(18, 102, 223, .32), rgba(10, 55, 121, .16)) padding-box,
+              linear-gradient(var(--dark), var(--dark)) padding-box,
+              linear-gradient(180deg, rgba(120, 180, 255, .85), rgba(18, 102, 223, .2)) border-box;
+  border-color: transparent; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 12px 32px rgba(18, 102, 223, .22);
+}
+.presence__office--hq .presence__region { color: #f8b26a; }
+.presence__office--hq .presence__addr { color: rgba(226, 232, 240, .82); }
+/* Inter descenders overflow the tight 1.08 line box by ~.05em: pad so nothing is clipped. */
+.presence .sec-title { padding-bottom: .08em; }
+</style>
+
+<section class="presence fold is-dark" id="presence" data-figma="9294:30">
+  <div class="container">
+    <div class="sec-head"><h2 class="sec-title presence__title">Explore our global presence around the world</h2></div>
+    <div class="presence__stage"><div class="presence__map">
+      <img class="hd" src="assets/ai-world-map.jpg" alt="World map showing Adamas offices in Palo Alto, London, Dubai, Bengaluru and Kolkata">
+      <div class="presence__pin" style="--x:14.5%;--y:38.7%" aria-hidden="true"><span>Palo Alto</span></div>
+      <div class="presence__pin" style="--x:49.1%;--y:27.7%" aria-hidden="true"><span>London</span></div>
+      <div class="presence__pin" style="--x:62.6%;--y:47.1%" aria-hidden="true"><span>Dubai</span></div>
+      <div class="presence__pin presence__pin--hq presence__pin--below" style="--x:69.3%;--y:57.8%" aria-hidden="true"><span>Bengaluru</span></div>
+      <div class="presence__pin" style="--x:75.9%;--y:50.5%" aria-hidden="true"><span>Kolkata</span></div>
+    </div></div>
+    <div class="presence__offices">
+      <div class="presence__office card-dark presence__office--hq">
+        <p class="presence__region">YOUR DELIVERY CENTRE</p>
+        <h3 class="presence__city">Bengaluru</h3>
+        <address class="presence__addr">2727, 27th Main Road, 16th Cross, HSR Layout, Bengaluru, Karnataka 560102</address>
+      </div>
+      <div class="presence__office card-dark">
+        <p class="presence__region">UNITED KINGDOM</p>
+        <h3 class="presence__city">London</h3>
+        <address class="presence__addr">39 Roxborough Road<br>Harrow, London<br>United Kingdom HA1 1NS</address>
+      </div>
+      <div class="presence__office card-dark">
+        <p class="presence__region">UNITED STATES</p>
+        <h3 class="presence__city">Palo Alto</h3>
+        <address class="presence__addr">530 Lytton Avenue, 2nd Floor<br>Palo Alto, CA 94301</address>
+      </div>
+      <div class="presence__office card-dark">
+        <p class="presence__region">UNITED ARAB EMIRATES</p>
+        <h3 class="presence__city">Dubai</h3>
+        <address class="presence__addr">Dubai, United Arab Emirates</address>
+      </div>
+      <div class="presence__office card-dark">
+        <p class="presence__region">INDIA</p>
+        <h3 class="presence__city">Kolkata</h3>
+        <address class="presence__addr">Haute Street, 86 A, Topsia Road<br>Kolkata, West Bengal 700046</address>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fold 13 · Contact us · Figma 9391:204
+     Light fold: a light grey rounded panel (inset like the dark panels) holds two white cards — left: big heading and a
+     follow-up line with a "Book a call" soft CTA; right: the enquiry form with boxed fields (label + input inside the box).
+     One fold = one screen: card height follows the viewport (Figma 656 of 800) and every size scales with vh. -->
+<style>
+.contact { background: #fff; --ct-pad: clamp(22px, 5vh, 44px); }
+.contact::before { content: ""; position: absolute; inset: var(--panel-inset); z-index: -1; border-radius: var(--panel-radius); background: #f1f4f8; }
+.contact__grid { display: grid; grid-template-columns: minmax(0, 436fr) minmax(0, 836fr); gap: clamp(16px, 1.7vw, 28px);
+  height: min(82vh, var(--fold-inner)); }
+.contact__card {
+  min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(14px, 2.5vh, 24px);
+  padding: var(--ct-pad); background: #fff; border: 1px solid #e8ecf2; border-radius: 22px; box-shadow: 0 8px 24px rgba(15, 26, 51, .06);
+}
+/* Left card */
+.contact__intro { padding-top: calc(var(--ct-pad) + clamp(0px, 1vh, 8px)); }
+.contact__title { font-size: clamp(36px, 7.75vh, 68px); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; color: var(--ink); padding-bottom: .05em; }
+.contact__follow { display: flex; flex-direction: column; gap: clamp(10px, 2vh, 18px); }
+.contact__promise { font-size: clamp(16px, 2.625vh, 22px); font-style: italic; line-height: 1.43; color: #111827; }
+.contact__alt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: clamp(13px, 1.75vh, 15px); color: var(--ink-muted); }
+
+/* Right card = the form */
+.contact__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2.5vh, 20px); }
+.contact__field {
+  display: flex; flex-direction: column; gap: clamp(4px, 1vh, 8px); min-width: 0;
+  padding: clamp(9px, 2.25vh, 18px) 20px clamp(10px, 2.5vh, 20px);
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; cursor: text;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.contact__field:hover { border-color: #d1d5db; }
+.contact__field:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(18, 102, 223, .16); }
+.contact__field--wide { grid-column: 1 / -1; height: clamp(96px, 18.75vh, 160px); }
+.contact__label { display: flex; gap: 3px; font-size: clamp(13px, 1.875vh, 15px); font-weight: 500; line-height: 1.2; color: #111827; }
+.contact__req { color: #e11d48; }
+.contact__field input, .contact__field textarea {
+  width: 100%; min-width: 0; padding: 0; margin: 0; border: 0; outline: 0; background: transparent; resize: none;
+  font: 400 clamp(14px, 2vh, 16px)/1.25 var(--font); color: var(--ink);
+}
+.contact__field textarea { flex: 1; min-height: 0; line-height: 1.45; }
+.contact__field input::placeholder, .contact__field textarea::placeholder { color: #9ca3af; opacity: 1; }
+.contact__consent { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 10px; justify-self: start; font-size: clamp(13px, 1.75vh, 14px); line-height: 1.3; color: #4b5563; cursor: pointer; }
+.contact__consent input { width: 16px; height: 16px; margin: 0; accent-color: var(--blue); cursor: pointer; flex: none; }
+
+.contact__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointer; }
+.contact__thanks { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--blue); }
+.contact__thanks[hidden] { display: none; }
+</style>
+
+<section class="contact fold" id="contact" data-figma="9294:31">
+  <div class="container">
+    <div class="contact__grid">
+      <div class="contact__card contact__intro">
+        <h2 class="contact__title">Tell us about your challenge.</h2>
+        <div class="contact__follow">
+          <p class="contact__promise">We’ll get back to you within one business day.</p>
+          <p class="contact__alt">Fill out the form or
+            <a class="cta cta--soft" href="#contact"><span class="cta__in"><span class="cta__ico"><svg aria-hidden="true"><use href="#pix"/></svg></span>Book a call</span></a>
+          </p>
+        </div>
+      </div>
+
+      <form class="contact__card contact__form" id="contact-form" aria-label="Request a quote">
+        <div class="contact__fields">
+          <label class="contact__field" for="contact-name">
+            <span class="contact__label">Name<span class="contact__req" aria-hidden="true">*</span></span>
+            <input id="contact-name" name="name" type="text" placeholder="Full name" autocomplete="name" required>
+          </label>
+          <label class="contact__field" for="contact-company">
+            <span class="contact__label">Company<span class="contact__req" aria-hidden="true">*</span></span>
+            <input id="contact-company" name="company" type="text" placeholder="Company" autocomplete="organization" required>
+          </label>
+          <label class="contact__field" for="contact-email">
+            <span class="contact__label">Business email<span class="contact__req" aria-hidden="true">*</span></span>
+            <input id="contact-email" name="email" type="email" placeholder="name@company.com" autocomplete="email" required>
+          </label>
+          <label class="contact__field" for="contact-phone">
+            <span class="contact__label">Phone</span>
+            <input id="contact-phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel">
+          </label>
+          <label class="contact__field contact__field--wide" for="contact-message">
+            <span class="contact__label">Message<span class="contact__req" aria-hidden="true">*</span></span>
+            <textarea id="contact-message" name="message" placeholder="Tell us what you’re working on" required></textarea>
+          </label>
+          <label class="contact__consent">
+            <input type="checkbox" name="consent" required>
+            I agree to the privacy policy and terms of use.
+          </label>
+        </div>
+        <div class="contact__actions">
+          <button class="cta contact__submit" type="submit"><span class="cta__in"><span class="cta__ico"><svg aria-hidden="true"><use href="#pix"/></svg></span>Request a quote</span></button>
+          <p class="contact__thanks" role="status" hidden>Thanks — we’ll be in touch within one business day.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    form.querySelector('.contact__thanks').hidden = false;
+    form.reset();
+  });
+})();
+</script>
+
+<!-- Fold 14 · Footer · Figma 9294:32 · design language v2 (dark rounded panel) -->
+<style>
+/* Design language v2: dark footer like bdemerson's — a rounded near-black panel inset from the
+   viewport edges (same look as section.fold.is-dark::before). Not bound to one screen. */
+.footer {
+  position: relative; isolation: isolate; color: var(--on-dark-muted);
+  padding: calc(var(--panel-inset) + clamp(48px, 8vh, 96px)) 0 calc(var(--panel-inset) + clamp(24px, 3.5vh, 40px));
+}
+.footer::before {
+  content: ""; position: absolute; inset: var(--panel-inset); z-index: -1; border-radius: var(--panel-radius);
+  background:
+    radial-gradient(55% 45% at 85% 0%, rgba(18, 102, 223, .20), transparent 70%),
+    radial-gradient(45% 40% at 0% 100%, rgba(18, 102, 223, .10), transparent 70%),
+    var(--dark);
+}
+.footer__inner { display: flex; flex-direction: column; gap: clamp(36px, 5.5vh, 56px); }
+.footer__top { display: grid; grid-template-columns: minmax(0, 390fr) repeat(4, minmax(0, 175fr)); gap: clamp(28px, 3.4vw, 53px); align-items: start; }
+.footer__company { min-width: 0; display: flex; flex-direction: column; gap: 14px; line-height: 1.4; }
+/* The logo has dark lettering, so it sits on a small white plate to stay legible on the dark panel. */
+.footer__brand { display: inline-flex; align-self: flex-start; padding: 10px 14px; margin-bottom: 8px; border-radius: 12px; background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
+.footer__brand img { width: 190px; height: auto; } /* HD logo */
+.footer__region { font-size: 15px; font-weight: 600; color: #fff; }
+.footer__region + .footer__contact { margin-top: -8px; }
+.footer__contact { font-size: 13px; white-space: pre; }
+.footer a { transition: color .15s ease; }
+.footer__contact a:hover, .footer__col a:hover, .footer__legal a:hover, .footer__legal button:hover { color: #fff; }
+
+.footer__col { min-width: 0; display: flex; flex-direction: column; gap: 18px; line-height: 1.4; }
+.footer__head { font-size: 12px; font-weight: 600; letter-spacing: .08em; line-height: 1.4; color: rgba(226, 232, 240, .45); }
+.footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.footer__col a { font-size: 14px; color: rgba(226, 232, 240, .75); }
+
+.footer__offices { padding-top: clamp(28px, 4vh, 40px); border-top: 1px solid var(--dark-line); display: flex; flex-direction: column; gap: 22px; }
+.footer__office-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(24px, 3vw, 50px); align-items: start; }
+.footer__office { min-width: 0; display: flex; flex-direction: column; gap: 10px; line-height: 1.4; }
+.footer__city { font-size: 16px; font-weight: 600; color: #fff; }
+.footer__addr { font-size: 13px; font-style: normal; color: var(--on-dark-muted); }
+
+.footer__legal { display: grid; grid-template-columns: minmax(0, 310fr) minmax(0, 600fr) minmax(0, 300fr); align-items: center; gap: 35px;
+  padding-top: clamp(20px, 3vh, 28px); border-top: 1px solid var(--dark-line); font-size: 12px; line-height: 1.4; color: rgba(226, 232, 240, .55); }
+.footer__copy { min-width: 0; }
+.footer__policies { min-width: 0; display: flex; flex-wrap: wrap; gap: 0; }
+.footer__social { min-width: 0; display: flex; align-items: center; justify-content: flex-end; }  /* right edge flush with the container */
+.footer__policies a + a { margin-left: 1.25em; }
+.footer__sep { margin: 0 .75em; opacity: .5; }
+.footer__legal a, .footer__legal button { color: inherit; }
+.footer__legal button { background: none; border: 0; padding: 0; font-size: inherit; line-height: inherit; transition: color .15s ease; }
+</style>
+
+<footer class="footer" id="footer" data-figma="9294:32">
+  <div class="footer__inner container">
+    <div class="footer__top">
+      <div class="footer__company">
+        <a class="footer__brand" href="#top" aria-label="Adamas Tech Consulting — back to top">
+          <img src="assets/logo.png" alt="Adamas Tech Consulting">
+        </a>
+        <p class="footer__region">India</p>
+        <p class="footer__contact"><a href="tel:+916296680677">+91-6296680677</a>    <a href="mailto:marketing@adamastech.in">marketing@adamastech.in</a></p>
+        <p class="footer__region">UK &amp; Ireland</p>
+        <p class="footer__contact"><a href="mailto:info@adamastechconsulting.com">info@adamastechconsulting.com</a></p>
+        <p class="footer__region">GCC</p>
+        <p class="footer__contact"><a href="mailto:marketing@adamastech.in">marketing@adamastech.in</a></p>
+      </div>
+      <nav class="footer__col" aria-label="Company">
+        <p class="footer__head">COMPANY</p>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#">Team</a></li>
+          <li><a href="#case-studies">Case Studies</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Services">
+        <p class="footer__head">SERVICES</p>
+        <ul>
+          <li><a href="#services">Cloud Services</a></li>
+          <li><a href="#services">Digital Transformation</a></li>
+          <li><a href="#services">Data &amp; AI Services</a></li>
+          <li><a href="#services">SAP &amp; enterprise</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Solutions">
+        <p class="footer__head">SOLUTIONS</p>
+        <ul>
+          <li><a href="#solutions">Arivoo</a></li>
+          <li><a href="#solutions">Power Platform Solutions</a></li>
+          <li><a href="#solutions">Industrial Analytics</a></li>
+          <li><a href="#solutions">Asset Tracking</a></li>
+          <li><a href="#solutions">Text Classification</a></li>
+          <li><a href="#solutions">AI solutions</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Insights">
+        <p class="footer__head">INSIGHTS</p>
+        <ul>
+          <li><a href="#contact">Events</a></li>
+          <li><a href="#stories">Blogs and resources</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer__offices">
+      <p class="footer__head">OUR OFFICES</p>
+      <div class="footer__office-row">
+        <div class="footer__office">
+          <p class="footer__city">London</p>
+          <address class="footer__addr">39 Roxborough Road<br>Harrow, London<br>United Kingdom HA1 1NS</address>
+        </div>
+        <div class="footer__office">
+          <p class="footer__city">Palo Alto</p>
+          <address class="footer__addr">530 Lytton Avenue, 2nd Floor<br>Palo Alto, CA 94301</address>
+        </div>
+        <div class="footer__office">
+          <p class="footer__city">Dubai</p>
+          <address class="footer__addr">Dubai<br>United Arab Emirates</address>
+        </div>
+        <div class="footer__office">
+          <p class="footer__city">Bengaluru</p>
+          <address class="footer__addr">2727, 27th Main Road<br>HSR Layout, Bengaluru<br>Karnataka 560102</address>
+        </div>
+        <div class="footer__office">
+          <p class="footer__city">Kolkata</p>
+          <address class="footer__addr">Haute Street, 86 A, Topsia Road<br>Kolkata, West Bengal 700046</address>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <p class="footer__copy">© 2026 Adamas Tech Consulting</p>
+      <p class="footer__policies"><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a><a href="#">Terms of Use</a><a href="#contact">Contact us</a></p>
+      <p class="footer__social"><a href="#">Facebook</a><span class="footer__sep">|</span><a href="#">LinkedIn</a><span class="footer__sep">|</span><button type="button">India ⌄</button></p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js?v=1796039519"></script>
+</body>
+</html>

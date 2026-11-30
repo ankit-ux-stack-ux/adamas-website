@@ -1,0 +1,86 @@
+<!-- Fold 09 · The Adamas difference · Figma 9294:26 -->
+<style>
+/* One fold = one screen: the heading scales with viewport height; the stage is limited by the
+   height left in --fold-inner and scales down as a unit (width follows its 1419:735 ratio). */
+.diff {
+  background: #fff;
+  --d-eyebrow: clamp(16px, 2.2vh, 23px);
+  --d-title: clamp(28px, 4.2vh, 44px);
+  --d-gap: clamp(8px, 1.45vh, 15px);
+  --d-head: calc(1.3 * var(--d-eyebrow) + 1.3 * var(--d-title) + 2 * var(--d-gap) + 4px);
+}
+.diff__inner { display: flex; flex-direction: column; gap: var(--d-gap); }
+.diff__eyebrow { font-size: var(--d-eyebrow); font-weight: 600; line-height: 1.3; color: var(--c-blue); text-align: center; }
+.diff__title { font-size: var(--d-title); font-weight: 600; line-height: 1.3; color: var(--c-text); text-align: center; }
+
+/* Radial composition: Figma 1419×735 stage. Positions are % of 1419 (left/width) and
+   735 (top/height) so the whole composition scales with the stage. Card type is sized in
+   container units (cqw) of the stage so text shrinks with it; 1cqw = 1307/100 px at full width. */
+.diff__stage {
+  position: relative; aspect-ratio: 1419 / 735; margin-inline: auto;
+  width: min(100%, calc((var(--fold-inner) - var(--d-head)) * 1419 / 735));
+  container-type: inline-size;
+}
+.diff__hub { position: absolute; left: 35.941%; top: 25.850%; width: 28.189%; height: 49.660%; border-radius: 45.625% / 50%; overflow: hidden; }
+.diff__hub img { position: absolute; max-width: none; width: 103.193%; height: 103.366%; left: -1.263%; top: -1.214%; }
+.diff__hub-label {
+  /* Figma 565,425 290×90 → centred on the hub (x 710/1419); never narrower than one line of text */
+  position: absolute; left: 50.035%; top: 57.823%; width: max(20.437%, 250px); min-height: 12.245%; padding: 8px; transform: translateX(-50%);
+  display: flex; align-items: center; justify-content: center;
+  background: #1d68c6; color: #fff; text-align: center;
+  font-size: clamp(16px, 1.68cqw, 22px); font-weight: 500; line-height: 1.3;
+}
+
+.diff__card {
+  position: absolute; width: 27.837%; min-height: min(145px, 10.218cqw); overflow: hidden;
+  display: flex; flex-direction: column; gap: clamp(5px, 0.77cqw, 10px); padding: clamp(12px, 1.68cqw, 22px);
+  background: #fff; border: 1px solid #e8f0f6; border-radius: 26px; line-height: 1.3;
+  transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+}
+.diff__card:hover { border-color: #d3e1fb; box-shadow: 0 10px 30px rgba(16, 24, 39, .06); transform: translateY(-2px); }
+.diff__card-title { font-size: clamp(15px, 1.454cqw, 19px); font-weight: 600; color: var(--c-text); }
+.diff__card-text { font-size: clamp(13px, 1.148cqw, 15px); color: #687786; }
+.diff__card--1 { left: 9.866%; top: 5.442%; }
+.diff__card--2 { left: 64.130%; top: 5.442%; }
+.diff__card--3 { left: 2.819%; top: 40.816%; }
+.diff__card--4 { left: 71.177%; top: 40.816%; }
+.diff__card--5 { left: 12.685%; top: 76.190%; }
+.diff__card--6 { left: 62.016%; top: 76.190%; }
+</style>
+
+<section class="diff fold" id="why-adamas" data-figma="9294:26">
+  <div class="diff__inner container">
+    <h2 class="diff__title">Why Organisations Choose Adamas</h2>
+
+    <div class="diff__stage">
+      <div class="diff__hub"><img class="hd" src="assets/ai-ecosystem-sphere.jpg" alt="Connected technology ecosystem illustration"></div>
+
+      <article class="diff__card diff__card--1">
+        <h3 class="diff__card-title">Enterprise technology<br>expertise</h3>
+        <p class="diff__card-text">Practical capabilities across complex enterprise technology environments.</p>
+      </article>
+      <article class="diff__card diff__card--2">
+        <h3 class="diff__card-title">End-to-end transformation</h3>
+        <p class="diff__card-text">Connecting strategy to delivery and ongoing business outcomes.</p>
+      </article>
+      <article class="diff__card diff__card--3">
+        <h3 class="diff__card-title">Cloud, SAP and AI expertise</h3>
+        <p class="diff__card-text">Cross-functional teams ready to build resilient enterprise foundations.</p>
+      </article>
+      <article class="diff__card diff__card--4">
+        <h3 class="diff__card-title">Strategic consulting</h3>
+        <p class="diff__card-text">Technology decisions grounded in business priorities and measurable outcomes.</p>
+      </article>
+      <article class="diff__card diff__card--5">
+        <h3 class="diff__card-title">Quality-focused delivery</h3>
+        <p class="diff__card-text">Structured delivery with consistent execution quality.</p>
+      </article>
+      <article class="diff__card diff__card--6">
+        <h3 class="diff__card-title">International presence</h3>
+        <p class="diff__card-text">On-the-ground expertise supported by a globally connected delivery model.</p>
+      </article>
+
+      <p class="diff__hub-label">One connected delivery<br>ecosystem</p>
+    </div>
+  </div>
+</section>

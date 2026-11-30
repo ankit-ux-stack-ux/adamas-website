@@ -1,0 +1,91 @@
+<!-- Fold 06 · Client outcomes · Figma 9294:24 (updated to 9393:72)
+     Design language v2: dark rounded panel (is-dark). The section heading is the featured case's two-tone headline
+     (muted grey + bold white); the featured card shows the 30% stat on the glass-panels illustration, with two
+     dark-glass .card-dark side cards overlapping it; links use the shared .cta--soft button. -->
+<style>
+/* One fold = one screen: the title scales with viewport height (same clamp as .sec-title, 2 lines), and the
+   card row takes whatever height is left in --fold-inner (capped at the Figma 590px). */
+.outcomes {
+  --o-title: clamp(28px, 4.65vh, 52px); /* Figma 9393:72: ~37px at 800 tall */
+  --o-gap: clamp(16px, 3.4vh, 40px);
+  --o-head: calc(2 * 1.08 * var(--o-title) + 4px);
+  --o-h: clamp(300px, calc(var(--fold-inner) - var(--o-head) - var(--o-gap)), 590px);
+}
+.outcomes__title { font-size: var(--o-title); font-weight: 500; color: #b4b4b6; }
+.outcomes__title strong { font-weight: 700; color: #fff; }
+.outcomes__inner { display: flex; flex-direction: column; gap: var(--o-gap); }
+
+/* Figma (1419 wide): featured card spans cols 1–2 (970 + 110 = 1080); the side column spans
+   cols 2–3 (110 + 339), so it overlaps the featured image by 110/1419 of the width, offset 40px
+   from the top. Columns are proportional so the overlap scales with the container. */
+.outcomes__grid { display: grid; grid-template-columns: minmax(0, 970fr) minmax(0, 110fr) minmax(0, 339fr); align-items: start; }
+
+.outcomes__feature {
+  grid-column: 1 / 3; grid-row: 1; position: relative; height: var(--o-h); padding: clamp(24px, 3.8vh, 44px);
+  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(10px, 2.3vh, 24px);
+  justify-content: center; border-radius: 22px; overflow: hidden; background: #05060c; color: #fff; line-height: 1.3;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px rgba(0, 0, 0, .35);
+}
+/* Glass-panels illustration fills the card (cover); a light left scrim keeps the stat readable. */
+.outcomes__photo { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.outcomes__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+.outcomes__feature::after { content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(90deg, rgba(5, 6, 12, .55) 0%, rgba(5, 6, 12, .15) 40%, transparent 70%); }
+.outcomes__feature > :not(.outcomes__photo) { position: relative; z-index: 1; }
+/* Stat sits in the vertical middle of the card (Figma), the CTA pinned to the bottom-left. */
+.outcomes__stat { max-width: 400px; margin-top: auto; display: flex; flex-direction: column; gap: clamp(2px, .6vh, 6px); }
+.outcomes__stat-value { font-size: clamp(48px, 10vh, 96px); font-weight: 500; line-height: 1.05; padding-bottom: .04em; letter-spacing: -.03em; color: #fff; }
+.outcomes__stat-label { font-size: clamp(13px, 1.9vh, 16px); font-weight: 400; color: rgba(226, 232, 240, .6); }
+.outcomes__feature .cta { margin-top: auto; }
+
+.outcomes__side { grid-column: 2 / 4; grid-row: 1; z-index: 2; margin-top: clamp(16px, 3.8vh, 40px); display: flex; flex-direction: column; gap: clamp(10px, 1.9vh, 20px); line-height: 1.3; }
+/* Dark glass so the cards read over the photo. More specific than base.css's old light-card outline rule. */
+.outcomes .outcomes__card.card-dark {
+  min-height: min(245px, calc((var(--o-h) - 3.8vh - 1.9vh) / 2)); padding: clamp(16px, 2.6vh, 28px);
+  background: rgba(20, 26, 40, .72); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  border-color: rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 48px rgba(0, 0, 0, .4);
+  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(6px, 1.3vh, 14px); overflow: hidden;
+  transition: transform .2s ease, border-color .2s ease;
+}
+.outcomes .outcomes__card.card-dark:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .4); }
+.outcomes__card-kicker { font-size: clamp(12px, 1.35vh, 14px); font-weight: 600; letter-spacing: .04em; color: #7fb6ff; }
+.outcomes__card-title { font-size: clamp(16px, 2vh, 21px); font-weight: 600; color: #fff; }
+.outcomes__card-text { font-size: clamp(13px, 1.55vh, 16px); font-weight: 400; color: var(--on-dark-muted); }
+.outcomes__card .cta { margin-top: auto; }
+.outcomes .cta--soft .cta__in { height: clamp(32px, 4.2vh, 38px); }
+</style>
+
+<section class="outcomes fold is-dark" id="case-studies" data-figma="9294:24">
+  <div class="outcomes__inner container">
+    <div class="sec-head">
+      <h2 class="sec-title outcomes__title">From fragmented cash positions to a<br><strong>clear, connected forecast.</strong></h2>
+    </div>
+
+    <div class="outcomes__grid">
+      <article class="outcomes__feature">
+        <div class="outcomes__photo" aria-hidden="true"><img src="assets/fig-outcomes-glass.jpg" alt=""></div>
+        <div class="outcomes__stat">
+          <p class="outcomes__stat-value">30%</p>
+          <p class="outcomes__stat-label">Improvement in cash forecasting</p>
+        </div>
+        <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read Case Study</span></a>
+      </article>
+
+      <div class="outcomes__side">
+        <article class="outcomes__card card-dark">
+          <p class="outcomes__card-kicker">CLOUD MODERNISATION</p>
+          <h3 class="outcomes__card-title">Building a resilient foundation for mission-critical operations.</h3>
+          <p class="outcomes__card-text">A secure cloud architecture designed for agility, continuity, and scale.</p>
+          <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read Case Study</span></a>
+        </article>
+        <article class="outcomes__card card-dark">
+          <p class="outcomes__card-kicker">EDUCATION TECHNOLOGY</p>
+          <h3 class="outcomes__card-title">Connecting the entire learning journey through Arivoo.</h3>
+          <p class="outcomes__card-text">One digital ecosystem for institutions and seamless student experiences.</p>
+          <a class="cta cta--soft" href="#solutions"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit Arivoo</span></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

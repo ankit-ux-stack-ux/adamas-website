@@ -1,0 +1,28 @@
+<!-- Fold 08 · About Adamas · Figma 9294:21 -->
+<style>
+.about { background: #f2f8fc; }
+.about__inner { display: grid; grid-template-columns: 660fr 594fr; align-items: center; gap: 130px; }
+.about__copy { min-width: 0; display: flex; flex-direction: column; gap: clamp(10px, 2.1vh, 22px); line-height: 1.3; }
+.about__kicker { font-size: clamp(16px, 2.2vh, 23px); font-weight: 600; color: var(--c-blue); }
+.about__title { font-size: clamp(30px, 4.2vh, 44px); font-weight: 600; line-height: 1.3; color: var(--c-text); }
+.about__text { font-size: clamp(15px, 2vh, 21px); color: #687786; }
+.about__link { font-size: clamp(15px, 1.9vh, 20px); font-weight: 600; color: var(--c-blue); white-space: pre-wrap; align-self: flex-start; }
+.about__link:hover { text-decoration: underline; }
+.about__traits { font-size: clamp(14px, 1.63vh, 17px); font-weight: 600; color: var(--c-text); white-space: pre-wrap; }
+/* Photo keeps its 594:529 ratio (atlas crop intact); on short screens it narrows so its height fits the fold. */
+.about__media { position: relative; justify-self: end; width: min(100%, calc(var(--fold-inner) * 594 / 529)); aspect-ratio: 594 / 529; border-radius: 24px; overflow: hidden; }
+.about__media img { position: absolute; max-width: none; width: 267.41%; height: 3307.73%; left: -154.27%; top: -611.36%; }
+</style>
+
+<section class="about fold" id="about" data-figma="9294:21">
+  <div class="about__inner container">
+    <div class="about__copy">
+      <h2 class="about__title">Technology That Moves<br>Businesses Forward</h2>
+      <p class="about__text">Adamas Tech Consulting brings together enterprise technology expertise, strategic thinking, and implementation capabilities to help organisations solve complex business challenges and build future-ready operations.</p>
+      <p class="about__text">We connect business ambition with practical implementation across cloud, SAP, AI, data and digital platforms—supporting Indian enterprises and institutions through our engineering and technology delivery capability.</p>
+      <a class="about__link" href="#about">Discover Adamas  →</a>
+      <p class="about__traits">◉ Global delivery    ◇  Smarter outcomes    ♧ Quality focused</p>
+    </div>
+    <div class="about__media"><img class="hd" src="assets/ai-team-laptop.jpg" alt="Team collaborating around a laptop"></div>
+  </div>
+</section>

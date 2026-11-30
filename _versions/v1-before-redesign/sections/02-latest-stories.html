@@ -1,0 +1,121 @@
+<!-- Fold 02 · Latest stories · Figma 9294:19
+     Changes from Figma (agreed in review, option B):
+     - Carousel arrows replaced by a grid: one featured story on the left, three compact stories stacked on the right.
+     - "View all stories →" link replaces the arrows.
+     - Every card is fully clickable, carries a type label, and shares the hero cards' hover.
+     - Empty space under the fold trimmed (equal top/bottom padding).
+     Side stories are the three articles that used to be fold 11 (removed in review; file kept in sections/_removed/). Article pages do not exist yet, so the cards link to "#". -->
+<style>
+/* One fold = one screen: sizes below scale with viewport height so the fold never spills. */
+.stories { background: #f2f8fc; }
+.stories__inner { display: flex; flex-direction: column; gap: clamp(16px, 3vh, 32px); }
+.stories__titles { display: flex; flex-direction: column; gap: clamp(6px, 1.15vh, 12px); font-weight: 600; line-height: 1.3; }
+.stories__kicker { font-size: clamp(13px, 1.55vh, 16px); color: var(--c-blue); }
+.stories__title { font-size: clamp(28px, 4.2vh, 44px); font-weight: 600; line-height: 1.3; color: var(--c-text); }
+.stories__intro { display: flex; align-items: flex-end; justify-content: space-between; gap: 70px; margin-top: clamp(4px, .8vh, 8px); }
+.stories__lede { flex: 1 1 auto; max-width: 1080px; font-size: clamp(15px, 1.9vh, 20px); line-height: 1.3; color: #687786; }
+.stories__all { flex: none; font-size: clamp(15px, 1.72vh, 18px); font-weight: 600; color: var(--c-blue); white-space: pre; }
+.stories__all:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.stories__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px; align-items: stretch; }
+
+/* Shared card behaviour (matches hero cards: lift + photo zoom). */
+.story { display: flex; background: #fff; border-radius: 24px; overflow: hidden; color: inherit;
+  box-shadow: inset 0 0 0 1px #e3ebf3; transition: transform .25s ease, box-shadow .25s ease; }
+.story:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px #c9d9ea, 0 16px 32px rgba(16,24,39,.08); }
+.story__media { position: relative; overflow: hidden; flex: none; }
+.story__media img { position: absolute; max-width: none; transition: transform .6s cubic-bezier(.22, 1, .36, 1); transform-origin: center; }
+.story:hover .story__media img { transform: scale(1.05); }
+.story__meta { font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: .02em; color: var(--c-blue); }
+.story__meta span { color: #687786; font-weight: 500; }
+.story__headline { font-weight: 600; line-height: 1.3; color: var(--c-text); transition: color .2s ease; }
+.story:hover .story__headline { color: var(--c-blue); }
+.story__more { font-weight: 600; color: var(--c-blue); white-space: pre; }
+.story:hover .story__more { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Featured (left): photo on top, copy below; copy grows so both columns end level. */
+.story--feature { flex-direction: column; }
+/* Photo is 16:9 but its height is capped on short screens; the 16:9 crop box inside
+   stays centred, so the photo is trimmed top/bottom (cover-style) instead of distorted. */
+.story--feature .story__media { width: 100%; aspect-ratio: 16 / 9; max-height: calc(var(--fold-inner) * .43 - 20px); }
+.story__crop { position: absolute; left: 0; top: 50%; width: 100%; aspect-ratio: 16 / 9; translate: 0 -50%; }
+.story--feature .story__copy { flex: 1; padding: clamp(14px, 2.3vh, 24px) 28px clamp(14px, 2.5vh, 26px); display: flex; flex-direction: column; gap: clamp(6px, 1.15vh, 12px); }
+.story--feature .story__meta { font-size: clamp(13px, 1.55vh, 16px); }
+.story--feature .story__headline { font-size: clamp(20px, 2.7vh, 28px); }
+.story__summary { font-size: clamp(14px, 1.63vh, 17px); line-height: 1.3; color: #687786; }
+.story--feature .story__more { margin-top: auto; font-size: clamp(15px, 1.72vh, 18px); }
+
+/* Compact (right): square thumbnail + copy, three stacked. */
+.stories__side { display: grid; grid-template-rows: repeat(3, 1fr); gap: clamp(10px, 1.7vh, 18px); }
+.story--compact { align-items: center; gap: 20px; padding: clamp(8px, 1.15vh, 12px); }
+/* Thumbnail stays square (atlas crop intact); its size follows the screen height. */
+.story--compact .story__media { width: min(34%, calc(var(--fold-inner) * .2)); aspect-ratio: 1 / 1; border-radius: 16px; }
+.story--compact .story__copy { min-width: 0; display: flex; flex-direction: column; gap: clamp(5px, 1vh, 10px); padding-right: 10px; }
+.story--compact .story__meta { font-size: clamp(12px, 1.25vh, 13px); }
+.story--compact .story__headline { font-size: clamp(16px, 1.82vh, 19px); }
+.story--compact .story__more { font-size: clamp(13px, 1.44vh, 15px); margin-top: clamp(0px, .4vh, 4px); }
+
+/* Placeholder art for the AI story (no image in Figma). */
+.story__media--ai { background: #034adb; display: grid; place-items: center; color: #fff; }
+.story__media--ai b { font-size: clamp(30px, 4.2vh, 44px); font-weight: 700; letter-spacing: -.02em; opacity: .95; }
+.story__media--ai::after { content: ""; position: absolute; inset: 18%; border: 1.5px solid rgba(255,255,255,.35); border-radius: 50%; }
+</style>
+
+<section class="stories fold" id="stories" data-figma="9294:19">
+  <div class="stories__inner container">
+    <div class="stories__head">
+      <div class="stories__titles">
+        <h2 class="stories__title">Latest Insights, Success Stories<br>and What’s Next</h2>
+      </div>
+      <div class="stories__intro">
+        <p class="stories__lede">Explore our latest news, client success stories, industry insights and<br>upcoming events shaping enterprise digital future.</p>
+        <a class="stories__all" href="#">View all stories  →</a>
+      </div>
+    </div>
+
+    <div class="stories__grid">
+      <a class="story story--feature" href="#stories">
+        <div class="story__media">
+          <div class="story__crop"><img class="hd" src="assets/ai-office-building.jpg" alt="Modern technology office building at dusk"></div>
+        </div>
+        <div class="story__copy">
+          <p class="story__meta">COMPANY NEWS <span>· 28 OCTOBER 2026</span></p>
+          <h3 class="story__headline">Adamas accelerates enterprise transformation with AI-driven solutions</h3>
+          <p class="story__summary">Discover how Adamas Tech Consulting is helping enterprises build resilient cloud foundations, modernise core systems, and make more confident business decisions.</p>
+          <span class="story__more">Read full story  →</span>
+        </div>
+      </a>
+
+      <div class="stories__side">
+        <a class="story story--compact" href="#">
+          <div class="story__media">
+            <img class="hd" src="assets/ai-data-illustration.jpg" alt="Enterprise data illustration">
+          </div>
+          <div class="story__copy">
+            <p class="story__meta">INSIGHT <span>· DATA INTELLIGENCE</span></p>
+            <h3 class="story__headline">Turning trusted enterprise data into sharper business decisions</h3>
+            <span class="story__more">Read more  →</span>
+          </div>
+        </a>
+        <a class="story story--compact" href="#">
+          <div class="story__media">
+            <img class="hd" src="assets/ai-lock-illustration.jpg" alt="Digital security lock illustration">
+          </div>
+          <div class="story__copy">
+            <p class="story__meta">INSIGHT <span>· DIGITAL RESILIENCE</span></p>
+            <h3 class="story__headline">Modernising critical systems with security built in</h3>
+            <span class="story__more">Read more  →</span>
+          </div>
+        </a>
+        <a class="story story--compact" href="#">
+          <div class="story__media"><img class="hd" src="assets/ai-ai-core.jpg" alt="Glowing AI chip illustration"></div>
+          <div class="story__copy">
+            <p class="story__meta">POINT OF VIEW <span>· ENTERPRISE AI</span></p>
+            <h3 class="story__headline">Responsible AI starts with the right operating model</h3>
+            <span class="story__more">Read more  →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

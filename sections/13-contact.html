@@ -1,0 +1,107 @@
+<!-- Fold 13 · Contact us · Figma 9391:204
+     Light fold: a light grey rounded panel (inset like the dark panels) holds two white cards — left: big heading and a
+     follow-up line with a "Book a call" soft CTA; right: the enquiry form with boxed fields (label + input inside the box).
+     One fold = one screen: card height follows the viewport (Figma 656 of 800) and every size scales with vh. -->
+<style>
+.contact { background: #fff; --ct-pad: clamp(22px, 5vh, 44px); }
+.contact::before { content: ""; position: absolute; inset: var(--panel-inset); z-index: -1; border-radius: var(--panel-radius); background: #f1f4f8; }
+.contact__grid { display: grid; grid-template-columns: minmax(0, 436fr) minmax(0, 836fr); gap: clamp(16px, 1.7vw, 28px);
+  height: min(82vh, var(--fold-inner)); }
+.contact__card {
+  min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(14px, 2.5vh, 24px);
+  padding: var(--ct-pad); background: #fff; border: 1px solid #e8ecf2; border-radius: 22px; box-shadow: 0 8px 24px rgba(15, 26, 51, .06);
+}
+/* Left card */
+.contact__intro { padding-top: calc(var(--ct-pad) + clamp(0px, 1vh, 8px)); }
+.contact__title { font-size: clamp(36px, 7.75vh, 68px); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; color: var(--ink); padding-bottom: .05em; }
+.contact__follow { display: flex; flex-direction: column; gap: clamp(10px, 2vh, 18px); }
+.contact__promise { font-size: clamp(16px, 2.625vh, 22px); font-style: italic; line-height: 1.43; color: #111827; }
+.contact__alt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: clamp(13px, 1.75vh, 15px); color: var(--ink-muted); }
+
+/* Right card = the form */
+.contact__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2.5vh, 20px); }
+.contact__field {
+  display: flex; flex-direction: column; gap: clamp(4px, 1vh, 8px); min-width: 0;
+  padding: clamp(9px, 2.25vh, 18px) 20px clamp(10px, 2.5vh, 20px);
+  background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; cursor: text;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.contact__field:hover { border-color: #d1d5db; }
+.contact__field:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(18, 102, 223, .16); }
+.contact__field--wide { grid-column: 1 / -1; height: clamp(96px, 18.75vh, 160px); }
+.contact__label { display: flex; gap: 3px; font-size: clamp(13px, 1.875vh, 15px); font-weight: 500; line-height: 1.2; color: #111827; }
+.contact__req { color: #e11d48; }
+.contact__field input, .contact__field textarea {
+  width: 100%; min-width: 0; padding: 0; margin: 0; border: 0; outline: 0; background: transparent; resize: none;
+  font: 400 clamp(14px, 2vh, 16px)/1.25 var(--font); color: var(--ink);
+}
+.contact__field textarea { flex: 1; min-height: 0; line-height: 1.45; }
+.contact__field input::placeholder, .contact__field textarea::placeholder { color: #9ca3af; opacity: 1; }
+.contact__consent { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 10px; justify-self: start; font-size: clamp(13px, 1.75vh, 14px); line-height: 1.3; color: #4b5563; cursor: pointer; }
+.contact__consent input { width: 16px; height: 16px; margin: 0; accent-color: var(--blue); cursor: pointer; flex: none; }
+
+.contact__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointer; }
+.contact__thanks { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--blue); }
+.contact__thanks[hidden] { display: none; }
+</style>
+
+<section class="contact fold" id="contact" data-figma="9294:31">
+  <div class="container">
+    <div class="contact__grid">
+      <div class="contact__card contact__intro">
+        <h2 class="contact__title">Tell us about your challenge.</h2>
+        <div class="contact__follow">
+          <p class="contact__promise">We’ll get back to you within one business day.</p>
+          <p class="contact__alt">Fill out the form or
+            <a class="cta cta--soft" href="#contact"><span class="cta__in"><span class="cta__ico"><svg aria-hidden="true"><use href="#pix"/></svg></span>Book a call</span></a>
+          </p>
+        </div>
+      </div>
+
+      <form class="contact__card contact__form" id="contact-form" aria-label="Request a quote">
+        <div class="contact__fields">
+          <label class="contact__field" for="contact-name">
+            <span class="contact__label">Name<span class="contact__req" aria-hidden="true">*</span></span>
+            <input id="contact-name" name="name" type="text" placeholder="Full name" autocomplete="name" required>
+          </label>
+          <label class="contact__field" for="contact-company">
+            <span class="contact__label">Company<span class="contact__req" aria-hidden="true">*</span></span>
+            <input id="contact-company" name="company" type="text" placeholder="Company" autocomplete="organization" required>
+          </label>
+          <label class="contact__field" for="contact-email">
+            <span class="contact__label">Business email<span class="contact__req" aria-hidden="true">*</span></span>
+            <input id="contact-email" name="email" type="email" placeholder="name@company.com" autocomplete="email" required>
+          </label>
+          <label class="contact__field" for="contact-phone">
+            <span class="contact__label">Phone</span>
+            <input id="contact-phone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel">
+          </label>
+          <label class="contact__field contact__field--wide" for="contact-message">
+            <span class="contact__label">Message<span class="contact__req" aria-hidden="true">*</span></span>
+            <textarea id="contact-message" name="message" placeholder="Tell us what you’re working on" required></textarea>
+          </label>
+          <label class="contact__consent">
+            <input type="checkbox" name="consent" required>
+            I agree to the privacy policy and terms of use.
+          </label>
+        </div>
+        <div class="contact__actions">
+          <button class="cta contact__submit" type="submit"><span class="cta__in"><span class="cta__ico"><svg aria-hidden="true"><use href="#pix"/></svg></span>Request a quote</span></button>
+          <p class="contact__thanks" role="status" hidden>Thanks — we’ll be in touch within one business day.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    form.querySelector('.contact__thanks').hidden = false;
+    form.reset();
+  });
+})();
+</script>

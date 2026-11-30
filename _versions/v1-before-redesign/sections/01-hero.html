@@ -1,0 +1,162 @@
+<!-- Fold 01 · Hero and navigation · Figma 9293:744
+     Changes from Figma (agreed in review):
+     1. "Explore services" is an outlined (ghost) button so the blue primary leads; primary reads "Book a consultation".
+     2. Slider arrows removed (only 3 items); all three cards share one style and show a "→" affordance.
+     3. Hero fills exactly one screen height, cards anchored to the bottom edge. -->
+<style>
+.hero {
+  position: relative; background: var(--c-ink); color: #fff; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column;
+}
+.hero__bg { position: absolute; inset: 0; opacity: .6; pointer-events: none; }
+.hero__bg-l, .hero__bg-r { position: absolute; top: 0; height: 100%; width: 48%; overflow: hidden; }
+.hero__bg-l { left: 0; opacity: .71; }
+.hero__bg-r { right: 0; width: 49.6%; opacity: .66; transform: scaleX(-1); }
+.hero__bg-l img, .hero__bg-r img { height: 100%; width: 205%; max-width: none; object-fit: cover; }
+
+/* Page-load transition: background fades up from black while the two
+   mirrored wallpaper halves slide in from the outer edges and sharpen. */
+.hero__bg { animation: hero-bg-in 1.8s cubic-bezier(.22, 1, .36, 1) both; }
+.hero__bg-l { animation: hero-bg-l-in 1.8s cubic-bezier(.22, 1, .36, 1) both; }
+.hero__bg-r { animation: hero-bg-r-in 1.8s cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes hero-bg-in { from { opacity: 0; } to { opacity: .6; } }
+@keyframes hero-bg-l-in { from { translate: -12% 0; filter: blur(12px); } to { translate: 0 0; filter: blur(0); } }
+@keyframes hero-bg-r-in { from { translate: 12% 0; filter: blur(12px); } to { translate: 0 0; filter: blur(0); } }
+/* Content entrance, staggered behind the background:
+   nav drops in → headline → lede → buttons → cards one by one. */
+.hero .nav            { animation: hero-drop-in .9s cubic-bezier(.22, 1, .36, 1) .2s both; }
+.hero__title          { animation: hero-rise-in .9s cubic-bezier(.22, 1, .36, 1) .45s both; }
+.hero__lede           { animation: hero-rise-in .9s cubic-bezier(.22, 1, .36, 1) .6s both; }
+.hero__actions        { animation: hero-rise-in .9s cubic-bezier(.22, 1, .36, 1) .75s both; }
+.feature-card         { animation: hero-rise-in .9s cubic-bezier(.22, 1, .36, 1) both; }
+.feature-card:nth-child(1) { animation-delay: .95s; }
+.feature-card:nth-child(2) { animation-delay: 1.07s; }
+.feature-card:nth-child(3) { animation-delay: 1.19s; }
+@keyframes hero-drop-in { from { opacity: 0; translate: 0 -24px; } to { opacity: 1; translate: 0 0; } }
+@keyframes hero-rise-in { from { opacity: 0; translate: 0 28px; } to { opacity: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__bg, .hero__bg-l, .hero__bg-r,
+  .hero .nav, .hero__title, .hero__lede, .hero__actions, .feature-card { animation: none; }
+}
+
+.nav {
+  position: relative; z-index: 5; margin: clamp(16px, 4.6vh, 48px) auto 0; flex-shrink: 0;
+  display: flex; align-items: center; gap: 24px; height: 78px; padding: 12px;
+  border: 1px solid #151515; border-radius: var(--radius-md);
+  background: linear-gradient(178.26deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.099) 51.44%, rgba(255,255,255,.22) 100%);
+  backdrop-filter: blur(67.75px); -webkit-backdrop-filter: blur(67.75px);
+}
+.nav__logo img { width: 189px; height: 44px; object-fit: cover; }
+.nav__links { flex: 1; display: flex; justify-content: center; align-items: center; gap: 22px; }
+.nav__item { display: inline-flex; align-items: center; font-size: 14px; font-weight: 500; line-height: 1.25; color: #fff; background: none; border: 0; padding: 0; }
+.nav__item img { width: 24px; height: 24px; transform: rotate(-90deg) scaleY(-1); transition: transform .2s; }
+.nav__item:hover img { transform: rotate(90deg) scaleY(-1); }
+.nav__locale { font-size: 13px; font-weight: 400; }
+.nav .btn { width: 194px; }
+
+/* Copy is centred in whatever space sits between the nav and the cards. */
+.hero__copy { position: relative; z-index: 2; text-align: center; margin: auto; padding-block: 40px; max-width: 1190px; }
+.hero__title { font-size: 64px; font-weight: 700; line-height: 1.25; }
+.hero__lede { max-width: 1100px; margin: 21px auto 0; font-size: 18px; line-height: 1.25; }
+.hero__actions { display: flex; justify-content: center; gap: 14px; margin-top: 24px; }
+.hero__actions .btn { width: 194px; }
+
+.hero__rail { position: relative; z-index: 2; margin: 0 auto; padding-bottom: clamp(24px, 5.4vh, 56px); flex-shrink: 0; }
+.hero__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feature-card {
+  position: relative; height: 245px; border-radius: var(--radius-md); overflow: hidden;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; color: #fff;
+  box-shadow: inset 0 0 0 .5px rgba(255,255,255,.35);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.feature-card:hover { transform: translateY(-4px); box-shadow: inset 0 0 0 1px rgba(255,255,255,.8), 0 16px 32px rgba(0,0,0,.35); }
+.feature-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.feature-card:hover > img { transform: scale(1.05); }
+.feature-card::before { content: ""; position: absolute; inset: 0; background: rgba(5,21,45,.28); }
+.feature-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(38.04deg, #000 12.11%, rgba(0,0,0,0) 66.43%); }
+.feature-card__caption { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+.feature-card__kicker { font-size: 12px; line-height: 1.25; }
+.feature-card__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.feature-card__title { font-size: 18px; font-weight: 600; line-height: 1.25; }
+.feature-card__go {
+  flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 16px;
+  background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.4);
+  transition: background .25s ease, translate .25s ease;
+}
+.feature-card:hover .feature-card__go { background: var(--c-blue); box-shadow: none; translate: 3px 0; }
+
+/* Short laptop screens (e.g. 1440×800 browser window): tighten so it all fits. */
+@media (max-height: 860px) {
+  .hero__copy { padding-block: 24px; }
+  .hero__title { font-size: 54px; }
+  .hero__lede { font-size: 17px; margin-top: 16px; }
+  .feature-card { height: 205px; }
+}
+</style>
+
+<header class="hero" id="top">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__bg-l"><img src="assets/hero-bg.png" alt=""></div>
+    <div class="hero__bg-r"><img src="assets/hero-bg.png" alt=""></div>
+  </div>
+
+  <nav class="nav container" aria-label="Main">
+    <a class="nav__logo" href="#top"><img src="assets/logo.png" alt="Adamas Tech Consulting"></a>
+    <div class="nav__links">
+      <button class="nav__item" type="button">About Us<img src="assets/chevron-nav.svg" alt=""></button>
+      <button class="nav__item" type="button">Services<img src="assets/chevron-nav.svg" alt=""></button>
+      <button class="nav__item" type="button">Solutions<img src="assets/chevron-nav.svg" alt=""></button>
+      <a class="nav__item" href="#case-studies">Case Studies</a>
+      <button class="nav__item" type="button">Insights<img src="assets/chevron-nav.svg" alt=""></button>
+    </div>
+    <button class="nav__item nav__locale" type="button">🇮🇳 India<img src="assets/chevron-nav.svg" alt=""></button>
+    <a class="btn btn--primary" href="#contact">Talk to an expert  →</a>
+  </nav>
+
+  <div class="hero__copy">
+    <h1 class="hero__title">Powering Enterprise Excellence<br>With Cloud, SAP &amp; AI</h1>
+    <p class="hero__lede">Accelerating digital sovereignty, automated e-invoicing compliance, and mission-critical cloud<br>modernisation for governments and top enterprises across India.</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#contact">Book a consultation  →</a>
+      <a class="btn btn--ghost" href="#services">Explore services  →</a>
+    </div>
+  </div>
+
+  <div class="hero__rail container">
+    <div class="hero__cards">
+      <a class="feature-card" href="#events">
+        <img src="assets/hero-house-of-lords.png" alt="House of Lords — Westminster at dusk">
+        <div class="feature-card__caption">
+          <p class="feature-card__kicker">Event, 26 November 2026</p>
+          <div class="feature-card__row">
+            <p class="feature-card__title">Join us at the House of<br>Lords, London</p>
+            <span class="feature-card__go" aria-hidden="true">→</span>
+          </div>
+        </div>
+      </a>
+      <a class="feature-card" href="#solutions">
+        <img src="assets/hero-arivoo.png" alt="Arivoo — Student on a university campus">
+        <div class="feature-card__caption">
+          <p class="feature-card__kicker">Solutions</p>
+          <div class="feature-card__row">
+            <p class="feature-card__title">Arivoo runs universities, schools<br>and learning programmes</p>
+            <span class="feature-card__go" aria-hidden="true">→</span>
+          </div>
+        </div>
+      </a>
+      <a class="feature-card" href="#case-studies">
+        <img src="assets/hero-sap-treasury.png" alt="SAP Treasury — Finance analytics workspace">
+        <div class="feature-card__caption">
+          <p class="feature-card__kicker">Case study</p>
+          <div class="feature-card__row">
+            <p class="feature-card__title">How SAP Treasury improved<br>cash forecasting by 30%</p>
+            <span class="feature-card__go" aria-hidden="true">→</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</header>

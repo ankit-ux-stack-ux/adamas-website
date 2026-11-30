@@ -1,0 +1,70 @@
+<!-- Fold 05 · Products and solutions · Figma 9294:23 -->
+<style>
+/* One fold = one screen: type, spacing and photo height scale with viewport height. */
+.solutions { background: #fff; }
+.solutions__inner { display: flex; flex-direction: column; gap: clamp(8px, 1.9vh, 20px); }
+.solutions__eyebrow { font-size: clamp(16px, 2.2vh, 23px); font-weight: 600; line-height: 1.3; color: var(--c-blue); }
+.solutions__title { font-size: clamp(28px, 4.2vh, 44px); font-weight: 600; line-height: 1.3; color: var(--c-text); }
+.solutions__intro { display: flex; justify-content: space-between; gap: 100px; align-items: flex-start; margin-bottom: clamp(0px, 1.4vh, 16px); }
+.solutions__lede { flex: 1 1 auto; max-width: 1030px; font-size: clamp(15px, 2vh, 21px); font-weight: 400; line-height: 1.3; color: #687786; }
+.solutions__all { flex: none; font-size: clamp(15px, 1.72vh, 18px); font-weight: 600; line-height: 1.3; color: var(--c-blue); white-space: pre-wrap; }
+.solutions__all:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.solutions__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+.solutions__card {
+  position: relative; display: flex; flex-direction: column; min-width: 0; padding-bottom: clamp(14px, 2.4vh, 25px); border-radius: 10px; overflow: hidden;
+  background: #02080d; color: #fff; transition: transform .2s ease;
+}
+.solutions__card:hover { transform: translateY(-3px); }
+.solutions__photo { position: relative; width: 100%; aspect-ratio: 456 / 350; overflow: hidden; }
+.solutions__photo img { position: absolute; max-width: none; width: 343.64%; height: 6327.83%; top: -2130.43%; }
+.solutions__card--arivoo .solutions__photo img { left: -16.23%; }
+.solutions__card--aeye .solutions__photo img { left: -121.93%; }
+.solutions__card--airmind .solutions__photo img { left: -227.63%; }
+.solutions__desc { position: relative; margin-top: -5px; padding: 0 28px; min-height: clamp(110px, calc(42vh - 220px), 220px); display: flex; flex-direction: column; gap: clamp(8px, 1.7vh, 18px); line-height: 1.3; }
+.solutions__name { font-size: clamp(22px, 2.9vh, 30px); font-weight: 600; color: #fff; }
+.solutions__tagline { font-size: clamp(15px, 1.63vh, 17px); font-weight: 400; color: #d4e0e7; }
+.solutions__modules { font-size: clamp(13px, 1.34vh, 14px); font-weight: 500; color: #a9d8ed; }
+.solutions__visit { font-size: clamp(14px, 1.53vh, 16px); font-weight: 600; color: #5dd0ff; white-space: pre-wrap; }
+.solutions__card:hover .solutions__visit { text-decoration: underline; text-underline-offset: 4px; }
+</style>
+
+<section class="solutions fold" id="solutions" data-figma="9294:23">
+  <div class="solutions__inner container">
+    <h2 class="solutions__title">Purpose-Built Solutions for Complex<br>Business Needs</h2>
+    <div class="solutions__intro">
+      <p class="solutions__lede">Focused platforms and accelerators designed around practical<br>operational needs.</p>
+      <a class="solutions__all" href="#solutions">All solutions  →</a>
+    </div>
+
+    <div class="solutions__cards">
+      <a class="solutions__card solutions__card--arivoo" href="#solutions">
+        <div class="solutions__photo"><img class="hd" src="assets/ai-arivoo-campus.jpg" alt="Arivoo — educators and students collaborating on campus"></div>
+        <div class="solutions__desc">
+          <h3 class="solutions__name">Arivoo</h3>
+          <p class="solutions__tagline">Intelligent Education Ecosystem</p>
+          <p class="solutions__modules">School ERP · Campus LMS · Campus ERP</p>
+          <span class="solutions__visit">Visit site  →</span>
+        </div>
+      </a>
+      <a class="solutions__card solutions__card--aeye" href="#solutions">
+        <div class="solutions__photo"><img class="hd" src="assets/ai-aeye-analytics.jpg" alt="A-EYE — analyst reviewing a video analytics dashboard"></div>
+        <div class="solutions__desc">
+          <h3 class="solutions__name">A-EYE</h3>
+          <p class="solutions__tagline">AI-driven video analytics</p>
+          <p class="solutions__modules">Intelligent surveillance</p>
+          <span class="solutions__visit">Visit site  →</span>
+        </div>
+      </a>
+      <a class="solutions__card solutions__card--airmind" href="#solutions">
+        <div class="solutions__photo"><img class="hd" src="assets/ai-airmind-bi.jpg" alt="AIR-MIND — business intelligence dashboard on a monitor"></div>
+        <div class="solutions__desc">
+          <h3 class="solutions__name">AIR-MIND</h3>
+          <p class="solutions__tagline">AI-native business intelligence</p>
+          <p class="solutions__modules">Intelligent business insights</p>
+          <span class="solutions__visit">Visit site  →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,187 @@
+/* ATC website prototype — shared tokens and primitives.
+   Source: Figma "ATC Website Revamp", frame 9293:4 (1567px wide artboard). */
+:root {
+  --c-ink: #020615;          /* hero / dark section background */
+  --c-text: #101827;         /* dark text on light */
+  --c-blue: #1263dc;         /* primary CTA */
+  --c-white: #ffffff;
+  --c-muted: #5b6475;
+  --c-border: #e3e7ee;
+
+  /* One page width for every fold, so left/right edges line up down the page.
+     1307px = the nav bar width in Figma (130px margins on the 1567px artboard). */
+  --page-max: 1307px;
+  --page-gutter: clamp(24px, 5vw, 130px);
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--c-text);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+p, h1, h2, h3, h4 { margin: 0; }
+button { font: inherit; cursor: pointer; }
+
+/* One fold = one screen (review decision). Every fold except the footer is exactly the
+   viewport height; its content is centred vertically and must shrink to fit, never spill.
+   --fold-pad is the top/bottom breathing room; --fold-inner is the height content may use. */
+:root {
+  --fold-h: 100vh;
+  --fold-pad: clamp(32px, 6.5vh, 96px);
+  --fold-inner: calc(var(--fold-h) - 2 * var(--fold-pad));
+}
+@supports (height: 100svh) { :root { --fold-h: 100svh; } }
+.fold {
+  height: var(--fold-h); min-height: 0;
+  padding-block: var(--fold-pad);
+  display: flex; flex-direction: column; justify-content: center;
+}
+
+/* Page background (review): plain white on every light fold — no gradient. */
+:root { --bg-edge: #ffffff; }
+section.fold { position: relative; isolation: isolate; background: #fff; }
+/* Logo strips have a white background baked in: multiply drops the white onto the gradient. */
+.partners__logos img, .excel__media--certs img { mix-blend-mode: multiply; }
+.partners__logos { background: transparent !important; }
+
+/* Every fold's content sits in .container. Nothing inside may be wider than it.
+   .container--narrow is kept as an alias so older markup still lines up. */
+.container, .container--narrow { width: min(var(--page-max), 100% - 2 * var(--page-gutter)); margin-inline: auto; }
+
+/* HD image that fills its slot. Replaces the old low-res atlas crops, so it overrides
+   their absolute %-offset positioning. .hd--contain keeps the whole image visible (icons). */
+img.hd {
+  position: absolute !important; inset: 0 !important; left: 0 !important; top: 0 !important;
+  width: 100% !important; height: 100% !important; max-width: none !important;
+  object-fit: cover; transform-origin: center;
+}
+img.hd--contain { object-fit: contain; }
+
+/* Buttons (Figma component "Talk to an expert" / "Explore services") */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 58px; padding: 8px 12px; min-width: 186px;
+  border-radius: var(--radius-sm); border: 0;
+  font-size: 14px; font-weight: 600; white-space: pre;
+  transition: filter .15s ease, transform .15s ease;
+}
+.btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn--primary { background: var(--c-blue); color: #fff; }
+.btn--light { background: #fff; color: var(--c-text); }
+/* Secondary action on dark backgrounds: outlined so the blue primary leads. */
+.btn--ghost { background: rgba(255,255,255,.04); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.55); }
+.btn--ghost:hover { filter: none; background: rgba(255,255,255,.12); box-shadow: inset 0 0 0 1px #fff; }
+
+/* Slider arrow buttons (Frame 6 / Frame 7) */
+.arrow-btn {
+  width: 36px; height: 36px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: #222; border: 1.385px solid #747474; border-radius: 5.538px;
+}
+.arrow-btn--active { border-color: #ddd; }
+.arrow-btn img { width: 33.231px; height: 33.231px; }
+.arrow-btn--next img { transform: rotate(180deg) scaleY(-1); }
+
+/* Review: the small uppercase label above each fold heading was removed everywhere.
+   Titles that used to sit under it keep no leftover top margin. */
+section.fold [class$="__title"]:first-child, section.fold [class$="__heading"]:first-child { margin-top: 0 !important; }
+
+/* White background (review): white cards that had no edge get the same thin outline + soft lift as the rest. */
+.outcomes__card, .events__insights {
+  box-shadow: inset 0 0 0 1px #e3ebf3, 0 12px 32px rgba(16, 40, 90, .06);
+}
+
+/* ==========================================================================
+   DESIGN LANGUAGE v2 — modelled on bdemerson.com (review). Font stays Inter.
+   - Folds alternate: light (white) and dark rounded panels inset from the viewport edge.
+   - Centred section headings (.sec-head) with a short grey subline.
+   - Buttons: blue gradient inside a soft blue ring, white square with a pixel arrow (.cta).
+   - Cards: white with a faint white→blue gradient border + layered soft shadow (.card);
+     on dark panels, glassy cards (.card-dark).
+   - Not used, by earlier review decisions: chips above headings, grid-line patterns, grey page tint.
+   ========================================================================== */
+:root {
+  --ink: #030712;
+  --ink-muted: #4b5563;
+  --blue: #1266df;
+  --blue-deep: #0a3779;
+  --dark: #05070d;
+  --on-dark: #ffffff;
+  --on-dark-muted: rgba(226, 232, 240, .66);
+  --dark-line: rgba(255, 255, 255, .09);
+  --panel-inset: clamp(8px, .9vw, 14px);
+  --panel-radius: clamp(20px, 2vw, 32px);
+}
+body { color: var(--ink); }
+
+/* Dark panel fold: the section stays white; a rounded near-black panel is drawn inside it. */
+section.fold.is-dark { background: #fff; color: var(--on-dark); --c-text: #fff; --ink: #fff; --ink-muted: var(--on-dark-muted); }
+section.fold.is-dark::before, .hero::before {
+  content: ""; position: absolute; inset: var(--panel-inset); z-index: -1; border-radius: var(--panel-radius);
+  background:
+    radial-gradient(55% 45% at 85% 0%, rgba(18, 102, 223, .20), transparent 70%),
+    radial-gradient(45% 40% at 0% 100%, rgba(18, 102, 223, .10), transparent 70%),
+    var(--dark);
+}
+
+/* Review: section headers are left-aligned on every fold (lined up with the content's left edge). */
+.sec-head { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: clamp(8px, 1.4vh, 16px); }
+.sec-title { font-size: clamp(32px, 5.4vh, 60px); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; color: var(--ink); padding-bottom: .08em; } /* room for Inter descenders */
+.sec-sub { max-width: 720px; font-size: clamp(14px, 1.8vh, 18px); line-height: 1.5; color: var(--ink-muted); }
+
+/* Buttons. Markup: <a class="cta"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Label</span></a> */
+.cta { display: inline-flex; padding: 2.5px; border-radius: 11px; background: rgba(18, 102, 223, .3); flex: none; transition: background .2s ease; }
+.cta__in { display: inline-flex; align-items: center; gap: 10px; height: clamp(38px, 4.6vh, 46px); padding: 0 18px 0 4px; border-radius: 9px;
+  background: linear-gradient(180deg, var(--blue) 50%, var(--blue-deep)); color: #fff; font-size: clamp(13px, 1.5vh, 15px); font-weight: 600; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); transition: filter .2s ease; }
+.cta__ico { height: calc(100% - 8px); aspect-ratio: 1; border-radius: 7px; background: #fff; color: var(--blue); display: grid; place-items: center; flex: none; }
+.cta__ico svg { width: 16px; height: 16px; transition: translate .2s ease; }
+.cta:hover { background: rgba(18, 102, 223, .45); }
+.cta:hover .cta__in { filter: brightness(1.1); }
+.cta:hover .cta__ico svg { translate: 2px 0; }
+.cta--light { background: rgba(255, 255, 255, .25); }
+.cta--light .cta__in { background: #fff; color: #030712; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+.cta--light .cta__ico { background: linear-gradient(180deg, var(--blue) 50%, var(--blue-deep)); color: #fff; }
+.cta--light:hover { background: rgba(255, 255, 255, .4); }
+.cta--soft { background: transparent; padding: 0; }
+.cta--soft .cta__in { background: #eef4fd; color: var(--blue); height: 36px; padding: 0 14px 0 4px; box-shadow: none; }
+.cta--soft .cta__ico { box-shadow: 0 1px 2px rgba(0, 0, 0, .1); }
+.is-dark .cta--soft .cta__in, .hero .cta--soft .cta__in { background: rgba(255, 255, 255, .08); color: #fff; }
+
+/* Cards */
+.card {
+  background: linear-gradient(#fff, #fff) padding-box,
+              linear-gradient(180deg, #fff 24%, rgba(18, 102, 223, .45) 64%, rgba(255, 255, 255, .83) 80%, rgba(255, 255, 255, 0)) border-box;
+  border: 1px solid transparent; border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(255, 255, 255, .16), 0 12px 30px -2px rgba(0, 0, 0, .06), 0 2px 6px -1px rgba(0, 0, 0, .12);
+}
+.card-dark {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02));
+  border: 1px solid var(--dark-line); border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+
+/* Button variants (review): arrow on the right, or no icon at all. */
+.cta--end .cta__in { padding: 0 4px 0 18px; }
+.cta--plain .cta__in { padding: 0 18px; }
+
+/* Left-aligned section header variant (review: Latest stories). */
+.sec-head--left { align-items: flex-start; text-align: left; }
+.sec-head--left .sec-sub { max-width: 720px; }
+
+/* Review: the arrow sits on the RIGHT of every CTA. The markup puts the icon first, so reverse the row;
+   .cta--end (icon already after the label) keeps the normal order. */
+.cta__in { flex-direction: row-reverse; justify-content: flex-end; padding: 0 4px 0 18px; }
+.cta--soft .cta__in { padding: 0 4px 0 14px; }
+.cta--end .cta__in { flex-direction: row; }
+.cta--plain .cta__in { padding: 0 18px; }

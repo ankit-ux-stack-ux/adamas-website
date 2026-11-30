@@ -1,0 +1,52 @@
+<!-- Fold 11 · Technology excellence · Figma 9294:29 -->
+<style>
+/* One fold = one screen: .fold (base.css) sets height + padding; sizes below scale with vh
+   so the four cards fit at 1280×720 and match Figma at 1567×1045. */
+.excel { background: #fff; }
+.excel__eyebrow { font-size: clamp(16px, 2.2vh, 23px); font-weight: 600; line-height: 1.3; color: var(--c-blue); }
+.excel__title { margin-top: clamp(8px, 1.9vh, 20px); font-size: clamp(28px, 4.2vh, 44px); font-weight: 600; line-height: 1.3; color: var(--c-text); }
+.excel__cards { margin-top: clamp(12px, 1.9vh, 20px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 30px; align-items: start; }
+.excel__card {
+  min-width: 0; min-height: clamp(300px, 45.5vh, 475px); padding: clamp(16px, 2.3vh, 24px); overflow: hidden;
+  background: #fff; border-radius: 24px;
+  box-shadow: inset 0 0 0 1px #e3ebf3; /* section is white (review), so cards need an outline — same as fold 02 cards */
+  display: flex; flex-direction: column; align-items: center; gap: clamp(12px, 2.3vh, 24px); text-align: center;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.excel__card:hover { box-shadow: inset 0 0 0 1px #c9d9ea, 0 10px 30px rgba(16,24,39,.08); transform: translateY(-3px); }
+/* Atlas crops: the box keeps its Figma ratio and scales with height; % offsets on the img follow. */
+.excel__media { position: relative; overflow: hidden; flex-shrink: 0; height: clamp(88px, 13.1vh, 137px); aspect-ratio: 144 / 137; }
+.excel__media--certs { width: 100%; max-width: clamp(170px, 25.5vh, 266px); height: auto; aspect-ratio: 266 / 68; }
+.excel__media img { position: absolute; max-width: none; }
+.excel__name { width: 100%; font-size: clamp(17px, 2.1vh, 22px); font-weight: 600; line-height: 1.3; color: var(--c-text); }
+.excel__text { width: 100%; font-size: clamp(14px, 1.72vh, 18px); line-height: 1.3; color: #687786; }
+</style>
+
+<section class="excel fold" id="excellence" data-figma="9294:29">
+  <div class="container">
+    <h2 class="excel__title">Develop Innovations That Propel Your Business</h2>
+    <div class="excel__cards">
+      <article class="excel__card">
+        <div class="excel__media"><img class="hd hd--contain" src="assets/ai-icon-customised.jpg" alt=""></div>
+        <h3 class="excel__name">Customised Solutions</h3>
+        <p class="excel__text">A client-centric approach that emphasises collaboration, understanding goals, and creating customised solutions for growth.</p>
+      </article>
+      <article class="excel__card">
+        <div class="excel__media"><img class="hd hd--contain" src="assets/ai-icon-expertise.jpg" alt=""></div>
+        <h3 class="excel__name">Proven Expertise</h3>
+        <p class="excel__text">Extensive implementation experience, delivering tailored solutions that drive measurable results.</p>
+      </article>
+      <article class="excel__card">
+        <div class="excel__media"><img class="hd hd--contain" src="assets/ai-icon-quality.jpg" alt=""></div>
+        <h3 class="excel__name">Certified Quality</h3>
+        <p class="excel__text">ISO 9001, ISO 27001 certified, and CMMI Level 3, ensuring high standards of quality, security and compliance.</p>
+        <div class="excel__media excel__media--certs"><img src="assets/figma-atlas.png" alt="ISO 9001, ISO 27001 and CMMI Level 3 certification marks" style="height:21402.94%;left:-310.15%;top:-16654.41%;width:589.1%"></div>
+      </article>
+      <article class="excel__card">
+        <div class="excel__media"><img class="hd hd--contain" src="assets/ai-icon-services.jpg" alt=""></div>
+        <h3 class="excel__name">Comprehensive Services</h3>
+        <p class="excel__text">Offering full-cycle support from consultation to deployment, ensuring seamless integration and long-term success.</p>
+      </article>
+    </div>
+  </div>
+</section>

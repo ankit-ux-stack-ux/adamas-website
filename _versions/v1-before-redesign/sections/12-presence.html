@@ -1,0 +1,84 @@
+<!-- Fold 12 · Global presence · Figma 9294:30 -->
+<style>
+/* One fold = one screen. The container is a flex column limited to the fold's inner height;
+   the map row absorbs the squeeze: it starts at the full-width map height and shrinks, and the
+   map inside is as wide as that row's height allows (aspect kept, so the map keeps its shape). */
+.presence { background: #dceeff; container-type: inline-size; }
+.presence > .container { flex: 0 1 auto; min-height: 0; max-height: calc(var(--fold-inner) - 1px); display: flex; flex-direction: column; } /* -1px: sub-pixel headroom */
+.presence > .container > * { flex-shrink: 0; }
+.presence__eyebrow { font-size: clamp(16px, 2.2vh, 23px); font-weight: 600; line-height: 1.3; color: var(--c-blue); }
+.presence__title { margin-top: clamp(8px, 1.9vh, 20px); font-size: clamp(28px, 4.2vh, 44px); font-weight: 600; line-height: 1.3; color: var(--c-text); }
+.presence > .container > .presence__stage {
+  flex: 0 1 calc(min(var(--page-max), 100cqw - 2 * var(--page-gutter)) * 635 / 1419); min-height: 0;
+  margin-top: clamp(10px, 1.9vh, 20px); container-type: size;
+}
+.presence__map { position: relative; overflow: hidden; margin-inline: auto; width: min(100cqw, 100cqh * 1419 / 635); aspect-ratio: 1419 / 635; }
+.presence__map { border-radius: 18px; }
+/* City pins: real HTML on top of the HD map (the old map had labels baked into a low-res image).
+   Positions are % of the map box, measured from the glowing points in ai-world-map.jpg (cover-fitted). */
+.presence__pin { position: absolute; left: var(--x); top: var(--y); width: 0; height: 0; }
+.presence__pin::before { content: ""; position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 3px var(--c-blue), 0 0 14px 4px rgba(18,99,220,.45); }
+.presence__pin span { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap;
+  padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--c-text);
+  font-size: clamp(11px, 1.3vh, 14px); font-weight: 600; box-shadow: 0 4px 14px rgba(6,31,54,.15); }
+.presence__pin--hq::before { box-shadow: 0 0 0 3px #f28c28, 0 0 16px 5px rgba(242,140,40,.5); }
+.presence__pin--hq span { background: #f28c28; color: #fff; }
+.presence__pin--below span { bottom: auto; top: 14px; }
+.presence__offices { margin-top: clamp(10px, 1.9vh, 20px); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.7vh, 18px); align-items: start; }
+.presence__office {
+  min-width: 0; min-height: clamp(140px, 20vh, 275px); padding: clamp(14px, 2.5vh, 26px); overflow: hidden;
+  display: flex; flex-direction: column; gap: clamp(6px, 1.5vh, 16px); line-height: 1.3;
+  background: #fff; border: 1px solid #d8e5f2; border-radius: 14px;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+.presence__office:hover { box-shadow: 0 8px 24px rgba(6,31,54,.1); transform: translateY(-2px); }
+.presence__region { font-size: clamp(11px, 1.15vh, 12px); font-weight: 600; color: var(--c-blue); }
+.presence__city { font-size: clamp(17px, 2.2vh, 23px); font-weight: 600; color: var(--c-text); }
+.presence__addr { font-size: clamp(13px, 1.53vh, 16px); font-style: normal; color: #687786; }
+.presence__office--hq { background: #061f36; }
+.presence__office--hq .presence__region { color: #83d5fb; }
+.presence__office--hq .presence__city { color: #fff; }
+.presence__office--hq .presence__addr { color: #c5d8e9; }
+</style>
+
+<section class="presence fold" id="presence" data-figma="9294:30">
+  <div class="container">
+    <h2 class="presence__title">Explore our global presence around the world</h2>
+    <div class="presence__stage"><div class="presence__map">
+      <img class="hd" src="assets/ai-world-map.jpg" alt="World map showing Adamas offices in Palo Alto, London, Dubai, Bengaluru and Kolkata">
+      <div class="presence__pin" style="--x:14.5%;--y:38.7%" aria-hidden="true"><span>Palo Alto</span></div>
+      <div class="presence__pin" style="--x:49.1%;--y:27.7%" aria-hidden="true"><span>London</span></div>
+      <div class="presence__pin" style="--x:62.6%;--y:47.1%" aria-hidden="true"><span>Dubai</span></div>
+      <div class="presence__pin presence__pin--hq presence__pin--below" style="--x:69.3%;--y:57.8%" aria-hidden="true"><span>Bengaluru</span></div>
+      <div class="presence__pin" style="--x:75.9%;--y:50.5%" aria-hidden="true"><span>Kolkata</span></div>
+    </div></div>
+    <div class="presence__offices">
+      <div class="presence__office presence__office--hq">
+        <p class="presence__region">YOUR DELIVERY CENTRE</p>
+        <h3 class="presence__city">Bengaluru</h3>
+        <address class="presence__addr">2727, 27th Main Road, 16th Cross, HSR Layout, Bengaluru, Karnataka 560102</address>
+      </div>
+      <div class="presence__office">
+        <p class="presence__region">UNITED KINGDOM</p>
+        <h3 class="presence__city">London</h3>
+        <address class="presence__addr">39 Roxborough Road<br>Harrow, London<br>United Kingdom HA1 1NS</address>
+      </div>
+      <div class="presence__office">
+        <p class="presence__region">UNITED STATES</p>
+        <h3 class="presence__city">Palo Alto</h3>
+        <address class="presence__addr">530 Lytton Avenue, 2nd Floor<br>Palo Alto, CA 94301</address>
+      </div>
+      <div class="presence__office">
+        <p class="presence__region">UNITED ARAB EMIRATES</p>
+        <h3 class="presence__city">Dubai</h3>
+        <address class="presence__addr">Dubai, United Arab Emirates</address>
+      </div>
+      <div class="presence__office">
+        <p class="presence__region">INDIA</p>
+        <h3 class="presence__city">Kolkata</h3>
+        <address class="presence__addr">Haute Street, 86 A, Topsia Road<br>Kolkata, West Bengal 700046</address>
+      </div>
+    </div>
+  </div>
+</section>

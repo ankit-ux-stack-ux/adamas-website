@@ -1,0 +1,136 @@
+<!-- Fold 14 · Footer · Figma 9294:32 · design language v2 (dark rounded panel) -->
+<style>
+/* Design language v2: dark footer like bdemerson's — a rounded near-black panel inset from the
+   viewport edges (same look as section.fold.is-dark::before). Not bound to one screen. */
+.footer {
+  position: relative; isolation: isolate; color: var(--on-dark-muted);
+  padding: calc(var(--panel-inset) + clamp(48px, 8vh, 96px)) 0 calc(var(--panel-inset) + clamp(24px, 3.5vh, 40px));
+}
+.footer::before {
+  content: ""; position: absolute; inset: var(--panel-inset); z-index: -1; border-radius: var(--panel-radius);
+  background:
+    radial-gradient(55% 45% at 85% 0%, rgba(18, 102, 223, .20), transparent 70%),
+    radial-gradient(45% 40% at 0% 100%, rgba(18, 102, 223, .10), transparent 70%),
+    var(--dark);
+}
+.footer__inner { display: flex; flex-direction: column; gap: clamp(36px, 5.5vh, 56px); }
+.footer__top { display: grid; grid-template-columns: minmax(0, 390fr) repeat(4, minmax(0, 175fr)); gap: clamp(28px, 3.4vw, 53px); align-items: start; }
+.footer__company { min-width: 0; display: flex; flex-direction: column; gap: 14px; line-height: 1.4; }
+/* The logo has dark lettering, so it sits on a small white plate to stay legible on the dark panel. */
+.footer__brand { display: inline-flex; align-self: flex-start; padding: 10px 14px; margin-bottom: 8px; border-radius: 12px; background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }
+.footer__brand img { width: 190px; height: auto; } /* HD logo */
+.footer__region { font-size: 15px; font-weight: 600; color: #fff; }
+.footer__region + .footer__contact { margin-top: -8px; }
+.footer__contact { font-size: 13px; white-space: pre; }
+.footer a { transition: color .15s ease; }
+.footer__contact a:hover, .footer__col a:hover, .footer__legal a:hover, .footer__legal button:hover { color: #fff; }
+
+.footer__col { min-width: 0; display: flex; flex-direction: column; gap: 18px; line-height: 1.4; }
+.footer__head { font-size: 12px; font-weight: 600; letter-spacing: .08em; line-height: 1.4; color: rgba(226, 232, 240, .45); }
+.footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.footer__col a { font-size: 14px; color: rgba(226, 232, 240, .75); }
+
+.footer__offices { padding-top: clamp(28px, 4vh, 40px); border-top: 1px solid var(--dark-line); display: flex; flex-direction: column; gap: 22px; }
+.footer__office-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(24px, 3vw, 50px); align-items: start; }
+.footer__office { min-width: 0; display: flex; flex-direction: column; gap: 10px; line-height: 1.4; }
+.footer__city { font-size: 16px; font-weight: 600; color: #fff; }
+.footer__addr { font-size: 13px; font-style: normal; color: var(--on-dark-muted); }
+
+.footer__legal { display: grid; grid-template-columns: minmax(0, 310fr) minmax(0, 600fr) minmax(0, 300fr); align-items: center; gap: 35px;
+  padding-top: clamp(20px, 3vh, 28px); border-top: 1px solid var(--dark-line); font-size: 12px; line-height: 1.4; color: rgba(226, 232, 240, .55); }
+.footer__copy { min-width: 0; }
+.footer__policies { min-width: 0; display: flex; flex-wrap: wrap; gap: 0; }
+.footer__social { min-width: 0; display: flex; align-items: center; justify-content: flex-end; }  /* right edge flush with the container */
+.footer__policies a + a { margin-left: 1.25em; }
+.footer__sep { margin: 0 .75em; opacity: .5; }
+.footer__legal a, .footer__legal button { color: inherit; }
+.footer__legal button { background: none; border: 0; padding: 0; font-size: inherit; line-height: inherit; transition: color .15s ease; }
+</style>
+
+<footer class="footer" id="footer" data-figma="9294:32">
+  <div class="footer__inner container">
+    <div class="footer__top">
+      <div class="footer__company">
+        <a class="footer__brand" href="#top" aria-label="Adamas Tech Consulting — back to top">
+          <img src="assets/logo.png" alt="Adamas Tech Consulting">
+        </a>
+        <p class="footer__region">India</p>
+        <p class="footer__contact"><a href="tel:+916296680677">+91-6296680677</a>    <a href="mailto:marketing@adamastech.in">marketing@adamastech.in</a></p>
+        <p class="footer__region">UK &amp; Ireland</p>
+        <p class="footer__contact"><a href="mailto:info@adamastechconsulting.com">info@adamastechconsulting.com</a></p>
+        <p class="footer__region">GCC</p>
+        <p class="footer__contact"><a href="mailto:marketing@adamastech.in">marketing@adamastech.in</a></p>
+      </div>
+      <nav class="footer__col" aria-label="Company">
+        <p class="footer__head">COMPANY</p>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#">Team</a></li>
+          <li><a href="#case-studies">Case Studies</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Services">
+        <p class="footer__head">SERVICES</p>
+        <ul>
+          <li><a href="#services">Cloud Services</a></li>
+          <li><a href="#services">Digital Transformation</a></li>
+          <li><a href="#services">Data &amp; AI Services</a></li>
+          <li><a href="#services">SAP &amp; enterprise</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Solutions">
+        <p class="footer__head">SOLUTIONS</p>
+        <ul>
+          <li><a href="#solutions">Arivoo</a></li>
+          <li><a href="#solutions">Power Platform Solutions</a></li>
+          <li><a href="#solutions">Industrial Analytics</a></li>
+          <li><a href="#solutions">Asset Tracking</a></li>
+          <li><a href="#solutions">Text Classification</a></li>
+          <li><a href="#solutions">AI solutions</a></li>
+        </ul>
+      </nav>
+      <nav class="footer__col" aria-label="Insights">
+        <p class="footer__head">INSIGHTS</p>
+        <ul>
+          <li><a href="#contact">Events</a></li>
+          <li><a href="#stories">Blogs and resources</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer__offices">
+      <p class="footer__head">OUR OFFICES</p>
+      <div class="footer__office-row">
+        <div class="footer__office">
+          <p class="footer__city">London</p>
+          <address class="footer__addr">39 Roxborough Road<br>Harrow, London<br>United Kingdom HA1 1NS</address>
+        </div>
+        <div class="footer__office">
+          <p class="footer__city">Palo Alto</p>
+          <address class="footer__addr">530 Lytton Avenue, 2nd Floor<br>Palo Alto, CA 94301</address>
+        </div>
+        <div class="footer__office">
+          <p class="footer__city">Dubai</p>
+          <address class="footer__addr">Dubai<br>United Arab Emirates</address>
+        </div>
+        <div class="footer__office">
+          <p class="footer__city">Bengaluru</p>
+          <address class="footer__addr">2727, 27th Main Road<br>HSR Layout, Bengaluru<br>Karnataka 560102</address>
+        </div>
+        <div class="footer__office">
+          <p class="footer__city">Kolkata</p>
+          <address class="footer__addr">Haute Street, 86 A, Topsia Road<br>Kolkata, West Bengal 700046</address>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <p class="footer__copy">© 2026 Adamas Tech Consulting</p>
+      <p class="footer__policies"><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a><a href="#">Terms of Use</a><a href="#contact">Contact us</a></p>
+      <p class="footer__social"><a href="#">Facebook</a><span class="footer__sep">|</span><a href="#">LinkedIn</a><span class="footer__sep">|</span><button type="button">India ⌄</button></p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,187 @@
+<!-- Fold 07 · Industries · Figma 9294:25
+     Redesigned in review from a reference screenshot, in this page's design language:
+     - Left card: letter-spaced "ALL INDUSTRIES" label, 12 industries on a thin vertical track; the selected one gets a
+       blue track segment, a pixel-arrow icon and blue text.
+     - Right card: big heading + intro, then two cards — the selected industry (wide, with a line illustration around its
+       icon) and a peek at the next industry (narrow, fading title). Clicking/arrow keys swap both.
+     - No small chip above the heading: those labels were removed everywhere in review.
+     One-line industry copy is DRAFT (Figma only had Healthcare and Financial Services text). -->
+<style>
+.industries { --ind-line: #e8edf4; --ind-muted: #5b6678; }
+.ind {
+  display: grid; grid-template-columns: minmax(0, 335fr) minmax(0, 1046fr); gap: clamp(20px, 2.4vw, 36px);
+  height: min(760px, var(--fold-inner)); align-items: stretch;
+}
+.ind__nav, .industries .ind__panel {
+  min-height: 0; overflow: hidden; border-radius: 28px; background: #fbfcfe;
+  box-shadow: inset 0 0 0 1px #edf1f6, 0 24px 60px rgba(16, 40, 90, .06);
+}
+
+/* Left: industry list on a track */
+.ind__nav { display: flex; flex-direction: column; padding: clamp(20px, 3.4vh, 40px) clamp(20px, 2.2vw, 36px); }
+.ind__label { font-size: clamp(12px, 1.45vh, 15px); font-weight: 500; letter-spacing: .2em; color: var(--c-text); }
+.ind__list { list-style: none; margin: clamp(14px, 3vh, 36px) 0 0; padding: 0; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid var(--ind-line); }
+.ind__item { position: relative; display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; text-align: left;
+  padding: clamp(2px, .5vh, 6px) 0 clamp(2px, .5vh, 6px) clamp(16px, 1.6vw, 24px);
+  font-size: clamp(14px, 1.75vh, 18px); font-weight: 500; color: #3a4558; transition: color .2s ease; }
+.ind__item::before { content: ""; position: absolute; left: -1px; top: -4px; bottom: -4px; width: 2px; border-radius: 2px;
+  background: var(--c-blue); transform: scaleY(0); transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.ind__item:hover { color: var(--c-blue); }
+.ind__item[aria-pressed="true"] { color: var(--c-blue); }
+.ind__item[aria-pressed="true"]::before { transform: scaleY(1); }
+.ind__pix { width: 0; height: 16px; flex: none; overflow: hidden; transition: width .25s ease; }
+.ind__item[aria-pressed="true"] .ind__pix { width: 16px; }
+.ind__item:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 2px; border-radius: 6px; }
+
+/* Right: heading + two cards */
+.industries .ind__panel { display: flex; flex-direction: column; padding: clamp(22px, 4vh, 48px) clamp(24px, 2.6vw, 40px); }
+.ind__title { font-size: clamp(36px, 6.2vh, 72px); font-weight: 700; line-height: 1.15; letter-spacing: -.025em; color: var(--c-text); }
+.ind__lede { max-width: 760px; margin-top: clamp(10px, 2.2vh, 26px); font-size: clamp(15px, 2.05vh, 22px); line-height: 1.45; color: var(--ind-muted); }
+.ind__cards { flex: 1; min-height: 0; margin-top: clamp(16px, 4vh, 56px); display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(14px, 1.6vw, 24px); }
+.ind__card { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: 22px; background: #fff;
+  box-shadow: inset 0 0 0 1px #edf1f6, 0 14px 36px rgba(16, 40, 90, .07);
+  padding: clamp(16px, 3vh, 34px) clamp(18px, 1.8vw, 30px); display: flex; flex-direction: column; color: inherit;
+  transition: transform .25s ease, box-shadow .25s ease; }
+.ind__card:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px #d9e4f2, 0 20px 44px rgba(16, 40, 90, .1); }
+.ind__card-title { position: relative; z-index: 1; font-size: clamp(24px, 4.2vh, 44px); font-weight: 600; letter-spacing: -.015em; line-height: 1.2; color: var(--c-blue); }
+.ind__card--peek .ind__card-title { font-size: clamp(20px, 3.3vh, 34px); overflow-wrap: anywhere; background: linear-gradient(90deg, var(--c-blue) 35%, rgba(18, 99, 220, .25)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ind__card-text { position: relative; z-index: 1; margin-top: auto; max-width: 340px; font-size: clamp(14px, 1.95vh, 20px); line-height: 1.45; color: #3a4558; }
+.ind__go { position: relative; z-index: 1; margin-top: clamp(10px, 2vh, 24px); width: clamp(40px, 5.6vh, 60px); height: clamp(40px, 5.6vh, 60px); flex: none;
+  display: grid; place-items: center; border-radius: 12px; background: #fff;
+  box-shadow: inset 0 0 0 1px #e3ebf3, 0 6px 16px rgba(16, 40, 90, .08); transition: box-shadow .2s ease, transform .2s ease; }
+.ind__card:hover .ind__go { box-shadow: inset 0 0 0 1px var(--c-blue), 0 8px 20px rgba(18, 99, 220, .18); transform: translateX(3px); }
+.ind__go svg { width: 18px; height: 18px; }
+/* Illustration lives in the right half; the text keeps to the left half so they never touch. */
+.ind__art { position: absolute; right: 3%; top: 50%; translate: 0 -42%; width: min(46%, 62vh * .5); max-width: 300px; aspect-ratio: 1; pointer-events: none; }
+.ind__card--main .ind__card-text { max-width: 48%; }
+.ind__art .icon { color: #9fb4d6; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.ind__swap { animation: ind-in .45s cubic-bezier(.22, 1, .36, 1) both; }
+.ind__card--peek.ind__swap { animation-delay: .06s; }
+@keyframes ind-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .ind__swap { animation: none; } }
+</style>
+
+<!-- Icons: pixel arrow + one stroke icon per industry -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ind-pix" viewBox="0 0 16 16"><g fill="currentColor"><rect x="2" y="1" width="2.4" height="2.4"/><rect x="2" y="5" width="2.4" height="2.4"/><rect x="2" y="9" width="2.4" height="2.4"/><rect x="2" y="13" width="2.4" height="2.4"/><rect x="6.5" y="4" width="2.4" height="2.4" opacity=".7"/><rect x="6.5" y="10" width="2.4" height="2.4" opacity=".7"/><rect x="10.5" y="7" width="2.4" height="2.4"/></g></symbol>
+  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <symbol id="ind-healthcare" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/><path d="M7.5 12h2.3l1.4-2.4 2 4.6 1.4-2.2h2"/></symbol>
+    <symbol id="ind-finance" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.7-2.7-3-6-3"/></symbol>
+    <symbol id="ind-retail" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol>
+    <symbol id="ind-education" viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11v4.2c0 1.6 2.5 3.3 5.5 3.3s5.5-1.7 5.5-3.3V11M21.5 9v5"/></symbol>
+    <symbol id="ind-technology" viewBox="0 0 24 24"><path d="M10 18h4M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.4 10.9V16h6.8v-2.1A6 6 0 0 0 12 3Z"/><path d="M17.5 6.5H21M17.5 10.5H21M19 6.5v4"/></symbol>
+    <symbol id="ind-manufacturing" viewBox="0 0 24 24"><path d="M3 20V10.5l5 3v-3l5 3V6h4.5v14H3Z"/><path d="M7 17h2M11.5 17h2"/></symbol>
+    <symbol id="ind-government" viewBox="0 0 24 24"><path d="M3.5 9h17L12 4 3.5 9Z"/><path d="M6 9v8M10 9v8M14 9v8M18 9v8M3.5 20h17"/></symbol>
+    <symbol id="ind-energy" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></symbol>
+    <symbol id="ind-legal" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7 2.5 13h5L5 7ZM19 7l-2.5 6h5L19 7Z"/></symbol>
+    <symbol id="ind-software" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5M13 5l-2 14"/></symbol>
+    <symbol id="ind-marketing" viewBox="0 0 24 24"><path d="M4 10v4h3l8 4.5V5.5L7 10H4Z"/><path d="M18.5 9a4 4 0 0 1 0 6M7 14l1 5h2.5l-1-5"/></symbol>
+    <symbol id="ind-startups" viewBox="0 0 24 24"><path d="M14.5 3.5c3 0 6 3 6 6-1.8 4-5.6 7.2-8 8.3l-5.3-5.3c1.1-2.4 4.3-6.2 7.3-9Z"/><circle cx="15" cy="9" r="1.6"/><path d="M8.5 15.5 4 20M6 13l-2.5.5L3 16M11 18l-.5 2.5L8 21"/></symbol>
+  </g>
+</svg>
+
+<section class="industries fold" id="industries" data-figma="9294:25">
+  <div class="ind container">
+    <nav class="ind__nav" aria-label="All industries">
+      <p class="ind__label">ALL INDUSTRIES</p>
+      <ul class="ind__list">
+        <li><button class="ind__item" type="button" aria-pressed="true"><svg class="ind__pix"><use href="#ind-pix"/></svg>Healthcare</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Financial Services</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Retail</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Education</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Technology</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Manufacturing</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Government</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Energy</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Legal (Law Firms)</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Software Development</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Marketing Agencies</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Startups</button></li>
+      </ul>
+    </nav>
+
+    <div class="ind__panel">
+      <h2 class="ind__title">Industry Growth</h2>
+      <p class="ind__lede">We deliver smart technology solutions that help businesses improve efficiency, simplify operations, and grow faster.</p>
+      <div class="ind__cards" aria-live="polite">
+        <a class="ind__card ind__card--main" href="#industries">
+          <h3 class="ind__card-title" data-f="title">Healthcare</h3>
+          <svg class="ind__art" viewBox="0 0 240 240" aria-hidden="true">
+            <g fill="none" stroke="#1263dc">
+              <circle cx="120" cy="120" r="112" stroke-opacity=".18" stroke-dasharray="2 5"/>
+              <circle cx="120" cy="120" r="96" stroke-opacity=".35"/>
+              <path d="M120 44 179 72 194 136 153 187H87L46 136 61 72Z" stroke-opacity=".14" fill="#fff"/>
+              <path d="M0 150H46M194 150H240M190 0V240" stroke-opacity=".16"/>
+            </g>
+            <circle cx="186" cy="34" r="3" fill="#1263dc" fill-opacity=".35"/>
+            <circle cx="44" cy="150" r="3.5" fill="#fff" stroke="#1263dc" stroke-opacity=".35"/>
+            <use class="icon" href="#ind-healthcare" data-f="icon" x="92" y="92" width="56" height="56"/>
+          </svg>
+          <p class="ind__card-text" data-f="text">Patient-centred platforms and connected systems that enable better healthcare outcomes.</p>
+          <span class="ind__go" aria-hidden="true"><svg><use href="#ind-pix" style="color:var(--c-blue)"/></svg></span>
+        </a>
+        <a class="ind__card ind__card--peek" href="#industries">
+          <h3 class="ind__card-title" data-f="title">Financial Services</h3>
+          <p class="ind__card-text" data-f="text">Secure, resilient platforms for banking, lending and insurance.</p>
+          <span class="ind__go" aria-hidden="true"><svg><use href="#ind-pix" style="color:var(--c-blue)"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(() => {
+  const root = document.getElementById('industries');
+  if (!root) return;
+  // Draft one-liners (Figma only had copy for Healthcare and Financial Services).
+  const DATA = [
+    ['Healthcare', 'healthcare', 'Patient-centred platforms and connected systems that enable better healthcare outcomes.'],
+    ['Financial Services', 'finance', 'Secure, resilient platforms for banking, lending and insurance.'],
+    ['Retail', 'retail', 'Unified commerce, inventory and customer data in one view.'],
+    ['Education', 'education', 'Arivoo runs universities, schools and learning programmes end to end.'],
+    ['Technology', 'technology', 'Your path to ISO 27001 and SOC 2 compliance.'],
+    ['Manufacturing', 'manufacturing', 'Connected plants, predictive maintenance and secure operations.'],
+    ['Government', 'government', 'Sovereign cloud and e-governance services citizens can trust.'],
+    ['Energy', 'energy', 'Asset tracking and analytics for resilient energy operations.'],
+    ['Legal (Law Firms)', 'legal', 'Confidential document workflows and secure client data.'],
+    ['Software Development', 'software', 'DevSecOps pipelines that ship faster and safer.'],
+    ['Marketing Agencies', 'marketing', 'Data, automation and AI that scale your client work.'],
+    ['Startups', 'startups', 'From MVP to scale on a cloud foundation built to grow.'],
+  ];
+  const items = [...root.querySelectorAll('.ind__item')];
+  const main = root.querySelector('.ind__card--main');
+  const peek = root.querySelector('.ind__card--peek');
+
+  const fill = (card, d) => {
+    card.querySelector('[data-f="title"]').textContent = d[0];
+    card.querySelector('[data-f="text"]').textContent = d[2];
+    const icon = card.querySelector('[data-f="icon"]');
+    if (icon) icon.setAttribute('href', '#ind-' + d[1]);
+    card.setAttribute('aria-label', 'Explore ' + d[0]);
+    card.classList.remove('ind__swap'); void card.offsetWidth; card.classList.add('ind__swap');
+  };
+  const select = (i, focus) => {
+    items.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+    fill(main, DATA[i]);
+    fill(peek, DATA[(i + 1) % DATA.length]);
+    if (focus) items[i].focus();
+  };
+  items.forEach((b, i) => {
+    b.addEventListener('click', () => select(i));
+    b.addEventListener('keydown', (e) => {
+      const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault(); select((i + d + items.length) % items.length, true);
+    });
+  });
+  // The peek card opens the next industry.
+  peek.addEventListener('click', (e) => {
+    e.preventDefault();
+    const i = items.findIndex((b) => b.getAttribute('aria-pressed') === 'true');
+    select((i + 1) % items.length);
+  });
+})();
+</script>

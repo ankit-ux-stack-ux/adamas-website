@@ -1,0 +1,148 @@
+<!-- Fold 01 · Hero and navigation · Figma 9293:744
+     Design language v2 (review: "redesign using bdemerson.com, keep the font"):
+     - Dark rounded panel; copy centred (the 3D side visual was removed for now in review).
+     - Only "Book a consultation" carries an arrow (on the right); "Explore services" is a quiet outline; nav CTA has no icon.
+     - Floating dark-glass nav, fixed to the top of the window; hides while scrolling down, returns on scroll up.
+     - Buttons use the shared .cta style; the three feature cards sit along the bottom as dark-glass photo cards.
+     - Page-load motion: panel fades in, copy rises, the 3D panels slide in one by one and then float gently. -->
+
+<!-- Shared icon sprite (used by every fold): simple arrow (review: replaced the pixel-arrow pattern) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pix" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<style>
+/* ---------- Nav (fixed, dark glass) ---------- */
+.nav {
+  position: fixed; z-index: 50; top: clamp(22px, 3.4vh, 36px); left: 50%; translate: -50% 0;
+  width: min(var(--page-max), 100% - 2 * var(--page-gutter));
+  display: flex; align-items: center; gap: 20px; height: clamp(52px, 6.4vh, 62px); padding: 0 6px 0 16px;
+  border-radius: 15px; background: rgba(30, 34, 46, .8); border: 1px solid rgba(255, 255, 255, .16);
+  backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .06);
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .35s ease;
+}
+.nav.is-hidden { transform: translateY(calc(-100% - 24px)); opacity: 0; }
+.nav__logo img { height: clamp(30px, 3.8vh, 38px); width: auto; filter: brightness(0) invert(1); } /* white logo on the dark nav, as in the reference */
+.nav__links { flex: 1; display: flex; justify-content: center; gap: clamp(16px, 2vw, 30px); }
+.nav__item { display: inline-flex; align-items: center; gap: 2px; padding: 6px 0; border: 0; background: none;
+  font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .86); transition: color .2s ease; }
+.nav__item:hover { color: #fff; }
+.nav__item img { width: 18px; height: 18px; opacity: .7; transform: rotate(-90deg) scaleY(-1); }
+.nav__locale { font-size: 13px; }
+.nav .cta__in { height: clamp(36px, 4.6vh, 46px); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; isolation: isolate; height: 100vh; height: 100svh; color: #fff;
+  display: flex; flex-direction: column;
+  padding: calc(clamp(22px, 3.4vh, 36px) + clamp(52px, 6.4vh, 62px) + clamp(12px, 3vh, 40px)) 0 clamp(22px, 4vh, 48px);
+}
+.hero__grid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; text-align: center; } /* side visual removed for now (review) */
+.hero__copy { max-width: 920px; display: flex; flex-direction: column; align-items: center; }
+.hero__title { font-size: clamp(38px, 6.4vh, 70px); font-weight: 600; line-height: 1.06; letter-spacing: -.028em; text-wrap: balance; }
+.hero__lede { max-width: 680px; margin-top: clamp(14px, 2.4vh, 26px); font-size: clamp(15px, 2vh, 19px); line-height: 1.55; color: var(--on-dark-muted); }
+/* Secondary hero action: quiet outline, no icon (review: "Explore services has too much emphasis") */
+.hero__ghost { display: inline-flex; align-items: center; height: calc(clamp(38px, 4.6vh, 46px) + 5px); padding: 0 20px; border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, .2); color: rgba(255, 255, 255, .82); font-size: clamp(13px, 1.5vh, 15px); font-weight: 500;
+  transition: border-color .2s ease, color .2s ease, background .2s ease; }
+.hero__ghost:hover { border-color: rgba(255, 255, 255, .45); color: #fff; background: rgba(255, 255, 255, .04); }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: clamp(18px, 3.4vh, 36px); }
+
+
+/* Bottom rail: three feature cards */
+.hero__rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); margin-top: clamp(14px, 3vh, 36px); }
+.feature-card { position: relative; overflow: hidden; height: clamp(104px, 16vh, 180px); border-radius: 16px;
+  border: 1px solid var(--dark-line); display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(12px, 2vh, 20px); color: #fff;
+  transition: transform .25s ease, border-color .25s ease; }
+.feature-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.feature-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 7, 13, .92) 0%, rgba(5, 7, 13, .55) 55%, rgba(5, 7, 13, .15) 100%); }
+.feature-card:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .45); }
+.feature-card:hover > img { transform: scale(1.05); }
+.feature-card__caption { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.feature-card__kicker { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #9cc3ff; }
+.feature-card__title { margin-top: 4px; font-size: clamp(14px, 1.9vh, 18px); font-weight: 600; line-height: 1.25; }
+.feature-card__go { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: #fff; color: var(--blue); transition: translate .2s ease; }
+.feature-card__go svg { width: 14px; height: 14px; }
+.feature-card:hover .feature-card__go { translate: 3px 0; }
+
+/* Load motion */
+.hero::before { animation: hero-fade 1.2s ease both; }
+.hero__title  { animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) .2s both; }
+.hero__lede   { animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) .35s both; }
+.hero__actions{ animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) .5s both; }
+.feature-card { animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) both; }
+.feature-card:nth-child(1) { animation-delay: .9s; } .feature-card:nth-child(2) { animation-delay: 1s; } .feature-card:nth-child(3) { animation-delay: 1.1s; }
+.nav { animation: nav-drop .8s cubic-bezier(.22, 1, .36, 1) .1s both; }
+@keyframes hero-fade { from { opacity: 0; } }
+@keyframes hero-rise { from { opacity: 0; translate: 0 24px; } }
+@keyframes nav-drop { from { opacity: 0; translate: -50% -20px; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero::before, .hero__title, .hero__lede, .hero__actions, .feature-card, .nav { animation: none; }
+}
+</style>
+
+<nav class="nav" aria-label="Main">
+  <a class="nav__logo" href="#top"><img src="assets/logo.png" alt="Adamas Tech Consulting"></a>
+  <div class="nav__links">
+    <button class="nav__item" type="button">About Us<img src="assets/chevron-nav.svg" alt=""></button>
+    <button class="nav__item" type="button">Services<img src="assets/chevron-nav.svg" alt=""></button>
+    <button class="nav__item" type="button">Solutions<img src="assets/chevron-nav.svg" alt=""></button>
+    <a class="nav__item" href="#case-studies">Case Studies</a>
+    <button class="nav__item" type="button">Insights<img src="assets/chevron-nav.svg" alt=""></button>
+  </div>
+  <button class="nav__item nav__locale" type="button">🇮🇳 India<img src="assets/chevron-nav.svg" alt=""></button>
+  <a class="cta cta--light cta--plain" href="#contact"><span class="cta__in">Talk to an expert</span></a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero__grid container">
+    <div class="hero__copy">
+      <h1 class="hero__title">Powering Enterprise Excellence With Cloud, SAP &amp; AI</h1>
+      <p class="hero__lede">Accelerating digital sovereignty, automated e-invoicing compliance, and mission-critical cloud modernisation for governments and top enterprises across India.</p>
+      <div class="hero__actions">
+        <a class="cta cta--end" href="#contact"><span class="cta__in">Book a consultation<span class="cta__ico"><svg><use href="#pix"/></svg></span></span></a>
+        <a class="hero__ghost" href="#services">Explore services</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__rail container">
+    <a class="feature-card" href="#contact">
+      <img src="assets/hero-house-of-lords.png" alt="House of Lords — Westminster at dusk">
+      <div class="feature-card__caption">
+        <div><p class="feature-card__kicker">Event · 26 November 2026</p><p class="feature-card__title">Join us at the House of Lords, London</p></div>
+        <span class="feature-card__go" aria-hidden="true"><svg><use href="#pix"/></svg></span>
+      </div>
+    </a>
+    <a class="feature-card" href="#solutions">
+      <img src="assets/hero-arivoo.png" alt="Arivoo — Student on a university campus">
+      <div class="feature-card__caption">
+        <div><p class="feature-card__kicker">Solutions</p><p class="feature-card__title">Arivoo runs universities, schools and learning programmes</p></div>
+        <span class="feature-card__go" aria-hidden="true"><svg><use href="#pix"/></svg></span>
+      </div>
+    </a>
+    <a class="feature-card" href="#case-studies">
+      <img src="assets/hero-sap-treasury.png" alt="SAP Treasury — Finance analytics workspace">
+      <div class="feature-card__caption">
+        <div><p class="feature-card__kicker">Case study</p><p class="feature-card__title">How SAP Treasury improved cash forecasting by 30%</p></div>
+        <span class="feature-card__go" aria-hidden="true"><svg><use href="#pix"/></svg></span>
+      </div>
+    </a>
+  </div>
+</header>
+
+<script>
+(() => {
+  // Nav: hide while scrolling down, show again on scroll up (and always near the top).
+  const nav = document.querySelector('.nav');
+  if (!nav) return;
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    nav.classList.toggle('is-hidden', y > 160 && y > last + 2);
+    if (y < last - 2 || y <= 160) nav.classList.remove('is-hidden');
+    last = y;
+  }, { passive: true });
+})();
+</script>

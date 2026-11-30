@@ -1,0 +1,102 @@
+<!-- Fold 02 · Latest stories · Figma 9294:19
+     Changes from Figma (agreed in review, option B):
+     - Carousel arrows replaced by a grid: one featured story on the left, three compact stories stacked on the right.
+     - "View all stories" removed (Figma review).
+     - Every card is fully clickable, carries a type label, and shares the hero cards' hover.
+     - Empty space under the fold trimmed (equal top/bottom padding).
+     Design language v2: light fold, centred header, .card story cards, 12px image corners,
+     "Read …" cues as .cta--soft (spans: the whole card is the link), "View all stories" as a centred .cta under the grid.
+     The fold content fills --fold-inner; the featured photo absorbs the spare height so the fold never spills.
+     Side stories are the three articles that used to be fold 11 (removed in review; file kept in sections/_removed/). Article pages do not exist yet, so the cards link to "#". -->
+<style>
+.stories__inner { height: var(--fold-inner); display: flex; flex-direction: column; gap: clamp(14px, 3vh, 32px); }
+.stories__head { flex: none; }
+.stories__grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: clamp(16px, 1.7vw, 24px); }
+.stories__foot { flex: none; display: flex; justify-content: center; }
+
+/* Shared card behaviour (matches hero cards: lift + photo zoom). */
+.story { display: flex; min-height: 0; overflow: hidden; color: inherit; transition: transform .25s ease, box-shadow .25s ease; }
+.story:hover { transform: translateY(-4px); box-shadow: 0 4px 16px rgba(255, 255, 255, .16), 0 20px 40px -4px rgba(16, 40, 90, .12), 0 2px 6px -1px rgba(0, 0, 0, .12); }
+.story__media { position: relative; overflow: hidden; flex: none; border-radius: 12px; }
+.story__media img { position: absolute; max-width: none; transition: transform .6s cubic-bezier(.22, 1, .36, 1); transform-origin: center; }
+.story:hover .story__media img { transform: scale(1.05); }
+.story__meta { font-size: 14px; font-weight: 600; line-height: 1.3; letter-spacing: .02em; color: var(--blue); }
+.story__meta span { color: var(--ink-muted); font-weight: 500; }
+.story__headline { font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); transition: color .2s ease; }
+.story:hover .story__headline { color: var(--blue); }
+.story:hover .cta__ico svg { translate: 2px 0; }
+
+/* Featured (left): photo on top (inset, 12px corners), copy below. The photo takes the spare height. */
+.story--feature { flex-direction: column; padding: clamp(6px, 1vh, 10px); }
+.story--feature .story__media { flex: 1 1 0; min-height: 60px; }
+.story__crop { position: absolute; inset: 0; }
+.story--feature .story__copy { flex: none; padding: clamp(10px, 2vh, 22px) clamp(10px, 1.2vw, 18px) clamp(6px, 1.2vh, 12px); display: flex; flex-direction: column; align-items: flex-start; gap: clamp(5px, 1.1vh, 12px); }
+.story--feature .story__meta { font-size: clamp(12px, 1.5vh, 15px); }
+.story--feature .story__headline { font-size: clamp(19px, 2.7vh, 28px); }
+.story__summary { font-size: clamp(13px, 1.63vh, 17px); line-height: 1.4; color: var(--ink-muted); }
+.story--feature .cta { margin-top: clamp(2px, .6vh, 8px); }
+
+/* Compact (right): square thumbnail + copy, three stacked. */
+.stories__side { min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.7vh, 18px); }
+.story--compact { align-items: center; gap: clamp(14px, 1.4vw, 20px); padding: clamp(6px, 1vh, 10px); }
+/* Thumbnail stays square; its size follows the card (and so the screen) height. */
+.story--compact .story__media { height: 100%; max-height: calc(var(--fold-inner) * .22); aspect-ratio: 1 / 1; }
+.story--compact .story__copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(4px, .9vh, 10px); padding-right: 10px; }
+.story--compact .story__meta { font-size: clamp(11px, 1.25vh, 13px); }
+.story--compact .story__headline { font-size: clamp(15px, 1.82vh, 19px); }
+.story--compact .cta--soft .cta__in { height: clamp(28px, 3.4vh, 36px); font-size: clamp(12px, 1.4vh, 14px); }
+</style>
+
+<section class="stories fold" id="stories" data-figma="9294:19">
+  <div class="stories__inner container">
+    <div class="stories__head sec-head sec-head--left">
+      <h2 class="sec-title">Latest Insights, Success Stories<br>and What’s Next</h2>
+      <p class="sec-sub">Explore our latest news, client success stories, industry insights and<br>upcoming events shaping enterprise digital future.</p>
+    </div>
+
+    <div class="stories__grid">
+      <a class="story story--feature card" href="#stories">
+        <div class="story__media">
+          <div class="story__crop"><img class="hd" src="assets/ai-office-building.jpg" alt="Modern technology office building at dusk"></div>
+        </div>
+        <div class="story__copy">
+          <p class="story__meta">COMPANY NEWS <span>· 28 OCTOBER 2026</span></p>
+          <h3 class="story__headline">Adamas accelerates enterprise transformation with AI-driven solutions</h3>
+          <p class="story__summary">Discover how Adamas Tech Consulting is helping enterprises build resilient cloud foundations, modernise core systems, and make more confident business decisions.</p>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read full story</span></span>
+        </div>
+      </a>
+
+      <div class="stories__side">
+        <a class="story story--compact card" href="#">
+          <div class="story__media">
+            <img class="hd" src="assets/ai-data-illustration.jpg" alt="Enterprise data illustration">
+          </div>
+          <div class="story__copy">
+            <p class="story__meta">INSIGHT <span>· DATA INTELLIGENCE</span></p>
+            <h3 class="story__headline">Turning trusted enterprise data into sharper business decisions</h3>
+            <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read more</span></span>
+          </div>
+        </a>
+        <a class="story story--compact card" href="#">
+          <div class="story__media">
+            <img class="hd" src="assets/ai-lock-illustration.jpg" alt="Digital security lock illustration">
+          </div>
+          <div class="story__copy">
+            <p class="story__meta">INSIGHT <span>· DIGITAL RESILIENCE</span></p>
+            <h3 class="story__headline">Modernising critical systems with security built in</h3>
+            <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read more</span></span>
+          </div>
+        </a>
+        <a class="story story--compact card" href="#">
+          <div class="story__media"><img class="hd" src="assets/ai-ai-core.jpg" alt="Glowing AI chip illustration"></div>
+          <div class="story__copy">
+            <p class="story__meta">POINT OF VIEW <span>· ENTERPRISE AI</span></p>
+            <h3 class="story__headline">Responsible AI starts with the right operating model</h3>
+            <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read more</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
