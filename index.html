@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=1796040771">
+<link rel="stylesheet" href="base.css?v=1796040924">
 </head>
 <body>
 <!-- Fold 01 · Hero and navigation · Figma 9293:744 (updated to 9391:239: taller nav with full-colour logo, 3D glass feature cards)
@@ -146,14 +146,15 @@
 
 <script>
 (() => {
-  // Nav: hide while scrolling down, show again on scroll up (and always near the top).
+  // Nav: hides while scrolling down; comes back on scroll up, near the top, and on reaching the bottom of the page.
   const nav = document.querySelector('.nav');
   if (!nav) return;
   let last = scrollY;
+  const atBottom = y => y + innerHeight >= document.documentElement.scrollHeight - 8;
   addEventListener('scroll', () => {
     const y = scrollY;
-    nav.classList.toggle('is-hidden', y > 160 && y > last + 2);
-    if (y < last - 2 || y <= 160) nav.classList.remove('is-hidden');
+    if (y <= 160 || atBottom(y) || y < last - 2) nav.classList.remove('is-hidden');
+    else if (y > last + 2) nav.classList.add('is-hidden');
     last = y;
   }, { passive: true });
 })();
@@ -1549,6 +1550,6 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
   </div>
 </footer>
 
-<script src="app.js?v=1796040771"></script>
+<script src="app.js?v=1796040924"></script>
 </body>
 </html>
