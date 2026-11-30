@@ -7,10 +7,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=1796039658">
+<link rel="stylesheet" href="base.css?v=1796040771">
 </head>
 <body>
-<!-- Fold 01 · Hero and navigation · Figma 9293:744
+<!-- Fold 01 · Hero and navigation · Figma 9293:744 (updated to 9391:239: taller nav with full-colour logo, 3D glass feature cards)
      Design language v2 (review: "redesign using bdemerson.com, keep the font"):
      - Dark rounded panel; copy centred (the 3D side visual was removed for now in review).
      - Only "Book a consultation" carries an arrow (on the right); "Explore services" is a quiet outline; nav CTA has no icon.
@@ -28,15 +28,15 @@
 .nav {
   position: fixed; z-index: 50; top: clamp(22px, 3.4vh, 36px); left: 50%; translate: -50% 0;
   width: min(var(--page-max), 100% - 2 * var(--page-gutter));
-  display: flex; align-items: center; gap: 20px; height: clamp(52px, 6.4vh, 62px); padding: 0 6px 0 16px;
-  border-radius: 15px; background: rgba(30, 34, 46, .8); border: 1px solid rgba(255, 255, 255, .16);
+  display: flex; align-items: center; gap: 24px; height: clamp(56px, 8.7vh, 80px); padding: 0 clamp(14px, 1.7vw, 24px);
+  border-radius: 15px; background: rgba(30, 34, 46, .8); border: 1px solid rgba(255, 255, 255, .06);
   backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
   box-shadow: 0 12px 34px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .06);
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .35s ease;
 }
 .nav.is-hidden { transform: translateY(calc(-100% - 24px)); opacity: 0; }
-.nav__logo img { height: clamp(30px, 3.8vh, 38px); width: auto; filter: brightness(0) invert(1); } /* white logo on the dark nav, as in the reference */
-.nav__links { flex: 1; display: flex; justify-content: center; gap: clamp(16px, 2vw, 30px); }
+.nav__logo img { height: clamp(32px, 4.8vh, 44px); width: auto; } /* Figma revamp: full-colour logo on the dark nav */
+.nav__links { flex: 1; display: flex; justify-content: center; gap: clamp(16px, 2vw, 28px); }
 .nav__item { display: inline-flex; align-items: center; gap: 2px; padding: 6px 0; border: 0; background: none;
   font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .86); transition: color .2s ease; }
 .nav__item:hover { color: #fff; }
@@ -48,7 +48,7 @@
 .hero {
   position: relative; isolation: isolate; height: 100vh; height: 100svh; color: #fff;
   display: flex; flex-direction: column;
-  padding: calc(clamp(22px, 3.4vh, 36px) + clamp(52px, 6.4vh, 62px) + clamp(12px, 3vh, 40px)) 0 clamp(22px, 4vh, 48px);
+  padding: calc(clamp(22px, 3.4vh, 36px) + clamp(56px, 8.7vh, 80px) + clamp(12px, 3vh, 40px)) 0 clamp(22px, 4vh, 48px);
 }
 .hero__grid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; text-align: center; } /* side visual removed for now (review) */
 .hero__copy { max-width: 920px; display: flex; flex-direction: column; align-items: center; }
@@ -68,11 +68,11 @@
   border: 1px solid var(--dark-line); display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(12px, 2vh, 20px); color: #fff;
   transition: transform .25s ease, border-color .25s ease; }
 .feature-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
-.feature-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(5, 7, 13, .92) 0%, rgba(5, 7, 13, .55) 55%, rgba(5, 7, 13, .15) 100%); }
+.feature-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(69deg, rgba(0, 0, 0, .92) 6.8%, rgba(90, 121, 228, .15) 102%); } /* Figma revamp overlay */
 .feature-card:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .45); }
 .feature-card:hover > img { transform: scale(1.05); }
 .feature-card__caption { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.feature-card__kicker { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #9cc3ff; }
+.feature-card__kicker { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #fff; }
 .feature-card__title { margin-top: 4px; font-size: clamp(14px, 1.9vh, 18px); font-weight: 600; line-height: 1.25; }
 .feature-card__go { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: #fff; color: var(--blue); transition: translate .2s ease; }
 .feature-card__go svg { width: 14px; height: 14px; }
@@ -103,7 +103,7 @@
     <a class="nav__item" href="#case-studies">Case Studies</a>
     <button class="nav__item" type="button">Insights<img src="assets/chevron-nav.svg" alt=""></button>
   </div>
-  <button class="nav__item nav__locale" type="button">🇮🇳 India<img src="assets/chevron-nav.svg" alt=""></button>
+  <button class="nav__item nav__locale" type="button">India<img src="assets/chevron-nav.svg" alt=""></button>
   <a class="cta cta--light cta--plain" href="#contact"><span class="cta__in">Talk to an expert</span></a>
 </nav>
 
@@ -121,21 +121,21 @@
 
   <div class="hero__rail container">
     <a class="feature-card" href="#contact">
-      <img src="assets/hero-house-of-lords.png" alt="House of Lords — Westminster at dusk">
+      <img src="assets/fig-hero-event.jpg" alt="Event — glass panels in blue light">
       <div class="feature-card__caption">
         <div><p class="feature-card__kicker">Event · 26 November 2026</p><p class="feature-card__title">Join us at the House of Lords, London</p></div>
         <span class="feature-card__go" aria-hidden="true"><svg><use href="#pix"/></svg></span>
       </div>
     </a>
     <a class="feature-card" href="#solutions">
-      <img src="assets/hero-arivoo.png" alt="Arivoo — Student on a university campus">
+      <img src="assets/fig-hero-arivoo.jpg" alt="Arivoo — layered learning platform illustration">
       <div class="feature-card__caption">
         <div><p class="feature-card__kicker">Solutions</p><p class="feature-card__title">Arivoo runs universities, schools and learning programmes</p></div>
         <span class="feature-card__go" aria-hidden="true"><svg><use href="#pix"/></svg></span>
       </div>
     </a>
     <a class="feature-card" href="#case-studies">
-      <img src="assets/hero-sap-treasury.png" alt="SAP Treasury — Finance analytics workspace">
+      <img src="assets/fig-hero-sap.jpg" alt="SAP Treasury — forecast panels illustration">
       <div class="feature-card__caption">
         <div><p class="feature-card__kicker">Case study</p><p class="feature-card__title">How SAP Treasury improved cash forecasting by 30%</p></div>
         <span class="feature-card__go" aria-hidden="true"><svg><use href="#pix"/></svg></span>
@@ -1549,6 +1549,6 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
   </div>
 </footer>
 
-<script src="app.js?v=1796039658"></script>
+<script src="app.js?v=1796040771"></script>
 </body>
 </html>
