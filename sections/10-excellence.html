@@ -1,4 +1,4 @@
-<!-- Fold 11 · Technology excellence · Figma 9396:26 (modelled on Microsoft Copilot "How it works")
+<!-- Fold 10 · Technology excellence · Figma 9396:26 (modelled on Microsoft Copilot "How it works")
      Light fold: big left-aligned heading; left = accordion of the four strengths (one open at a time, 3px blue bar
      on the open item); right = large light panel (#F4F6FA, radius 24). The panel is empty in Figma: here it shows the
      open item's 3D icon (white background multiplied onto the panel), crossfading when the open item changes. -->
@@ -45,10 +45,12 @@
   opacity: 0; transform: scale(.96); transition: opacity .45s ease, transform .6s cubic-bezier(.22, 1, .36, 1); pointer-events: none;
 }
 .excel__vis.is-active { opacity: 1; transform: none; }
-.excel__vis > img { width: auto; height: 68%; max-width: 80%; object-fit: contain; mix-blend-mode: multiply; }
+.excel__vis > img { width: auto; height: 68%; max-width: 80%; object-fit: contain; mix-blend-mode: multiply;
+  /* the icons' white backdrop is not pure white at the edges: feather it so no square shows on the panel */
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
 .excel__vis--quality > img { height: 56%; }
 /* ISO / CMMI strip: crop from the shared atlas (same crop as before); base.css multiplies its white away. */
-.excel__media--certs { position: relative; overflow: hidden; width: min(60%, 340px); aspect-ratio: 266 / 68; }
+.excel__media--certs { position: relative; overflow: hidden; width: clamp(170px, 25.5vh, 266px); aspect-ratio: 266 / 68; }
 .excel__media--certs img { position: absolute; max-width: none; }
 @media (prefers-reduced-motion: reduce) {
   .excel__panel, .excel__vis, .excel__chev, .excel__item::before, .excel__body, .excel__btn { transition: none; }

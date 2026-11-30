@@ -26,24 +26,24 @@ Each fold is a self-contained file in `sections/` (its own `<style>` + markup, c
 | 02 | Latest stories (featured + 3) | `02-latest-stories.html` | `#stories` | 9294:19 |
 | 03 | Partners & certifications | `03-partners.html` | `#partners` | 9294:20 |
 | 04 | Our services (tabbed product panel) | `04-services.html` | `#services` | 9294:22 |
-| 05 | Products & solutions | `05-solutions.html` | `#solutions` | 9294:23 |
-| 06 | Client outcomes | `06-outcomes.html` | `#case-studies` | 9294:24 |
-| 07 | Industries (track list + featured and next-industry cards) | `07-industries.html` | `#industries` | 9294:25 |
-| 08 | About Adamas — moved here in review, directly above "The Adamas difference" | `08-about.html` | `#about` | 9294:21 |
-| 09 | The Adamas difference | `09-difference.html` | `#why-adamas` | 9294:26 |
-| 10 | Events & insights | `10-events.html` | `#events` | 9294:27 |
-| 11 | Tech excellence | `11-excellence.html` | `#excellence` | 9294:29 |
-| 12 | Global presence | `12-presence.html` | `#presence` | 9294:30 |
-| 13 | Contact form | `13-contact.html` | `#contact` | 9294:31 |
-| 14 | Footer | `14-footer.html` | `#footer` | 9294:32 |
+| 05 | Industries (track list + featured and next-industry cards) | `05-industries.html` | `#industries` | 9294:25 |
+| 06 | Client outcomes | `06-outcomes.html` | `#case-studies` | 9393:72 |
+| 07 | Products & solutions | `07-solutions.html` | `#solutions` | 9393:26 |
+| 08 | About Adamas (light panel) | `08-about.html` | `#about` | 9397:2226 |
+| 09 | Why organisations choose Adamas (banner + 6 cards) | `09-difference.html` | `#why-adamas` | 9397:2160 |
+| 10 | Tech excellence (accordion) | `10-excellence.html` | `#excellence` | 9396:26 |
+| 11 | Global presence | `11-presence.html` | `#presence` | 9294:30 |
+| 12 | Contact (two cards + form) | `12-contact.html` | `#contact` | 9391:204 |
+| 13 | Footer | `13-footer.html` | `#footer` | 9294:32 |
 
-Removed in review: "Latest perspectives" (Figma 9294:28) — its articles now sit in fold 02; file kept in `sections/_removed/`.
+Removed in review: "Latest perspectives" (Figma 9294:28) — its articles now sit in fold 02; and "Events & insights" (9294:27), removed in the Figma revamp (9367:26). Both files are kept in `sections/_removed/`.
+Fold order follows the Figma wrapper "Adamas Tech — v2 prototype (1440)" (9367:26).
 Files are numbered in page order; to reorder folds, renumber the files and rebuild.
 
 ## Design language v2 (review: modelled on bdemerson.com, font kept as Inter)
 
 - Folds alternate **light** (white) and **dark** panels: add `is-dark` to a `section.fold` and base.css draws a rounded
-  near-black panel inset from the window edge. Dark: hero, 04 Services, 06 Outcomes, 08 About, 10 Events, 12 Presence, footer.
+  near-black panel inset from the window edge. Dark: hero, 04 Services, 06 Outcomes, 09 Why Adamas, 11 Presence, footer.
 - Centred section headers: `.sec-head` > `.sec-title` + `.sec-sub` (Industries and About stay left-aligned, as in the reference).
 - Buttons: `.cta` (blue gradient in a soft ring + white square with the `#pix` pixel arrow), `.cta--light`, `.cta--soft`.
 - Cards: `.card` (white, white→blue gradient border, layered shadow) on light folds; `.card-dark` (glass) on dark folds.

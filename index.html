@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=1796039519">
+<link rel="stylesheet" href="base.css?v=1796039658">
 </head>
 <body>
 <!-- Fold 01 · Hero and navigation · Figma 9293:744
@@ -621,166 +621,7 @@
 })();
 </script>
 
-<!-- Fold 05 · Products and solutions · Figma 9294:23
-     Design language v2: light fold, centred header, three white .card product cards with the photo inset
-     on top (12px corners) and title / tagline / modules / "Visit site" (.cta--soft) below.
-     Figma 9393:26 update: new heading, 3D glass illustrations (398×256 photo slot), no "All solutions" button.
-     Photo height is capped by viewport height so the fold fits one screen. -->
-<style>
-.solutions__inner { display: flex; flex-direction: column; align-items: center; } .solutions__inner > .sec-head { align-self: stretch; } /* header left-aligned (review) */
-.solutions__inner { gap: clamp(18px, 4vh, 48px); }
-
-.solutions__cards { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.7vw, 24px); align-items: stretch; }
-.solutions__card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: clamp(6px, 1vh, 10px); color: var(--ink);
-  transition: transform .25s ease, box-shadow .25s ease; }
-.solutions__card:hover { transform: translateY(-4px); box-shadow: 0 4px 16px rgba(255, 255, 255, .16), 0 20px 40px -4px rgba(16, 40, 90, .12), 0 2px 6px -1px rgba(0, 0, 0, .12); }
-.solutions__photo { position: relative; width: 100%; aspect-ratio: 398 / 256; max-height: clamp(130px, 32vh, 340px); overflow: hidden; border-radius: 12px; }
-/* Wide illustrations: keep the Figma crop (Arivoo shifted left of centre, AIR-MIND toward the panels on the right). */
-.solutions__card--arivoo .solutions__photo img { object-position: 30% 50%; }
-.solutions__card--airmind .solutions__photo img { object-position: 82% 50%; }
-.solutions__photo img { transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
-.solutions__card:hover .solutions__photo img { transform: scale(1.05); }
-.solutions__desc { flex: 1; padding: clamp(10px, 2vh, 22px) clamp(8px, 1vw, 14px) clamp(4px, .8vh, 8px); display: flex; flex-direction: column; align-items: flex-start; gap: clamp(4px, .9vh, 10px); line-height: 1.3; }
-.solutions__name { font-size: clamp(20px, 2.9vh, 30px); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
-.solutions__tagline { font-size: clamp(14px, 1.63vh, 17px); font-weight: 400; color: var(--ink-muted); }
-.solutions__modules { font-size: clamp(12px, 1.34vh, 14px); font-weight: 500; color: var(--blue); }
-.solutions__desc .cta { margin-top: auto; padding-top: clamp(4px, 1vh, 10px); }
-.solutions__desc .cta--soft .cta__in { height: clamp(30px, 3.6vh, 36px); font-size: clamp(12px, 1.45vh, 14px); }
-.solutions__card:hover .cta__ico svg { translate: 2px 0; }
-</style>
-
-<section class="solutions fold" id="solutions" data-figma="9294:23">
-  <div class="solutions__inner container">
-    <div class="sec-head">
-      <h2 class="sec-title">Built Solutions for Complex<br>Business Needs</h2>
-      <p class="sec-sub">Focused platforms and accelerators designed around practical operational needs.</p>
-    </div>
-
-    <div class="solutions__cards">
-      <a class="solutions__card solutions__card--arivoo card" href="#solutions">
-        <div class="solutions__photo"><img class="hd" src="assets/fig-solutions-arivoo.jpg" alt="Arivoo — connected glass modules around a central education hub"></div>
-        <div class="solutions__desc">
-          <h3 class="solutions__name">Arivoo</h3>
-          <p class="solutions__tagline">Intelligent Education Ecosystem</p>
-          <p class="solutions__modules">School ERP · Campus LMS · Campus ERP</p>
-          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
-        </div>
-      </a>
-      <a class="solutions__card solutions__card--aeye card" href="#solutions">
-        <div class="solutions__photo"><img class="hd" src="assets/fig-solutions-aeye.jpg" alt="A-EYE — video feeds flowing into an analytics screen"></div>
-        <div class="solutions__desc">
-          <h3 class="solutions__name">A-EYE</h3>
-          <p class="solutions__tagline">AI-driven video analytics</p>
-          <p class="solutions__modules">Intelligent surveillance</p>
-          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
-        </div>
-      </a>
-      <a class="solutions__card solutions__card--airmind card" href="#solutions">
-        <div class="solutions__photo"><img class="hd" src="assets/fig-solutions-airmind.jpg" alt="AIR-MIND — glass panels showing business charts"></div>
-        <div class="solutions__desc">
-          <h3 class="solutions__name">AIR-MIND</h3>
-          <p class="solutions__tagline">AI-native business intelligence</p>
-          <p class="solutions__modules">Intelligent business insights</p>
-          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
-        </div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- Fold 06 · Client outcomes · Figma 9294:24 (updated to 9393:72)
-     Design language v2: dark rounded panel (is-dark). The section heading is the featured case's two-tone headline
-     (muted grey + bold white); the featured card shows the 30% stat on the glass-panels illustration, with two
-     dark-glass .card-dark side cards overlapping it; links use the shared .cta--soft button. -->
-<style>
-/* One fold = one screen: the title scales with viewport height (same clamp as .sec-title, 2 lines), and the
-   card row takes whatever height is left in --fold-inner (capped at the Figma 590px). */
-.outcomes {
-  --o-title: clamp(28px, 4.65vh, 52px); /* Figma 9393:72: ~37px at 800 tall */
-  --o-gap: clamp(16px, 3.4vh, 40px);
-  --o-head: calc(2 * 1.08 * var(--o-title) + 4px);
-  --o-h: clamp(300px, calc(var(--fold-inner) - var(--o-head) - var(--o-gap)), 590px);
-}
-.outcomes__title { font-size: var(--o-title); font-weight: 500; color: #b4b4b6; }
-.outcomes__title strong { font-weight: 700; color: #fff; }
-.outcomes__inner { display: flex; flex-direction: column; gap: var(--o-gap); }
-
-/* Figma (1419 wide): featured card spans cols 1–2 (970 + 110 = 1080); the side column spans
-   cols 2–3 (110 + 339), so it overlaps the featured image by 110/1419 of the width, offset 40px
-   from the top. Columns are proportional so the overlap scales with the container. */
-.outcomes__grid { display: grid; grid-template-columns: minmax(0, 970fr) minmax(0, 110fr) minmax(0, 339fr); align-items: start; }
-
-.outcomes__feature {
-  grid-column: 1 / 3; grid-row: 1; position: relative; height: var(--o-h); padding: clamp(24px, 3.8vh, 44px);
-  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(10px, 2.3vh, 24px);
-  justify-content: center; border-radius: 22px; overflow: hidden; background: #05060c; color: #fff; line-height: 1.3;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px rgba(0, 0, 0, .35);
-}
-/* Glass-panels illustration fills the card (cover); a light left scrim keeps the stat readable. */
-.outcomes__photo { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
-.outcomes__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
-.outcomes__feature::after { content: ""; position: absolute; inset: 0; z-index: 0;
-  background: linear-gradient(90deg, rgba(5, 6, 12, .55) 0%, rgba(5, 6, 12, .15) 40%, transparent 70%); }
-.outcomes__feature > :not(.outcomes__photo) { position: relative; z-index: 1; }
-/* Stat sits in the vertical middle of the card (Figma), the CTA pinned to the bottom-left. */
-.outcomes__stat { max-width: 400px; margin-top: auto; display: flex; flex-direction: column; gap: clamp(2px, .6vh, 6px); }
-.outcomes__stat-value { font-size: clamp(48px, 10vh, 96px); font-weight: 500; line-height: 1.05; padding-bottom: .04em; letter-spacing: -.03em; color: #fff; }
-.outcomes__stat-label { font-size: clamp(13px, 1.9vh, 16px); font-weight: 400; color: rgba(226, 232, 240, .6); }
-.outcomes__feature .cta { margin-top: auto; }
-
-.outcomes__side { grid-column: 2 / 4; grid-row: 1; z-index: 2; margin-top: clamp(16px, 3.8vh, 40px); display: flex; flex-direction: column; gap: clamp(10px, 1.9vh, 20px); line-height: 1.3; }
-/* Dark glass so the cards read over the photo. More specific than base.css's old light-card outline rule. */
-.outcomes .outcomes__card.card-dark {
-  min-height: min(245px, calc((var(--o-h) - 3.8vh - 1.9vh) / 2)); padding: clamp(16px, 2.6vh, 28px);
-  background: rgba(20, 26, 40, .72); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
-  border-color: rgba(255, 255, 255, .12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 48px rgba(0, 0, 0, .4);
-  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(6px, 1.3vh, 14px); overflow: hidden;
-  transition: transform .2s ease, border-color .2s ease;
-}
-.outcomes .outcomes__card.card-dark:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .4); }
-.outcomes__card-kicker { font-size: clamp(12px, 1.35vh, 14px); font-weight: 600; letter-spacing: .04em; color: #7fb6ff; }
-.outcomes__card-title { font-size: clamp(16px, 2vh, 21px); font-weight: 600; color: #fff; }
-.outcomes__card-text { font-size: clamp(13px, 1.55vh, 16px); font-weight: 400; color: var(--on-dark-muted); }
-.outcomes__card .cta { margin-top: auto; }
-.outcomes .cta--soft .cta__in { height: clamp(32px, 4.2vh, 38px); }
-</style>
-
-<section class="outcomes fold is-dark" id="case-studies" data-figma="9294:24">
-  <div class="outcomes__inner container">
-    <div class="sec-head">
-      <h2 class="sec-title outcomes__title">From fragmented cash positions to a<br><strong>clear, connected forecast.</strong></h2>
-    </div>
-
-    <div class="outcomes__grid">
-      <article class="outcomes__feature">
-        <div class="outcomes__photo" aria-hidden="true"><img src="assets/fig-outcomes-glass.jpg" alt=""></div>
-        <div class="outcomes__stat">
-          <p class="outcomes__stat-value">30%</p>
-          <p class="outcomes__stat-label">Improvement in cash forecasting</p>
-        </div>
-        <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read Case Study</span></a>
-      </article>
-
-      <div class="outcomes__side">
-        <article class="outcomes__card card-dark">
-          <p class="outcomes__card-kicker">CLOUD MODERNISATION</p>
-          <h3 class="outcomes__card-title">Building a resilient foundation for mission-critical operations.</h3>
-          <p class="outcomes__card-text">A secure cloud architecture designed for agility, continuity, and scale.</p>
-          <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read Case Study</span></a>
-        </article>
-        <article class="outcomes__card card-dark">
-          <p class="outcomes__card-kicker">EDUCATION TECHNOLOGY</p>
-          <h3 class="outcomes__card-title">Connecting the entire learning journey through Arivoo.</h3>
-          <p class="outcomes__card-text">One digital ecosystem for institutions and seamless student experiences.</p>
-          <a class="cta cta--soft" href="#solutions"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit Arivoo</span></a>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Fold 07 · Industries · Figma 9294:25
+<!-- Fold 05 · Industries · Figma 9294:25
      Redesigned in review from a reference screenshot, in this page's design language:
      - Left card: letter-spaced "ALL INDUSTRIES" label, 12 industries on a thin vertical track; the selected one gets a
        blue track segment, a pixel-arrow icon and blue text.
@@ -966,6 +807,165 @@
 })();
 </script>
 
+<!-- Fold 06 · Client outcomes · Figma 9294:24 (updated to 9393:72)
+     Design language v2: dark rounded panel (is-dark). The section heading is the featured case's two-tone headline
+     (muted grey + bold white); the featured card shows the 30% stat on the glass-panels illustration, with two
+     dark-glass .card-dark side cards overlapping it; links use the shared .cta--soft button. -->
+<style>
+/* One fold = one screen: the title scales with viewport height (same clamp as .sec-title, 2 lines), and the
+   card row takes whatever height is left in --fold-inner (capped at the Figma 590px). */
+.outcomes {
+  --o-title: clamp(28px, 4.65vh, 52px); /* Figma 9393:72: ~37px at 800 tall */
+  --o-gap: clamp(16px, 3.4vh, 40px);
+  --o-head: calc(2 * 1.08 * var(--o-title) + 4px);
+  --o-h: clamp(300px, calc(var(--fold-inner) - var(--o-head) - var(--o-gap)), 590px);
+}
+.outcomes__title { font-size: var(--o-title); font-weight: 500; color: #b4b4b6; }
+.outcomes__title strong { font-weight: 700; color: #fff; }
+.outcomes__inner { display: flex; flex-direction: column; gap: var(--o-gap); }
+
+/* Figma (1419 wide): featured card spans cols 1–2 (970 + 110 = 1080); the side column spans
+   cols 2–3 (110 + 339), so it overlaps the featured image by 110/1419 of the width, offset 40px
+   from the top. Columns are proportional so the overlap scales with the container. */
+.outcomes__grid { display: grid; grid-template-columns: minmax(0, 970fr) minmax(0, 110fr) minmax(0, 339fr); align-items: start; }
+
+.outcomes__feature {
+  grid-column: 1 / 3; grid-row: 1; position: relative; height: var(--o-h); padding: clamp(24px, 3.8vh, 44px);
+  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(10px, 2.3vh, 24px);
+  justify-content: center; border-radius: 22px; overflow: hidden; background: #05060c; color: #fff; line-height: 1.3;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px rgba(0, 0, 0, .35);
+}
+/* Glass-panels illustration fills the card (cover); a light left scrim keeps the stat readable. */
+.outcomes__photo { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
+.outcomes__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+.outcomes__feature::after { content: ""; position: absolute; inset: 0; z-index: 0;
+  background: linear-gradient(90deg, rgba(5, 6, 12, .55) 0%, rgba(5, 6, 12, .15) 40%, transparent 70%); }
+.outcomes__feature > :not(.outcomes__photo) { position: relative; z-index: 1; }
+/* Stat sits in the vertical middle of the card (Figma), the CTA pinned to the bottom-left. */
+.outcomes__stat { max-width: 400px; margin-top: auto; display: flex; flex-direction: column; gap: clamp(2px, .6vh, 6px); }
+.outcomes__stat-value { font-size: clamp(48px, 10vh, 96px); font-weight: 500; line-height: 1.05; padding-bottom: .04em; letter-spacing: -.03em; color: #fff; }
+.outcomes__stat-label { font-size: clamp(13px, 1.9vh, 16px); font-weight: 400; color: rgba(226, 232, 240, .6); }
+.outcomes__feature .cta { margin-top: auto; }
+
+.outcomes__side { grid-column: 2 / 4; grid-row: 1; z-index: 2; margin-top: clamp(16px, 3.8vh, 40px); display: flex; flex-direction: column; gap: clamp(10px, 1.9vh, 20px); line-height: 1.3; }
+/* Dark glass so the cards read over the photo. More specific than base.css's old light-card outline rule. */
+.outcomes .outcomes__card.card-dark {
+  min-height: min(245px, calc((var(--o-h) - 3.8vh - 1.9vh) / 2)); padding: clamp(16px, 2.6vh, 28px);
+  background: rgba(20, 26, 40, .72); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  border-color: rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 48px rgba(0, 0, 0, .4);
+  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(6px, 1.3vh, 14px); overflow: hidden;
+  transition: transform .2s ease, border-color .2s ease;
+}
+.outcomes .outcomes__card.card-dark:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .4); }
+.outcomes__card-kicker { font-size: clamp(12px, 1.35vh, 14px); font-weight: 600; letter-spacing: .04em; color: #7fb6ff; }
+.outcomes__card-title { font-size: clamp(16px, 2vh, 21px); font-weight: 600; color: #fff; }
+.outcomes__card-text { font-size: clamp(13px, 1.55vh, 16px); font-weight: 400; color: var(--on-dark-muted); }
+.outcomes__card .cta { margin-top: auto; }
+.outcomes .cta--soft .cta__in { height: clamp(32px, 4.2vh, 38px); }
+</style>
+
+<section class="outcomes fold is-dark" id="case-studies" data-figma="9294:24">
+  <div class="outcomes__inner container">
+    <div class="sec-head">
+      <h2 class="sec-title outcomes__title">From fragmented cash positions to a<br><strong>clear, connected forecast.</strong></h2>
+    </div>
+
+    <div class="outcomes__grid">
+      <article class="outcomes__feature">
+        <div class="outcomes__photo" aria-hidden="true"><img src="assets/fig-outcomes-glass.jpg" alt=""></div>
+        <div class="outcomes__stat">
+          <p class="outcomes__stat-value">30%</p>
+          <p class="outcomes__stat-label">Improvement in cash forecasting</p>
+        </div>
+        <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read Case Study</span></a>
+      </article>
+
+      <div class="outcomes__side">
+        <article class="outcomes__card card-dark">
+          <p class="outcomes__card-kicker">CLOUD MODERNISATION</p>
+          <h3 class="outcomes__card-title">Building a resilient foundation for mission-critical operations.</h3>
+          <p class="outcomes__card-text">A secure cloud architecture designed for agility, continuity, and scale.</p>
+          <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read Case Study</span></a>
+        </article>
+        <article class="outcomes__card card-dark">
+          <p class="outcomes__card-kicker">EDUCATION TECHNOLOGY</p>
+          <h3 class="outcomes__card-title">Connecting the entire learning journey through Arivoo.</h3>
+          <p class="outcomes__card-text">One digital ecosystem for institutions and seamless student experiences.</p>
+          <a class="cta cta--soft" href="#solutions"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit Arivoo</span></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Fold 07 · Products and solutions · Figma 9294:23
+     Design language v2: light fold, centred header, three white .card product cards with the photo inset
+     on top (12px corners) and title / tagline / modules / "Visit site" (.cta--soft) below.
+     Figma 9393:26 update: new heading, 3D glass illustrations (398×256 photo slot), no "All solutions" button.
+     Photo height is capped by viewport height so the fold fits one screen. -->
+<style>
+.solutions__inner { display: flex; flex-direction: column; align-items: center; } .solutions__inner > .sec-head { align-self: stretch; } /* header left-aligned (review) */
+.solutions__inner { gap: clamp(18px, 4vh, 48px); }
+
+.solutions__cards { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.7vw, 24px); align-items: stretch; }
+.solutions__card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: clamp(6px, 1vh, 10px); color: var(--ink);
+  transition: transform .25s ease, box-shadow .25s ease; }
+.solutions__card:hover { transform: translateY(-4px); box-shadow: 0 4px 16px rgba(255, 255, 255, .16), 0 20px 40px -4px rgba(16, 40, 90, .12), 0 2px 6px -1px rgba(0, 0, 0, .12); }
+.solutions__photo { position: relative; width: 100%; aspect-ratio: 398 / 256; max-height: clamp(130px, 32vh, 340px); overflow: hidden; border-radius: 12px; }
+/* Wide illustrations: keep the Figma crop (Arivoo shifted left of centre, AIR-MIND toward the panels on the right). */
+.solutions__card--arivoo .solutions__photo img { object-position: 30% 50%; }
+.solutions__card--airmind .solutions__photo img { object-position: 82% 50%; }
+.solutions__photo img { transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.solutions__card:hover .solutions__photo img { transform: scale(1.05); }
+.solutions__desc { flex: 1; padding: clamp(10px, 2vh, 22px) clamp(8px, 1vw, 14px) clamp(4px, .8vh, 8px); display: flex; flex-direction: column; align-items: flex-start; gap: clamp(4px, .9vh, 10px); line-height: 1.3; }
+.solutions__name { font-size: clamp(20px, 2.9vh, 30px); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.solutions__tagline { font-size: clamp(14px, 1.63vh, 17px); font-weight: 400; color: var(--ink-muted); }
+.solutions__modules { font-size: clamp(12px, 1.34vh, 14px); font-weight: 500; color: var(--blue); }
+.solutions__desc .cta { margin-top: auto; padding-top: clamp(4px, 1vh, 10px); }
+.solutions__desc .cta--soft .cta__in { height: clamp(30px, 3.6vh, 36px); font-size: clamp(12px, 1.45vh, 14px); }
+.solutions__card:hover .cta__ico svg { translate: 2px 0; }
+</style>
+
+<section class="solutions fold" id="solutions" data-figma="9294:23">
+  <div class="solutions__inner container">
+    <div class="sec-head">
+      <h2 class="sec-title">Built Solutions for Complex<br>Business Needs</h2>
+      <p class="sec-sub">Focused platforms and accelerators designed around practical operational needs.</p>
+    </div>
+
+    <div class="solutions__cards">
+      <a class="solutions__card solutions__card--arivoo card" href="#solutions">
+        <div class="solutions__photo"><img class="hd" src="assets/fig-solutions-arivoo.jpg" alt="Arivoo — connected glass modules around a central education hub"></div>
+        <div class="solutions__desc">
+          <h3 class="solutions__name">Arivoo</h3>
+          <p class="solutions__tagline">Intelligent Education Ecosystem</p>
+          <p class="solutions__modules">School ERP · Campus LMS · Campus ERP</p>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+        </div>
+      </a>
+      <a class="solutions__card solutions__card--aeye card" href="#solutions">
+        <div class="solutions__photo"><img class="hd" src="assets/fig-solutions-aeye.jpg" alt="A-EYE — video feeds flowing into an analytics screen"></div>
+        <div class="solutions__desc">
+          <h3 class="solutions__name">A-EYE</h3>
+          <p class="solutions__tagline">AI-driven video analytics</p>
+          <p class="solutions__modules">Intelligent surveillance</p>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+        </div>
+      </a>
+      <a class="solutions__card solutions__card--airmind card" href="#solutions">
+        <div class="solutions__photo"><img class="hd" src="assets/fig-solutions-airmind.jpg" alt="AIR-MIND — glass panels showing business charts"></div>
+        <div class="solutions__desc">
+          <h3 class="solutions__name">AIR-MIND</h3>
+          <p class="solutions__tagline">AI-native business intelligence</p>
+          <p class="solutions__modules">Intelligent business insights</p>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- Fold 08 · About Adamas · Figma 9294:21 (updated to 9397:2226)
      Light fold: a very light grey rounded panel inset like the dark panels (same inset/radius), two columns —
      copy left (dark title, grey body, shared .cta), team photo right with rounded corners and a soft shadow.
@@ -1029,8 +1029,8 @@
 /* Reasons: 3×2 dark glass cards (Figma 421×120, radius 16, padding 26/28). */
 .diff__grid { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vh, 16px); }
 .diff__card {
-  display: flex; flex-direction: column; gap: clamp(6px, 1.25vh, 10px);
-  padding: clamp(16px, 3.25vh, 28px) clamp(18px, 2vw, 28px) clamp(18px, 3.5vh, 30px);
+  display: flex; flex-direction: column; gap: clamp(4px, 1vh, 8px);
+  padding: clamp(14px, 2.75vh, 24px) clamp(18px, 2vw, 28px) clamp(14px, 2.75vh, 24px);
   background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)), #0b0f19;
   border: 1px solid rgba(255, 255, 255, .09); border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
   transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
@@ -1080,7 +1080,7 @@
   </div>
 </section>
 
-<!-- Fold 11 · Technology excellence · Figma 9396:26 (modelled on Microsoft Copilot "How it works")
+<!-- Fold 10 · Technology excellence · Figma 9396:26 (modelled on Microsoft Copilot "How it works")
      Light fold: big left-aligned heading; left = accordion of the four strengths (one open at a time, 3px blue bar
      on the open item); right = large light panel (#F4F6FA, radius 24). The panel is empty in Figma: here it shows the
      open item's 3D icon (white background multiplied onto the panel), crossfading when the open item changes. -->
@@ -1127,10 +1127,12 @@
   opacity: 0; transform: scale(.96); transition: opacity .45s ease, transform .6s cubic-bezier(.22, 1, .36, 1); pointer-events: none;
 }
 .excel__vis.is-active { opacity: 1; transform: none; }
-.excel__vis > img { width: auto; height: 68%; max-width: 80%; object-fit: contain; mix-blend-mode: multiply; }
+.excel__vis > img { width: auto; height: 68%; max-width: 80%; object-fit: contain; mix-blend-mode: multiply;
+  /* the icons' white backdrop is not pure white at the edges: feather it so no square shows on the panel */
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
 .excel__vis--quality > img { height: 56%; }
 /* ISO / CMMI strip: crop from the shared atlas (same crop as before); base.css multiplies its white away. */
-.excel__media--certs { position: relative; overflow: hidden; width: min(60%, 340px); aspect-ratio: 266 / 68; }
+.excel__media--certs { position: relative; overflow: hidden; width: clamp(170px, 25.5vh, 266px); aspect-ratio: 266 / 68; }
 .excel__media--certs img { position: absolute; max-width: none; }
 @media (prefers-reduced-motion: reduce) {
   .excel__panel, .excel__vis, .excel__chev, .excel__item::before, .excel__body, .excel__btn { transition: none; }
@@ -1203,7 +1205,7 @@
 })();
 </script>
 
-<!-- Fold 12 · Global presence · Figma 9294:30 · design language v2 (dark panel) -->
+<!-- Fold 11 · Global presence · Figma 9294:30 · design language v2 (dark panel) -->
 <style>
 /* Design language v2: dark panel fold, centred header, the pale dotted world map filtered into a
    dark map, HTML city pins styled for dark, office cards as .card-dark (Bengaluru HQ highlighted).
@@ -1302,7 +1304,7 @@
   </div>
 </section>
 
-<!-- Fold 13 · Contact us · Figma 9391:204
+<!-- Fold 12 · Contact us · Figma 9391:204
      Light fold: a light grey rounded panel (inset like the dark panels) holds two white cards — left: big heading and a
      follow-up line with a "Book a call" soft CTA; right: the enquiry form with boxed fields (label + input inside the box).
      One fold = one screen: card height follows the viewport (Figma 656 of 800) and every size scales with vh. -->
@@ -1325,8 +1327,8 @@
 /* Right card = the form */
 .contact__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2.5vh, 20px); }
 .contact__field {
-  display: flex; flex-direction: column; gap: clamp(4px, 1vh, 8px); min-width: 0;
-  padding: clamp(9px, 2.25vh, 18px) 20px clamp(10px, 2.5vh, 20px);
+  display: flex; flex-direction: column; gap: clamp(4px, .875vh, 7px); min-width: 0;
+  padding: clamp(8px, 2vh, 16px) 20px clamp(9px, 2.25vh, 18px);
   background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; cursor: text;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
@@ -1354,7 +1356,7 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
   <div class="container">
     <div class="contact__grid">
       <div class="contact__card contact__intro">
-        <h2 class="contact__title">Tell us about your challenge.</h2>
+        <h2 class="contact__title">Tell us<br> about your<br> challenge.</h2>
         <div class="contact__follow">
           <p class="contact__promise">We’ll get back to you within one business day.</p>
           <p class="contact__alt">Fill out the form or
@@ -1410,7 +1412,7 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
 })();
 </script>
 
-<!-- Fold 14 · Footer · Figma 9294:32 · design language v2 (dark rounded panel) -->
+<!-- Fold 13 · Footer · Figma 9294:32 · design language v2 (dark rounded panel) -->
 <style>
 /* Design language v2: dark footer like bdemerson's — a rounded near-black panel inset from the
    viewport edges (same look as section.fold.is-dark::before). Not bound to one screen. */
@@ -1547,6 +1549,6 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
   </div>
 </footer>
 
-<script src="app.js?v=1796039519"></script>
+<script src="app.js?v=1796039658"></script>
 </body>
 </html>

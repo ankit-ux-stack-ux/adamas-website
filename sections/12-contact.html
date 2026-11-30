@@ -1,4 +1,4 @@
-<!-- Fold 13 · Contact us · Figma 9391:204
+<!-- Fold 12 · Contact us · Figma 9391:204
      Light fold: a light grey rounded panel (inset like the dark panels) holds two white cards — left: big heading and a
      follow-up line with a "Book a call" soft CTA; right: the enquiry form with boxed fields (label + input inside the box).
      One fold = one screen: card height follows the viewport (Figma 656 of 800) and every size scales with vh. -->
@@ -21,8 +21,8 @@
 /* Right card = the form */
 .contact__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2.5vh, 20px); }
 .contact__field {
-  display: flex; flex-direction: column; gap: clamp(4px, 1vh, 8px); min-width: 0;
-  padding: clamp(9px, 2.25vh, 18px) 20px clamp(10px, 2.5vh, 20px);
+  display: flex; flex-direction: column; gap: clamp(4px, .875vh, 7px); min-width: 0;
+  padding: clamp(8px, 2vh, 16px) 20px clamp(9px, 2.25vh, 18px);
   background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; cursor: text;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
@@ -50,7 +50,7 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
   <div class="container">
     <div class="contact__grid">
       <div class="contact__card contact__intro">
-        <h2 class="contact__title">Tell us about your challenge.</h2>
+        <h2 class="contact__title">Tell us<br> about your<br> challenge.</h2>
         <div class="contact__follow">
           <p class="contact__promise">We’ll get back to you within one business day.</p>
           <p class="contact__alt">Fill out the form or
