@@ -1,11 +1,12 @@
 <!-- Fold 01 · Hero and navigation · Figma 9293:744 (updated to 9391:239: taller nav with full-colour logo, 3D glass feature cards)
-     Design language v2 (review: "redesign using bdemerson.com, keep the font"):
-     - Dark rounded panel; copy centred (the 3D side visual was removed for now in review).
-     - UI v3: H1 in sentence case. Only "Book a consultation" (primary .cta) carries an arrow; "Explore services" is the
-       secondary .cta--soft without icon; nav CTA has no icon. Feature cards use the shared .card-dark radius/border.
-     - Floating dark-glass nav, fixed to the top of the window; hides while scrolling down, returns on scroll up.
-     - Buttons use the shared .cta style; the three feature cards sit along the bottom as dark-glass photo cards.
-     - Page-load motion: panel fades in, copy rises, the 3D panels slide in one by one and then float gently. -->
+     Light mode + glass (review, Dec 2026: "the other dark sections go light; adopt HCLTech's glass effect"):
+     - No dark panel: the hero sits on base.css's white background with soft blue glows; H1 --ink, lede --ink-muted.
+     - Copy centred. "Book a consultation" is the primary .cta (arrow); "Explore services" the light .cta--soft (no icon).
+     - Floating light-glass nav (--glass-bg-strong, edge, blur, shadow), fixed to the top of the window, dark text,
+       full-colour logo; it also floats over the dark Client-outcomes fold. Nav CTA is the primary blue .cta, no icon.
+       Hides while scrolling down, returns on scroll up.
+     - The three feature cards along the bottom stay photo cards (dark scrim, white text) with the glass edge + shadow.
+     - Page-load motion: copy rises, the feature cards slide in one by one. -->
 
 <!-- Shared icon sprite (used by every fold): simple arrow (review: replaced the pixel-arrow pattern) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -13,36 +14,38 @@
 </svg>
 
 <style>
-/* ---------- Nav (fixed, dark glass) ---------- */
+/* ---------- Nav (fixed, light glass) ---------- */
 .nav {
   position: fixed; z-index: 50; top: clamp(22px, 3.4vh, 36px); left: 50%; translate: -50% 0;
   width: min(var(--page-max), 100% - 2 * var(--page-gutter));
   display: flex; align-items: center; gap: 24px; height: clamp(56px, 8.7vh, 80px); padding: 0 clamp(14px, 1.7vw, 24px);
-  border-radius: 15px; background: rgba(30, 34, 46, .8); border: 1px solid rgba(255, 255, 255, .06);
-  backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  box-shadow: 0 12px 34px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .06);
+  border-radius: 15px; background: rgba(255, 255, 255, .86); border: 1px solid var(--glass-edge);
+  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .35s ease;
 }
 .nav.is-hidden { transform: translateY(calc(-100% - 24px)); opacity: 0; }
-.nav__logo img { height: clamp(32px, 4.8vh, 44px); width: auto; } /* Figma revamp: full-colour logo on the dark nav */
+.nav__logo img { height: clamp(32px, 4.8vh, 44px); width: auto; } /* full-colour logo (original colours) on the light nav */
 .nav__links { flex: 1; display: flex; justify-content: center; gap: clamp(16px, 2vw, 28px); }
 .nav__item { display: inline-flex; align-items: center; gap: 2px; padding: 6px 0; border: 0; background: none;
-  font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .86); transition: color .2s ease; }
-.nav__item:hover { color: #fff; }
-.nav__item img { width: 18px; height: 18px; opacity: .7; transform: rotate(-90deg) scaleY(-1); }
+  font-size: 14px; font-weight: 500; color: rgba(3, 7, 18, .8); transition: color .2s ease; }
+.nav__item:hover { color: #030712; }
+.nav__item img { width: 18px; height: 18px; opacity: .6; filter: brightness(0); /* white chevron asset → dark on the light nav */ transform: rotate(-90deg) scaleY(-1); }
 .nav__locale { font-size: 13px; }
 .nav .cta__in { height: clamp(36px, 4.6vh, 46px); }
 
 /* ---------- Hero ---------- */
 .hero {
-  position: relative; isolation: isolate; height: 100vh; height: 100svh; color: #fff;
+  position: relative; isolation: isolate; height: 100vh; height: 100svh; color: var(--ink);
   display: flex; flex-direction: column;
   padding: calc(clamp(22px, 3.4vh, 36px) + clamp(56px, 8.7vh, 80px) + clamp(12px, 3vh, 40px)) 0 clamp(22px, 4vh, 48px);
 }
 .hero__grid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; text-align: center; } /* side visual removed for now (review) */
 .hero__copy { max-width: 920px; display: flex; flex-direction: column; align-items: center; }
-.hero__title { font-size: clamp(38px, 6.4vh, 70px); font-weight: 600; line-height: 1.06; letter-spacing: -.028em; text-wrap: balance; }
-.hero__lede { max-width: 680px; margin-top: clamp(14px, 2.4vh, 26px); font-size: clamp(15px, 2vh, 19px); line-height: 1.55; color: var(--on-dark-muted); }
+.hero__title { color: var(--ink); font-size: clamp(38px, 6.4vh, 70px); font-weight: 600; line-height: 1.06; letter-spacing: -.028em; text-wrap: balance; }
+.hero__lede { max-width: 680px; margin-top: clamp(14px, 2.4vh, 26px); font-size: clamp(15px, 2vh, 19px); line-height: 1.55; color: var(--ink-muted); }
+/* Light hero: the secondary button is the light soft pill (base.css still tints it for the old dark hero). */
+.hero .cta--soft .cta__in { background: #eef4fd; color: var(--blue); }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: clamp(18px, 3.4vh, 36px); }
 
 
@@ -50,10 +53,13 @@
 .hero__rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); margin-top: clamp(14px, 3vh, 36px); }
 .feature-card { position: relative; overflow: hidden; height: clamp(104px, 16vh, 180px); /* radius + border: shared .card-dark */
   display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(12px, 2vh, 20px); color: #fff;
-  transition: transform .25s ease, border-color .25s ease; }
+  border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); /* glass edge on the photo cards */
+  transition: transform .25s ease, box-shadow .25s ease; }
 .feature-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
 .feature-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(69deg, rgba(0, 0, 0, .92) 6.8%, rgba(90, 121, 228, .15) 102%); } /* Figma revamp overlay */
-.feature-card:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .45); }
+.feature-card:hover { transform: translateY(-3px); box-shadow: var(--glass-shadow), 0 16px 40px -10px rgba(18, 102, 223, .35); }
+/* Arivoo image is bright in the middle: a stronger scrim keeps its white caption legible. */
+.feature-card:nth-child(2)::after { background: linear-gradient(0deg, rgba(2, 6, 23, .6) 0%, rgba(2, 6, 23, .25) 60%, transparent 85%), linear-gradient(69deg, rgba(0, 0, 0, .94) 10%, rgba(5, 12, 40, .72) 60%, rgba(10, 24, 80, .5) 102%); }
 .feature-card:hover > img { transform: scale(1.05); }
 .feature-card__caption { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
 .feature-card__kicker { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #fff; }
@@ -63,18 +69,16 @@
 .feature-card:hover .feature-card__go { translate: 3px 0; }
 
 /* Load motion */
-.hero::before { animation: hero-fade 1.2s ease both; }
 .hero__title  { animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) .2s both; }
 .hero__lede   { animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) .35s both; }
 .hero__actions{ animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) .5s both; }
 .feature-card { animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) both; }
 .feature-card:nth-child(1) { animation-delay: .9s; } .feature-card:nth-child(2) { animation-delay: 1s; } .feature-card:nth-child(3) { animation-delay: 1.1s; }
 .nav { animation: nav-drop .8s cubic-bezier(.22, 1, .36, 1) .1s both; }
-@keyframes hero-fade { from { opacity: 0; } }
 @keyframes hero-rise { from { opacity: 0; translate: 0 24px; } }
 @keyframes nav-drop { from { opacity: 0; translate: -50% -20px; } }
 @media (prefers-reduced-motion: reduce) {
-  .hero::before, .hero__title, .hero__lede, .hero__actions, .feature-card, .nav { animation: none; }
+  .hero__title, .hero__lede, .hero__actions, .feature-card, .nav { animation: none; }
 }
 </style>
 
@@ -88,7 +92,7 @@
     <button class="nav__item" type="button">Insights<img src="assets/chevron-nav.svg" alt=""></button>
   </div>
   <button class="nav__item nav__locale" type="button">India<img src="assets/chevron-nav.svg" alt=""></button>
-  <a class="cta cta--light cta--plain" href="#contact"><span class="cta__in">Talk to an expert</span></a>
+  <a class="cta cta--plain" href="#contact"><span class="cta__in">Talk to an expert</span></a>
 </nav>
 
 <header class="hero" id="top">

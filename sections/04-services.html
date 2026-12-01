@@ -5,41 +5,42 @@
      - Below: copy on the left (headline, paragraph, 2×2 features, outline CTA), a live UI mock on the right
        over a soft blue/cyan gradient — sharp HTML, no images.
      - Tabs auto-advance every 5s (progress bar); hovering pauses, clicking stops autoplay. Reduced-motion: no autoplay.
-     Design language v2: dark fold (rounded near-black panel), blue active tab, dark-blue glowing visual area;
-       the white UI mock floats in it. UI v3: left-aligned sentence-case .sec-title; each panel's action is the secondary
+     Light mode + glass (review, Dec 2026): light fold on base.css's white + blue glows (no dark panel); dark type,
+       blue active tab, light-blue icon chips (active chip solid blue); the visual area is a light .glass panel with a
+       soft blue glow inside it, and the white UI mock floats on it with a soft shadow. UI v3: left-aligned sentence-case .sec-title; each panel's action is the secondary
        .cta--soft "Explore more"; the visual area and mock use the shared card radius (--radius-card). The fold fills --fold-inner and the panel takes the rest.
      Copy for Digital Transformation, Data & AI and SAP is DRAFT (only Cloud had copy in Figma). Numbers in the UI mocks are illustrative. -->
 <style>
-/* Dark fold (design language v2): white / grey type, blue active tab, glowing dark-blue visual area.
+/* Light fold + glass: dark type, blue active tab, light glass visual area with a soft blue glow.
    The UI mock stays white: it depicts a product screen. */
-.services { --svc-line: #e3ebf3; --svc-ink: #0d1b3a; --svc-muted: #687786; --svc-accent: #5aa2ff; }
+.services { --svc-line: #e3ebf3; --svc-ink: #0d1b3a; --svc-muted: #687786; }
 .svc { height: var(--fold-inner); display: flex; flex-direction: column; gap: clamp(12px, 2.2vh, 28px); }
 
 .svc__head { flex: none; position: relative; padding-bottom: clamp(14px, 3vh, 36px); }
-/* Separates the intro from the tabs: a hairline that fades out at both ends. */
+/* Separates the intro from the tabs: a light hairline that fades out at both ends. */
 .svc__head::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
-  background: linear-gradient(90deg, rgba(90,162,255,0) 0%, rgba(90,162,255,.38) 22%, rgba(91,203,242,.38) 78%, rgba(91,203,242,0) 100%); }
+  background: linear-gradient(90deg, rgba(3,7,18,0) 0%, rgba(3,7,18,.1) 22%, rgba(3,7,18,.1) 78%, rgba(3,7,18,0) 100%); }
 
 .svc__frame { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: clamp(12px, 2.4vh, 30px); }
 
 .svc__tabs { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 36px); }
 .svc__tab { position: relative; text-align: left; border: 0; background: transparent; padding: 0 0 clamp(10px, 1.8vh, 20px);
-  display: flex; flex-direction: column; gap: clamp(3px, .7vh, 8px); color: #fff; opacity: .72; transition: opacity .25s ease; }
+  display: flex; flex-direction: column; gap: clamp(3px, .7vh, 8px); color: var(--ink); opacity: .85; transition: opacity .25s ease; }
 .svc__tab:hover, .svc__tab[aria-selected="true"] { opacity: 1; }
 /* Tab icons (review): the page's line icons in the shared blue chip (same as the Why Adamas tiles); the active tab's chip fills blue. */
 .svc__glyph { flex: none; align-self: flex-start; width: clamp(34px, 4.8vh, 44px); height: clamp(34px, 4.8vh, 44px); border-radius: 10px; display: grid; place-items: center; margin-bottom: clamp(4px, .9vh, 10px);
-  background: rgba(18, 102, 223, .18); box-shadow: inset 0 0 0 1px rgba(110, 170, 255, .25); color: #9cc3ff; transition: background .3s ease, color .3s ease, box-shadow .3s ease; }
+  background: rgba(18, 102, 223, .08); box-shadow: inset 0 0 0 1px rgba(18, 102, 223, .18); color: var(--blue); transition: background .3s ease, color .3s ease, box-shadow .3s ease; }
 .svc__glyph svg { width: 55%; height: 55%; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .svc__tab[aria-selected="true"] .svc__glyph { background: linear-gradient(180deg, var(--blue) 50%, var(--blue-deep)); color: #fff;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 6px 18px -6px rgba(18, 102, 223, .7); }
-.svc__tab-name { font-size: clamp(16px, 2.2vh, 23px); font-weight: 600; line-height: 1.2; color: #fff; transition: color .25s ease; }
-.svc__tab[aria-selected="true"] .svc__tab-name { color: var(--svc-accent); }
-.svc__tab-sub { font-size: clamp(12px, 1.55vh, 16px); line-height: 1.35; color: var(--on-dark-muted); }
-.svc__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: rgba(255,255,255,.12); overflow: hidden; } /* thin track under every tab */
+.svc__tab-name { font-size: clamp(16px, 2.2vh, 23px); font-weight: 600; line-height: 1.2; color: #030712; transition: color .25s ease; }
+.svc__tab[aria-selected="true"] .svc__tab-name { color: var(--blue); }
+.svc__tab-sub { font-size: clamp(12px, 1.55vh, 16px); line-height: 1.35; color: var(--ink-muted); }
+.svc__bar { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: rgba(3,7,18,.1); overflow: hidden; } /* thin light-grey track under every tab */
 .svc__bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #2f7bf0, #5bcbf2); }
 .svc__tab[aria-selected="true"] .svc__bar i { width: var(--p, 100%); }
 
-/* Panel: copy left, glowing visual right; it takes the remaining fold height. */
+/* Panel: copy left, glass visual right; it takes the remaining fold height. */
 .svc__panel { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 3vw, 56px); align-items: stretch; }
 .svc__panel[hidden] { display: none; }
 .svc__panel:not([hidden]) .svc__copy, .svc__panel:not([hidden]) .svc__mock { animation: svc-in .5s cubic-bezier(.22, 1, .36, 1) both; }
@@ -47,27 +48,27 @@
 @keyframes svc-in { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
 
 .svc__copy { min-height: 0; padding: clamp(4px, 1.4vh, 20px) 0 2px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: clamp(8px, 1.7vh, 20px); }
-.svc__h { font-size: clamp(24px, 3.8vh, 42px); font-weight: 600; line-height: 1.15; letter-spacing: -.015em; color: #fff; text-wrap: balance; }
-.svc__p { max-width: 540px; font-size: clamp(13px, 1.75vh, 18px); line-height: 1.5; color: var(--on-dark-muted); }
+.svc__h { font-size: clamp(24px, 3.8vh, 42px); font-weight: 600; line-height: 1.15; letter-spacing: -.015em; color: var(--ink); text-wrap: balance; }
+.svc__p { max-width: 540px; font-size: clamp(13px, 1.75vh, 18px); line-height: 1.5; color: var(--ink-muted); }
 .svc__features { list-style: none; margin: clamp(0px, .5vh, 6px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(8px, 1.4vh, 16px) 28px; width: 100%; }
-.svc__features li { display: flex; align-items: center; gap: 10px; font-size: clamp(13px, 1.7vh, 17px); font-weight: 500; color: rgba(255,255,255,.9); }
-.svc__features svg { flex: none; width: 22px; height: 22px; stroke: #7db8ff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.svc__features li { display: flex; align-items: center; gap: 10px; font-size: clamp(13px, 1.7vh, 17px); font-weight: 500; color: var(--ink); }
+.svc__features svg { flex: none; width: 22px; height: 22px; stroke: var(--blue); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .svc__copy .cta { margin-top: clamp(4px, 1.4vh, 16px); }
 
-/* Visual: dark-blue glowing area with the white product mock floating in it. */
-.svc__visual { position: relative; overflow: hidden; border-radius: var(--radius-card); border: 1px solid rgba(110,170,255,.16);
+/* Visual: light glass panel (.glass recipe) with a soft blue glow inside, the white product mock floating on it. */
+.svc__visual { position: relative; overflow: hidden; border-radius: var(--radius-card);
+  border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
   background:
-    radial-gradient(60% 55% at 80% 8%, rgba(46,124,246,.55), transparent 70%),
-    radial-gradient(55% 60% at 6% 100%, rgba(91,203,242,.32), transparent 70%),
-    radial-gradient(40% 40% at 50% 55%, rgba(18,102,223,.25), transparent 75%),
-    #0b1226;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 60px rgba(18,102,223,.18); }
+    radial-gradient(60% 55% at 82% 10%, rgba(18,102,223,.20), transparent 72%),
+    radial-gradient(55% 60% at 8% 100%, rgba(91,203,242,.22), transparent 72%),
+    var(--glass-bg); }
 /* Floating card: rounded on all sides, inset from the glow area's edges. */
 .svc__mock { position: absolute; inset: clamp(12px, 3vh, 40px) clamp(20px, 3vw, 52px) clamp(12px, 3vh, 40px) clamp(28px, 5vw, 80px);
   background: #fff; border-radius: var(--radius-card); padding: clamp(14px, 2.6vh, 32px) clamp(18px, 2.2vw, 34px);
   overflow: hidden;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255,255,255,.4), 0 0 50px rgba(46,124,246,.35);
+  box-shadow: 0 24px 56px -12px rgba(24, 58, 130, .22), 0 4px 12px rgba(24, 58, 130, .06), 0 0 0 1px rgba(18, 102, 223, .06);
   display: flex; flex-direction: column; gap: clamp(6px, 1.3vh, 14px); font-size: clamp(13px, 1.6vh, 15px); color: var(--svc-ink); }
 .svc__mock .m__rule { display: none; } /* fewer lines = less boxy */
 
@@ -123,7 +124,7 @@
   <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></symbol>
 </svg>
 
-<section class="services fold is-dark" id="services" data-figma="9294:22">
+<section class="services fold" id="services" data-figma="9294:22">
   <div class="svc container">
     <div class="svc__head sec-head">
       <h2 class="sec-title">Transforming enterprise capabilities through technology</h2>

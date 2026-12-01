@@ -127,7 +127,7 @@ body { color: var(--ink); }
 
 /* Dark panel fold: the section stays white; a rounded near-black panel is drawn inside it. */
 section.fold.is-dark { background: #fff; color: var(--on-dark); --c-text: #fff; --ink: #fff; --ink-muted: var(--on-dark-muted); }
-section.fold.is-dark::before, .hero::before {
+section.fold.is-dark::before {
   content: ""; position: absolute; inset: var(--panel-inset); z-index: -1; border-radius: var(--panel-radius);
   background:
     radial-gradient(55% 45% at 85% 0%, rgba(18, 102, 223, .20), transparent 70%),
@@ -214,23 +214,39 @@ section.fold.is-panel::before {
 .tlink:hover svg { translate: 2px 0; }
 .is-dark .tlink { color: #9cc3ff; }
 
-/* Soft blue glow on light sections (review: "a very soft gradient in the BG, like hcltech.com").
-   White stays the base; two faint blue glows float inside each light section — kept away from its top and
-   bottom edges so they fade out before the next section (no seams) — and swap sides from one light section to
-   the next. Dark panels are untouched. */
+/* Light mode + glass (review, Dec 2026: "keep Client outcomes black; the other dark sections go light; adopt
+   HCLTech's glass effect").
+   - Every section except Client outcomes (#case-studies, .is-dark) is light: white base with two soft blue glows
+     floating inside it (kept off the top/bottom edges so sections join without seams). The glows swap sides from
+     one light section to the next (A/B), and give the glass something to blur.
+   - Glass: translucent white surface + backdrop blur + bright 1px edge + soft blue-tinted shadow. .card is glass;
+     .glass is the same recipe for any other surface (nav, panels). */
 :root {
-  --glow-a: rgba(18, 102, 223, .12);   /* brand blue */
-  --glow-b: rgba(91, 203, 242, .13);   /* light cyan */
+  --glow-a: rgba(18, 102, 223, .16);   /* brand blue */
+  --glow-b: rgba(91, 203, 242, .17);   /* light cyan */
+  --glass-bg: rgba(255, 255, 255, .58);
+  --glass-bg-strong: rgba(255, 255, 255, .74);
+  --glass-edge: rgba(255, 255, 255, .85);
+  --glass-line: rgba(18, 102, 223, .10);
+  --glass-blur: blur(22px) saturate(160%);
+  --glass-shadow: 0 10px 34px -6px rgba(24, 58, 130, .14), 0 2px 6px rgba(24, 58, 130, .05), inset 0 1px 0 rgba(255, 255, 255, .9);
 }
-section#stories, section#industries, section#excellence, section#contact {
+/* A/B alternate down the page: hero A · stories B · partners A · services B · industries A · (outcomes dark) ·
+   solutions B · about A · excellence B · presence A · contact B · footer A. */
+.hero, section#partners, section#industries, section#about, section#presence, footer.footer {
   background:
     radial-gradient(38% 42% at 88% 30%, var(--glow-a), transparent 100%),
     radial-gradient(34% 40% at 10% 74%, var(--glow-b), transparent 100%),
     #fff;
 }
-section#partners, section#solutions, section#presence {
+section#stories, section#services, section#solutions, section#excellence, section#contact {
   background:
     radial-gradient(38% 42% at 12% 30%, var(--glow-a), transparent 100%),
     radial-gradient(34% 40% at 90% 74%, var(--glow-b), transparent 100%),
     #fff;
+}
+.card, .glass {
+  background: var(--glass-bg); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-shadow);
 }
