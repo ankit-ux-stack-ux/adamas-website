@@ -224,34 +224,37 @@ section.fold.is-panel::before {
 :root {
   --glow-a: rgba(18, 102, 223, .16);   /* brand blue */
   --glow-b: rgba(91, 203, 242, .17);   /* light cyan */
-  --glass-bg: rgba(255, 255, 255, .58);
-  --glass-bg-strong: rgba(255, 255, 255, .74);
+  --glass-bg: rgba(255, 255, 255, .8);
+  --glass-bg-strong: rgba(255, 255, 255, .88);
   --glass-edge: rgba(255, 255, 255, .85);
   --glass-line: rgba(18, 102, 223, .10);
-  --glass-blur: blur(22px) saturate(160%);
+  --glass-blur: blur(18px) saturate(180%);
   --glass-shadow: 0 10px 34px -6px rgba(24, 58, 130, .14), 0 2px 6px rgba(24, 58, 130, .05), inset 0 1px 0 rgba(255, 255, 255, .9);
 }
-/* One continuous glow layer (review: "the gradient breaks as the fold ends" → option 2).
-   The glows live on <body>, not on the sections, so they run straight across section edges and scroll with the
-   content. One glow roughly every screen, alternating right (blue) / left (cyan); positions are in vh because
-   every fold is one screen tall. Sections are transparent so the layer shows through (dark panels and the
-   light-grey contact panel still paint their own surfaces). If the page gets much longer, add glows here. */
+/* Refined full-page mesh (review option D: "fewer, larger glows + grain + brighter glass").
+   - Five large, slow glows down the page in a tight palette — brand blue and a soft violet, one cyan accent —
+     on <body>, so they run across section edges and scroll with the content (positions in vh: every fold is one
+     screen tall). Big radii + low alpha = a mesh wash, not spots.
+   - A fine grain tile on top of the glows (SVG fractal noise, 4% visible) breaks up gradient banding; it sits in
+     the background, so text and images stay clean.
+   - Sections are transparent; dark and light-grey panels still paint their own surfaces. */
+:root {
+  --mesh-blue: rgba(18, 102, 223, .17);
+  --mesh-violet: rgba(124, 108, 242, .14);
+  --mesh-cyan: rgba(91, 203, 242, .15);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.15  0 0 0 0 0.3  0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
 html { background: #fff; }
 body {
   background:
-    radial-gradient(56vw 68vh at 93% calc(0.30 * 100vh), var(--glow-a), transparent 100%),
-    radial-gradient(56vw 68vh at 7% calc(1.25 * 100vh), var(--glow-b), transparent 100%),
-    radial-gradient(56vw 68vh at 93% calc(2.20 * 100vh), var(--glow-a), transparent 100%),
-    radial-gradient(56vw 68vh at 7% calc(3.15 * 100vh), var(--glow-b), transparent 100%),
-    radial-gradient(56vw 68vh at 93% calc(4.10 * 100vh), var(--glow-a), transparent 100%),
-    radial-gradient(56vw 68vh at 7% calc(5.05 * 100vh), var(--glow-b), transparent 100%),
-    radial-gradient(56vw 68vh at 93% calc(6.00 * 100vh), var(--glow-a), transparent 100%),
-    radial-gradient(56vw 68vh at 7% calc(6.95 * 100vh), var(--glow-b), transparent 100%),
-    radial-gradient(56vw 68vh at 93% calc(7.90 * 100vh), var(--glow-a), transparent 100%),
-    radial-gradient(56vw 68vh at 7% calc(8.85 * 100vh), var(--glow-b), transparent 100%),
-    radial-gradient(56vw 68vh at 93% calc(9.80 * 100vh), var(--glow-a), transparent 100%),
-    radial-gradient(56vw 68vh at 7% calc(10.75 * 100vh), var(--glow-b), transparent 100%),
+    var(--grain),
+    radial-gradient(75vw 110vh at 100% calc(.15 * 100vh), var(--mesh-blue), transparent 100%),
+    radial-gradient(70vw 120vh at 0% calc(2.3 * 100vh), var(--mesh-violet), transparent 100%),
+    radial-gradient(75vw 115vh at 100% calc(4.7 * 100vh), var(--mesh-cyan), transparent 100%),
+    radial-gradient(70vw 120vh at 0% calc(7.1 * 100vh), var(--mesh-violet), transparent 100%),
+    radial-gradient(75vw 110vh at 100% calc(9.6 * 100vh), var(--mesh-blue), transparent 100%),
     #fff;
+  background-size: 160px 160px, auto, auto, auto, auto, auto, auto;
 }
 section.fold, section.fold.is-dark, section#partners, footer.footer { background: transparent; }
 .card, .glass {
