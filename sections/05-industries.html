@@ -3,18 +3,19 @@
      - Left card: letter-spaced "ALL INDUSTRIES" label, 12 industries on a thin vertical track; the selected one gets a
        blue track segment, a pixel-arrow icon and blue text.
      - Right card: big heading + intro, then two cards — the selected industry (wide, with a line illustration around its
-       icon) and a peek at the next industry (narrow, fading title). Clicking/arrow keys swap both.
+       icon) and a peek at the next industry (narrow). Clicking/arrow keys swap both.
      - No small chip above the heading: those labels were removed everywhere in review.
-     - Design language v2: nav card, panel and both industry cards are shared .card surfaces (gradient border + layered shadow).
+     - UI v3: nav card, panel and both industry cards inherit the shared .card style (no own radius/shadow); "Industry growth"
+       is the standard sentence-case .sec-title with the intro as .sec-sub; the peek card's title is solid blue (no fade).
      One-line industry copy is DRAFT (Figma only had Healthcare and Financial Services text). -->
 <style>
-.industries { --ind-line: #e8edf4; --ind-muted: #5b6678; }
+.industries { --ind-line: #e8edf4; }
 .ind {
   display: grid; grid-template-columns: minmax(0, 335fr) minmax(0, 1046fr); gap: clamp(20px, 2.4vw, 36px);
   height: min(760px, var(--fold-inner)); align-items: stretch;
 }
-/* Both halves are shared .card surfaces (white, gradient border, layered shadow); big panels get a 24px radius. */
-.industries .ind__nav.card, .industries .ind__panel.card { min-height: 0; overflow: hidden; border-radius: 24px; }
+/* Both halves are shared .card surfaces (style from base.css). */
+.industries .ind__nav.card, .industries .ind__panel.card { min-height: 0; overflow: hidden; }
 
 /* Left: industry list on a track */
 .ind__nav { display: flex; flex-direction: column; padding: clamp(20px, 3.4vh, 40px) clamp(20px, 2.2vw, 36px); }
@@ -35,15 +36,14 @@
 
 /* Right: heading + two cards */
 .industries .ind__panel { display: flex; flex-direction: column; padding: clamp(22px, 4vh, 48px) clamp(24px, 2.6vw, 40px); }
-.ind__title { font-size: clamp(36px, 6.2vh, 72px); font-weight: 600; line-height: 1.1; letter-spacing: -.025em; color: var(--c-text); }
-.ind__lede { max-width: 760px; margin-top: clamp(10px, 2.2vh, 26px); font-size: clamp(15px, 2.05vh, 22px); line-height: 1.45; color: var(--ind-muted); }
+.ind__head { flex: none; }
 .ind__cards { flex: 1; min-height: 0; margin-top: clamp(16px, 4vh, 56px); display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(14px, 1.6vw, 24px); }
-.ind__card { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: 16px;
+.ind__card { position: relative; min-width: 0; min-height: 0; overflow: hidden;
   padding: clamp(16px, 3vh, 34px) clamp(18px, 1.8vw, 30px); display: flex; flex-direction: column; color: inherit;
   transition: transform .25s ease, box-shadow .25s ease; }
-.ind__card:hover { transform: translateY(-3px); box-shadow: 0 4px 16px rgba(255, 255, 255, .16), 0 20px 40px -4px rgba(18, 60, 140, .14), 0 2px 6px -1px rgba(0, 0, 0, .12); }
+.ind__card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -4px rgba(16, 24, 40, .12), 0 2px 6px -1px rgba(16, 24, 40, .08); }
 .ind__card-title { position: relative; z-index: 1; font-size: clamp(24px, 3.9vh, 42px); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; color: var(--c-blue); }
-.ind__card--peek .ind__card-title { font-size: clamp(20px, 3.3vh, 34px); overflow-wrap: anywhere; background: linear-gradient(90deg, var(--c-blue) 35%, rgba(18, 99, 220, .25)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ind__card--peek .ind__card-title { font-size: clamp(20px, 3.3vh, 34px); overflow-wrap: anywhere; }
 .ind__card-text { position: relative; z-index: 1; margin-top: auto; max-width: 340px; font-size: clamp(14px, 1.95vh, 20px); line-height: 1.45; color: #3a4558; }
 .ind__go { position: relative; z-index: 1; margin-top: clamp(10px, 2vh, 24px); width: clamp(40px, 5.6vh, 60px); height: clamp(40px, 5.6vh, 60px); flex: none;
   display: grid; place-items: center; border-radius: 12px; background: #fff;
@@ -101,8 +101,10 @@
     </nav>
 
     <div class="ind__panel card">
-      <h2 class="ind__title">Industry Growth</h2>
-      <p class="ind__lede">We deliver smart technology solutions that help businesses improve efficiency, simplify operations, and grow faster.</p>
+      <div class="ind__head sec-head">
+        <h2 class="sec-title">Industry growth</h2>
+        <p class="sec-sub">We deliver smart technology solutions that help businesses improve efficiency, simplify operations, and grow faster.</p>
+      </div>
       <div class="ind__cards" aria-live="polite">
         <a class="ind__card card ind__card--main" href="#industries">
           <h3 class="ind__card-title" data-f="title">Healthcare</h3>

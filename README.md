@@ -24,17 +24,16 @@ Each fold is a self-contained file in `sections/` (its own `<style>` + markup, c
 |---|------|------|--------|------------|
 | 01 | Hero and navigation | `01-hero.html` | `#top` | 9293:744 |
 | 02 | Latest stories (featured + 3) | `02-latest-stories.html` | `#stories` | 9294:19 |
-| 03 | Partners & certifications | `03-partners.html` | `#partners` | 9294:20 |
-| 04 | Our services (tabbed product panel) | `04-services.html` | `#services` | 9294:22 |
-| 05 | Industries (track list + featured and next-industry cards) | `05-industries.html` | `#industries` | 9294:25 |
+| 03 | Partners & certifications (compact strip, not a full-screen fold) | `03-partners.html` | `#partners` | 9368:26 |
+| 04 | Our services (tabbed product panel) | `04-services.html` | `#services` | 9392:26 |
+| 05 | Industries (track list + featured and next-industry cards) | `05-industries.html` | `#industries` | 9391:26 |
 | 06 | Client outcomes | `06-outcomes.html` | `#case-studies` | 9393:72 |
 | 07 | Products & solutions | `07-solutions.html` | `#solutions` | 9393:26 |
-| 08 | About Adamas (light panel) | `08-about.html` | `#about` | 9397:2226 |
-| 09 | Why organisations choose Adamas (banner + 6 cards) | `09-difference.html` | `#why-adamas` | 9397:2160 |
-| 10 | Tech excellence (accordion) | `10-excellence.html` | `#excellence` | 9396:26 |
-| 11 | Global presence | `11-presence.html` | `#presence` | 9294:30 |
-| 12 | Contact (two cards + form) | `12-contact.html` | `#contact` | 9391:204 |
-| 13 | Footer | `13-footer.html` | `#footer` | 9294:32 |
+| 08 | Why organisations choose Adamas (About + Why merged: header + 6 cards) | `08-about.html` | `#about`, `#why-adamas` | 9397:2160 |
+| 09 | Tech excellence (accordion) | `09-excellence.html` | `#excellence` | 9396:26 |
+| 10 | Global presence (white map) | `10-presence.html` | `#presence` | 9391:130 |
+| 11 | Contact (two cards + form) | `11-contact.html` | `#contact` | 9391:204 |
+| 12 | Footer | `12-footer.html` | `#footer` | 9391:327 |
 
 Removed in review: "Latest perspectives" (Figma 9294:28) — its articles now sit in fold 02; and "Events & insights" (9294:27), removed in the Figma revamp (9367:26). Both files are kept in `sections/_removed/`.
 Fold order follows the Figma wrapper "Adamas Tech — v2 prototype (1440)" (9367:26).
@@ -72,3 +71,10 @@ Files are numbered in page order; to reorder folds, renumber the files and rebui
 
 - Desktop/laptop only (1280px wide and up). No tablet or mobile layout yet.
 - Hover states are not in the Figma file. They were added for the prototype.
+
+## Design system v3 (UI review, Dec 2026)
+See the "DESIGN SYSTEM v3" block in base.css. One background rule (white page; `.is-dark` dark panel or `.is-panel` light-grey panel),
+one section title (`.sec-title`, sentence case), three button tiers (`.cta` primary, `.cta--soft` secondary, `.tlink` tertiary),
+two cards (`.card` light, `.card-dark` dark, radius 16). About and Why were merged into one fold; Partners is a compact strip;
+the footer no longer repeats the office addresses (they live in the Presence fold). Removed folds are kept in `sections/_removed/`.
+Partner logos are still cropped from the low-res Figma atlas — replace with HD/SVG files from the client when available.

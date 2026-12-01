@@ -1,6 +1,7 @@
 <!-- Fold 07 · Products and solutions · Figma 9294:23
-     Design language v2: light fold, centred header, three white .card product cards with the photo inset
-     on top (12px corners) and title / tagline / modules / "Visit site" (.cta--soft) below.
+     Design language v2: light fold on white, left-aligned header, three shared .card product cards with the photo inset
+     on top (12px corners) and title / tagline / modules / a specific .cta--soft ("Visit Arivoo", "Visit A-EYE", "Visit AIR-MIND").
+     UI v3: sentence-case .sec-title, no forced line break; cards inherit .card (hover adds lift + deeper shadow only).
      Figma 9393:26 update: new heading, 3D glass illustrations (398×256 photo slot), no "All solutions" button.
      Photo height is capped by viewport height so the fold fits one screen. -->
 <style>
@@ -10,7 +11,7 @@
 .solutions__cards { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.7vw, 24px); align-items: stretch; }
 .solutions__card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: clamp(6px, 1vh, 10px); color: var(--ink);
   transition: transform .25s ease, box-shadow .25s ease; }
-.solutions__card:hover { transform: translateY(-4px); box-shadow: 0 4px 16px rgba(255, 255, 255, .16), 0 20px 40px -4px rgba(16, 40, 90, .12), 0 2px 6px -1px rgba(0, 0, 0, .12); }
+.solutions__card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -4px rgba(16, 24, 40, .12), 0 2px 6px -1px rgba(16, 24, 40, .08); }
 .solutions__photo { position: relative; width: 100%; aspect-ratio: 398 / 256; max-height: clamp(130px, 32vh, 340px); overflow: hidden; border-radius: 12px; }
 /* Wide illustrations: keep the Figma crop (Arivoo shifted left of centre, AIR-MIND toward the panels on the right). */
 .solutions__card--arivoo .solutions__photo img { object-position: 30% 50%; }
@@ -29,7 +30,7 @@
 <section class="solutions fold" id="solutions" data-figma="9294:23">
   <div class="solutions__inner container">
     <div class="sec-head">
-      <h2 class="sec-title">Built Solutions for Complex<br>Business Needs</h2>
+      <h2 class="sec-title">Built solutions for complex business needs</h2>
       <p class="sec-sub">Focused platforms and accelerators designed around practical operational needs.</p>
     </div>
 
@@ -40,7 +41,7 @@
           <h3 class="solutions__name">Arivoo</h3>
           <p class="solutions__tagline">Intelligent Education Ecosystem</p>
           <p class="solutions__modules">School ERP · Campus LMS · Campus ERP</p>
-          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit Arivoo</span></span>
         </div>
       </a>
       <a class="solutions__card solutions__card--aeye card" href="#solutions">
@@ -49,7 +50,7 @@
           <h3 class="solutions__name">A-EYE</h3>
           <p class="solutions__tagline">AI-driven video analytics</p>
           <p class="solutions__modules">Intelligent surveillance</p>
-          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit A-EYE</span></span>
         </div>
       </a>
       <a class="solutions__card solutions__card--airmind card" href="#solutions">
@@ -58,7 +59,7 @@
           <h3 class="solutions__name">AIR-MIND</h3>
           <p class="solutions__tagline">AI-native business intelligence</p>
           <p class="solutions__modules">Intelligent business insights</p>
-          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit AIR-MIND</span></span>
         </div>
       </a>
     </div>

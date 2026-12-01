@@ -7,13 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=1796113999">
+<link rel="stylesheet" href="base.css?v=1796119376">
 </head>
 <body>
 <!-- Fold 01 · Hero and navigation · Figma 9293:744 (updated to 9391:239: taller nav with full-colour logo, 3D glass feature cards)
      Design language v2 (review: "redesign using bdemerson.com, keep the font"):
      - Dark rounded panel; copy centred (the 3D side visual was removed for now in review).
-     - Only "Book a consultation" carries an arrow (on the right); "Explore services" is a quiet outline; nav CTA has no icon.
+     - UI v3: H1 in sentence case. Only "Book a consultation" (primary .cta) carries an arrow; "Explore services" is the
+       secondary .cta--soft without icon; nav CTA has no icon. Feature cards use the shared .card-dark radius/border.
      - Floating dark-glass nav, fixed to the top of the window; hides while scrolling down, returns on scroll up.
      - Buttons use the shared .cta style; the three feature cards sit along the bottom as dark-glass photo cards.
      - Page-load motion: panel fades in, copy rises, the 3D panels slide in one by one and then float gently. -->
@@ -54,18 +55,13 @@
 .hero__copy { max-width: 920px; display: flex; flex-direction: column; align-items: center; }
 .hero__title { font-size: clamp(38px, 6.4vh, 70px); font-weight: 600; line-height: 1.06; letter-spacing: -.028em; text-wrap: balance; }
 .hero__lede { max-width: 680px; margin-top: clamp(14px, 2.4vh, 26px); font-size: clamp(15px, 2vh, 19px); line-height: 1.55; color: var(--on-dark-muted); }
-/* Secondary hero action: quiet outline, no icon (review: "Explore services has too much emphasis") */
-.hero__ghost { display: inline-flex; align-items: center; height: calc(clamp(38px, 4.6vh, 46px) + 5px); padding: 0 20px; border-radius: 11px;
-  border: 1px solid rgba(255, 255, 255, .2); color: rgba(255, 255, 255, .82); font-size: clamp(13px, 1.5vh, 15px); font-weight: 500;
-  transition: border-color .2s ease, color .2s ease, background .2s ease; }
-.hero__ghost:hover { border-color: rgba(255, 255, 255, .45); color: #fff; background: rgba(255, 255, 255, .04); }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: clamp(18px, 3.4vh, 36px); }
 
 
 /* Bottom rail: three feature cards */
 .hero__rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); margin-top: clamp(14px, 3vh, 36px); }
-.feature-card { position: relative; overflow: hidden; height: clamp(104px, 16vh, 180px); border-radius: 16px;
-  border: 1px solid var(--dark-line); display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(12px, 2vh, 20px); color: #fff;
+.feature-card { position: relative; overflow: hidden; height: clamp(104px, 16vh, 180px); /* radius + border: shared .card-dark */
+  display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(12px, 2vh, 20px); color: #fff;
   transition: transform .25s ease, border-color .25s ease; }
 .feature-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
 .feature-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(69deg, rgba(0, 0, 0, .92) 6.8%, rgba(90, 121, 228, .15) 102%); } /* Figma revamp overlay */
@@ -110,31 +106,31 @@
 <header class="hero" id="top">
   <div class="hero__grid container">
     <div class="hero__copy">
-      <h1 class="hero__title">Powering Enterprise Excellence With Cloud, SAP &amp; AI</h1>
+      <h1 class="hero__title">Powering enterprise excellence with cloud, SAP &amp; AI</h1>
       <p class="hero__lede">Accelerating digital sovereignty, automated e-invoicing compliance, and mission-critical cloud modernisation for governments and top enterprises across India.</p>
       <div class="hero__actions">
         <a class="cta cta--end" href="#contact"><span class="cta__in">Book a consultation<span class="cta__ico"><svg><use href="#pix"/></svg></span></span></a>
-        <a class="hero__ghost" href="#services">Explore services</a>
+        <a class="cta cta--soft cta--plain" href="#services"><span class="cta__in">Explore services</span></a>
       </div>
     </div>
   </div>
 
   <div class="hero__rail container">
-    <a class="feature-card" href="#contact">
+    <a class="feature-card card-dark" href="#contact">
       <img src="assets/fig-hero-event.jpg" alt="Event — glass panels in blue light">
       <div class="feature-card__caption">
         <div><p class="feature-card__kicker">Event · 26 November 2026</p><p class="feature-card__title">Join us at the House of Lords, London</p></div>
         <span class="feature-card__go" aria-hidden="true"><svg><use href="#pix"/></svg></span>
       </div>
     </a>
-    <a class="feature-card" href="#solutions">
+    <a class="feature-card card-dark" href="#solutions">
       <img src="assets/fig-hero-arivoo.jpg" alt="Arivoo — layered learning platform illustration">
       <div class="feature-card__caption">
         <div><p class="feature-card__kicker">Solutions</p><p class="feature-card__title">Arivoo runs universities, schools and learning programmes</p></div>
         <span class="feature-card__go" aria-hidden="true"><svg><use href="#pix"/></svg></span>
       </div>
     </a>
-    <a class="feature-card" href="#case-studies">
+    <a class="feature-card card-dark" href="#case-studies">
       <img src="assets/fig-hero-sap.jpg" alt="SAP Treasury — forecast panels illustration">
       <div class="feature-card__caption">
         <div><p class="feature-card__kicker">Case study</p><p class="feature-card__title">How SAP Treasury improved cash forecasting by 30%</p></div>
@@ -161,24 +157,20 @@
 </script>
 
 <!-- Fold 02 · Latest stories · Figma 9294:19
-     Changes from Figma (agreed in review, option B):
-     - Carousel arrows replaced by a grid: one featured story on the left, three compact stories stacked on the right.
-     - "View all stories" removed (Figma review).
-     - Every card is fully clickable, carries a type label, and shares the hero cards' hover.
-     - Empty space under the fold trimmed (equal top/bottom padding).
-     Design language v2: light fold, centred header, .card story cards, 12px image corners,
-     "Read …" cues as .cta--soft (spans: the whole card is the link), "View all stories" as a centred .cta under the grid.
+     Layout (review, option B): one featured story on the left, three compact stories stacked on the right; no carousel,
+     no "View all stories". Every card is fully clickable, carries a type label and lifts on hover like the hero cards.
+     UI v3: light fold straight on the white page (no panel); left-aligned sentence-case .sec-title; cards are the shared
+     .card (hover adds lift + a slightly deeper shadow); image slots keep 12px corners; "Read …" cues are .cta--soft spans.
      The fold content fills --fold-inner; the featured photo absorbs the spare height so the fold never spills.
      Side stories are the three articles that used to be fold 11 (removed in review; file kept in sections/_removed/). Article pages do not exist yet, so the cards link to "#". -->
 <style>
 .stories__inner { height: var(--fold-inner); display: flex; flex-direction: column; gap: clamp(14px, 3vh, 32px); }
 .stories__head { flex: none; }
 .stories__grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: clamp(16px, 1.7vw, 24px); }
-.stories__foot { flex: none; display: flex; justify-content: center; }
 
 /* Shared card behaviour (matches hero cards: lift + photo zoom). */
 .story { display: flex; min-height: 0; overflow: hidden; color: inherit; transition: transform .25s ease, box-shadow .25s ease; }
-.story:hover { transform: translateY(-4px); box-shadow: 0 4px 16px rgba(255, 255, 255, .16), 0 20px 40px -4px rgba(16, 40, 90, .12), 0 2px 6px -1px rgba(0, 0, 0, .12); }
+.story:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -4px rgba(16, 24, 40, .12), 0 2px 6px -1px rgba(16, 24, 40, .08); }
 .story__media { position: relative; overflow: hidden; flex: none; border-radius: 12px; }
 .story__media img { position: absolute; max-width: none; transition: transform .6s cubic-bezier(.22, 1, .36, 1); transform-origin: center; }
 .story:hover .story__media img { transform: scale(1.05); }
@@ -212,8 +204,8 @@
 <section class="stories fold" id="stories" data-figma="9294:19">
   <div class="stories__inner container">
     <div class="stories__head sec-head sec-head--left">
-      <h2 class="sec-title">Latest Insights, Success Stories<br>and What’s Next</h2>
-      <p class="sec-sub">Explore our latest news, client success stories, industry insights and<br>upcoming events shaping enterprise digital future.</p>
+      <h2 class="sec-title">Latest insights, success stories and what’s next</h2>
+      <p class="sec-sub">Explore our latest news, client success stories, industry insights and upcoming events shaping enterprise digital future.</p>
     </div>
 
     <div class="stories__grid">
@@ -263,30 +255,54 @@
   </div>
 </section>
 
-<!-- Fold 03 · Partners and certifications · Figma 9294:20
-     Review: restored to the original Figma layout (title left, paragraph right, one logo strip) — the v2 tile
-     layout was rolled back. The redesign-era version is kept at scratchpad/03-partners-v2-tiles.html. -->
+<!-- Partners and certifications · Figma 9294:20
+     UI v3 (spec item 5): a compact strip, NOT a fold (no .fold class, height follows content).
+     - Row 1: sentence-case .sec-title on the left, the paragraph on the right.
+     - Row 2: one row of evenly spaced marks between thin divider lines: the four partner logos, then the three certifications.
+     - Partner logos are cropped one by one from the shared Figma atlas (no separate HD logo files exist yet), shown at
+       ~2× atlas size so they stay as sharp as the source allows; one grey tone (grayscale + opacity), multiplied onto white.
+     - Certifications (ISO 9001, ISO 27001, CMMI Level 3) are set as text marks: the atlas only holds them at ~12px, too small to show.
+       Swap in HD logo files when the client supplies them. -->
 <style>
-.partners { background: #fff; }
-.partners__inner { display: flex; flex-direction: column; gap: clamp(32px, 6.2vh, 65px); }
-.partners__intro { display: grid; grid-template-columns: 680fr 520fr; align-items: start; gap: 90px; min-height: 110px; line-height: 1.3; }
-.partners__titles { min-width: 0; display: flex; flex-direction: column; gap: 14px; font-weight: 600; }
-.partners__kicker { font-size: 22px; color: var(--c-blue); }
-.partners__title { font-size: 30px; font-weight: 600; line-height: 1.3; color: var(--c-text); }
-.partners__lede { min-width: 0; font-size: 18px; color: #687786; }
-.partners__logos { position: relative; width: 100%; aspect-ratio: 1310 / 110; overflow: hidden; }
-.partners__logos img { position: absolute; max-width: none; width: 119.62%; height: 13230.91%; left: -9.92%; top: -2040.91%; }
+.partners { position: relative; background: #fff; padding-block: clamp(40px, 7vh, 88px); }
+.partners__inner { display: flex; flex-direction: column; gap: clamp(24px, 4.4vh, 48px); }
+.partners__intro { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: clamp(24px, 5vw, 90px); }
+.partners__intro .sec-title { text-wrap: balance; }
+.partners__intro .sec-sub { max-width: 520px; justify-self: end; }
+
+/* Logo row: thin lines above and below, marks spread evenly across the container. */
+.partners__logos { display: flex; align-items: center; justify-content: space-between; gap: clamp(16px, 2vw, 32px);
+  padding-block: clamp(18px, 3.2vh, 30px); border-block: 1px solid var(--card-line); }
+.plogo { --s: 2.2; position: relative; flex: none; overflow: hidden;
+  width: calc(var(--w) * var(--s) * 1px); height: calc(var(--h) * var(--s) * 1px); }
+.plogo img { position: absolute; max-width: none; width: calc(441px * var(--s)); height: auto;
+  left: calc(var(--x) * var(--s) * -1px); top: calc(var(--y) * var(--s) * -1px); filter: grayscale(1); opacity: .7; }
+.partners__sep { flex: none; width: 1px; height: 32px; background: var(--card-line); }
+.pcert { flex: none; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; letter-spacing: .01em; color: #7d828a; white-space: nowrap; }
+.pcert svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 1360px) { .plogo { --s: 1.9; } .pcert { font-size: 14px; } }
 </style>
 
-<section class="partners fold" id="partners" data-figma="9294:20">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="p-cert" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 3 8.2 7 10 4-1.8 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+</svg>
+
+<section class="partners" id="partners" data-figma="9294:20">
   <div class="partners__inner container">
     <div class="partners__intro">
-      <div class="partners__titles">
-        <h2 class="partners__title">Trusted Partners &amp; Certified Excellence</h2>
-      </div>
-      <p class="partners__lede">Adamas Tech Consulting collaborates with industry-leading partners and holds key certifications, ensuring top-tier solutions and expertise for every project.</p>
+      <h2 class="sec-title">Trusted partners &amp; certified excellence</h2>
+      <p class="sec-sub">Adamas Tech Consulting collaborates with industry-leading partners and holds key certifications, ensuring top-tier solutions and expertise for every project.</p>
     </div>
-    <div class="partners__logos"><img src="assets/figma-atlas.png" alt="AWS Partner Network, Cloudera, SAP Partner Open Ecosystem, Google Developers Agency Program"></div>
+    <div class="partners__logos" role="list" aria-label="Partners and certifications">
+      <span class="plogo" role="listitem" style="--x:38;--y:639;--w:57;--h:17"><img src="assets/figma-atlas.png" alt="AWS Partner Network"></span>
+      <span class="plogo" role="listitem" style="--x:138;--y:642;--w:58;--h:9"><img src="assets/figma-atlas.png" alt="Cloudera"></span>
+      <span class="plogo" role="listitem" style="--x:239;--y:639;--w:56;--h:17"><img src="assets/figma-atlas.png" alt="SAP Partner Open Ecosystem"></span>
+      <span class="plogo" role="listitem" style="--x:339;--y:641;--w:57;--h:12"><img src="assets/figma-atlas.png" alt="Google Developers Agency Program"></span>
+      <span class="partners__sep" aria-hidden="true"></span>
+      <span class="pcert" role="listitem"><svg aria-hidden="true"><use href="#p-cert"/></svg>ISO 9001</span>
+      <span class="pcert" role="listitem"><svg aria-hidden="true"><use href="#p-cert"/></svg>ISO 27001</span>
+      <span class="pcert" role="listitem"><svg aria-hidden="true"><use href="#p-cert"/></svg>CMMI Level 3</span>
+    </div>
   </div>
 </section>
 
@@ -297,8 +313,9 @@
      - Below: copy on the left (headline, paragraph, 2×2 features, outline CTA), a live UI mock on the right
        over a soft blue/cyan gradient — sharp HTML, no images.
      - Tabs auto-advance every 5s (progress bar); hovering pauses, clicking stops autoplay. Reduced-motion: no autoplay.
-     Design language v2: dark fold (rounded near-black panel), centred header, blue active tab, .cta buttons,
-       dark-blue glowing visual area; the white UI mock floats in it. The fold fills --fold-inner and the panel takes the rest.
+     Design language v2: dark fold (rounded near-black panel), blue active tab, dark-blue glowing visual area;
+       the white UI mock floats in it. UI v3: left-aligned sentence-case .sec-title; each panel's action is the secondary
+       .cta--soft "Explore more"; the visual area and mock use the shared card radius (--radius-card). The fold fills --fold-inner and the panel takes the rest.
      Copy for Digital Transformation, Data & AI and SAP is DRAFT (only Cloud had copy in Figma). Numbers in the UI mocks are illustrative. -->
 <style>
 /* Dark fold (design language v2): white / grey type, blue active tab, glowing dark-blue visual area.
@@ -336,7 +353,7 @@
 @keyframes svc-in { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
 
 .svc__copy { min-height: 0; padding: clamp(4px, 1.4vh, 20px) 0 2px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: clamp(8px, 1.7vh, 20px); }
-.svc__h { font-size: clamp(24px, 3.8vh, 42px); font-weight: 600; line-height: 1.15; letter-spacing: -.015em; color: #fff; }
+.svc__h { font-size: clamp(24px, 3.8vh, 42px); font-weight: 600; line-height: 1.15; letter-spacing: -.015em; color: #fff; text-wrap: balance; }
 .svc__p { max-width: 540px; font-size: clamp(13px, 1.75vh, 18px); line-height: 1.5; color: var(--on-dark-muted); }
 .svc__features { list-style: none; margin: clamp(0px, .5vh, 6px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(8px, 1.4vh, 16px) 28px; width: 100%; }
@@ -345,7 +362,7 @@
 .svc__copy .cta { margin-top: clamp(4px, 1.4vh, 16px); }
 
 /* Visual: dark-blue glowing area with the white product mock floating in it. */
-.svc__visual { position: relative; overflow: hidden; border-radius: 24px; border: 1px solid rgba(110,170,255,.16);
+.svc__visual { position: relative; overflow: hidden; border-radius: var(--radius-card); border: 1px solid rgba(110,170,255,.16);
   background:
     radial-gradient(60% 55% at 80% 8%, rgba(46,124,246,.55), transparent 70%),
     radial-gradient(55% 60% at 6% 100%, rgba(91,203,242,.32), transparent 70%),
@@ -354,7 +371,7 @@
   box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 60px rgba(18,102,223,.18); }
 /* Floating card: rounded on all sides, inset from the glow area's edges. */
 .svc__mock { position: absolute; inset: clamp(12px, 3vh, 40px) clamp(20px, 3vw, 52px) clamp(12px, 3vh, 40px) clamp(28px, 5vw, 80px);
-  background: #fff; border-radius: 20px; padding: clamp(14px, 2.6vh, 32px) clamp(18px, 2.2vw, 34px);
+  background: #fff; border-radius: var(--radius-card); padding: clamp(14px, 2.6vh, 32px) clamp(18px, 2.2vw, 34px);
   overflow: hidden;
   box-shadow: 0 30px 70px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255,255,255,.4), 0 0 50px rgba(46,124,246,.35);
   display: flex; flex-direction: column; gap: clamp(6px, 1.3vh, 14px); font-size: clamp(13px, 1.6vh, 15px); color: var(--svc-ink); }
@@ -415,7 +432,7 @@
 <section class="services fold is-dark" id="services" data-figma="9294:22">
   <div class="svc container">
     <div class="svc__head sec-head">
-      <h2 class="sec-title">Transforming Enterprise Capabilities Through Technology</h2>
+      <h2 class="sec-title">Transforming enterprise capabilities through technology</h2>
       <p class="sec-sub">Cloud, SAP, digital and AI capabilities designed for complex operations across India’s institutions and fast-growing business groups.</p>
     </div>
 
@@ -458,7 +475,7 @@
             <li><svg><use href="#i-gear"/></svg>Managed Services &amp; AIOps</li>
             <li><svg><use href="#i-compass"/></svg>Cloud Advisory &amp; Consultation</li>
           </ul>
-          <a class="cta" href="#services"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Explore More</span></a>
+          <a class="cta cta--soft" href="#services"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Explore more</span></a>
         </div>
         <div class="svc__visual" aria-hidden="true">
           <div class="svc__mock">
@@ -487,7 +504,7 @@
             <li><svg><use href="#i-window"/></svg>Portals &amp; apps</li>
             <li><svg><use href="#i-bolt"/></svg>Power Platform solutions</li>
           </ul>
-          <a class="cta" href="#services"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Explore More</span></a>
+          <a class="cta cta--soft" href="#services"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Explore more</span></a>
         </div>
         <div class="svc__visual" aria-hidden="true">
           <div class="svc__mock">
@@ -515,7 +532,7 @@
             <li><svg><use href="#i-spark"/></svg>AI &amp; agentic workflows</li>
             <li><svg><use href="#i-eye"/></svg>Video analytics</li>
           </ul>
-          <a class="cta" href="#services"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Explore More</span></a>
+          <a class="cta cta--soft" href="#services"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Explore more</span></a>
         </div>
         <div class="svc__visual" aria-hidden="true">
           <div class="svc__mock">
@@ -547,7 +564,7 @@
             <li><svg><use href="#i-cloud"/></svg>SAP on AWS</li>
             <li><svg><use href="#i-headset"/></svg>Application managed services</li>
           </ul>
-          <a class="cta" href="#services"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Explore More</span></a>
+          <a class="cta cta--soft" href="#services"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Explore more</span></a>
         </div>
         <div class="svc__visual" aria-hidden="true">
           <div class="svc__mock">
@@ -627,18 +644,19 @@
      - Left card: letter-spaced "ALL INDUSTRIES" label, 12 industries on a thin vertical track; the selected one gets a
        blue track segment, a pixel-arrow icon and blue text.
      - Right card: big heading + intro, then two cards — the selected industry (wide, with a line illustration around its
-       icon) and a peek at the next industry (narrow, fading title). Clicking/arrow keys swap both.
+       icon) and a peek at the next industry (narrow). Clicking/arrow keys swap both.
      - No small chip above the heading: those labels were removed everywhere in review.
-     - Design language v2: nav card, panel and both industry cards are shared .card surfaces (gradient border + layered shadow).
+     - UI v3: nav card, panel and both industry cards inherit the shared .card style (no own radius/shadow); "Industry growth"
+       is the standard sentence-case .sec-title with the intro as .sec-sub; the peek card's title is solid blue (no fade).
      One-line industry copy is DRAFT (Figma only had Healthcare and Financial Services text). -->
 <style>
-.industries { --ind-line: #e8edf4; --ind-muted: #5b6678; }
+.industries { --ind-line: #e8edf4; }
 .ind {
   display: grid; grid-template-columns: minmax(0, 335fr) minmax(0, 1046fr); gap: clamp(20px, 2.4vw, 36px);
   height: min(760px, var(--fold-inner)); align-items: stretch;
 }
-/* Both halves are shared .card surfaces (white, gradient border, layered shadow); big panels get a 24px radius. */
-.industries .ind__nav.card, .industries .ind__panel.card { min-height: 0; overflow: hidden; border-radius: 24px; }
+/* Both halves are shared .card surfaces (style from base.css). */
+.industries .ind__nav.card, .industries .ind__panel.card { min-height: 0; overflow: hidden; }
 
 /* Left: industry list on a track */
 .ind__nav { display: flex; flex-direction: column; padding: clamp(20px, 3.4vh, 40px) clamp(20px, 2.2vw, 36px); }
@@ -659,15 +677,14 @@
 
 /* Right: heading + two cards */
 .industries .ind__panel { display: flex; flex-direction: column; padding: clamp(22px, 4vh, 48px) clamp(24px, 2.6vw, 40px); }
-.ind__title { font-size: clamp(36px, 6.2vh, 72px); font-weight: 600; line-height: 1.1; letter-spacing: -.025em; color: var(--c-text); }
-.ind__lede { max-width: 760px; margin-top: clamp(10px, 2.2vh, 26px); font-size: clamp(15px, 2.05vh, 22px); line-height: 1.45; color: var(--ind-muted); }
+.ind__head { flex: none; }
 .ind__cards { flex: 1; min-height: 0; margin-top: clamp(16px, 4vh, 56px); display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: clamp(14px, 1.6vw, 24px); }
-.ind__card { position: relative; min-width: 0; min-height: 0; overflow: hidden; border-radius: 16px;
+.ind__card { position: relative; min-width: 0; min-height: 0; overflow: hidden;
   padding: clamp(16px, 3vh, 34px) clamp(18px, 1.8vw, 30px); display: flex; flex-direction: column; color: inherit;
   transition: transform .25s ease, box-shadow .25s ease; }
-.ind__card:hover { transform: translateY(-3px); box-shadow: 0 4px 16px rgba(255, 255, 255, .16), 0 20px 40px -4px rgba(18, 60, 140, .14), 0 2px 6px -1px rgba(0, 0, 0, .12); }
+.ind__card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -4px rgba(16, 24, 40, .12), 0 2px 6px -1px rgba(16, 24, 40, .08); }
 .ind__card-title { position: relative; z-index: 1; font-size: clamp(24px, 3.9vh, 42px); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; color: var(--c-blue); }
-.ind__card--peek .ind__card-title { font-size: clamp(20px, 3.3vh, 34px); overflow-wrap: anywhere; background: linear-gradient(90deg, var(--c-blue) 35%, rgba(18, 99, 220, .25)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ind__card--peek .ind__card-title { font-size: clamp(20px, 3.3vh, 34px); overflow-wrap: anywhere; }
 .ind__card-text { position: relative; z-index: 1; margin-top: auto; max-width: 340px; font-size: clamp(14px, 1.95vh, 20px); line-height: 1.45; color: #3a4558; }
 .ind__go { position: relative; z-index: 1; margin-top: clamp(10px, 2vh, 24px); width: clamp(40px, 5.6vh, 60px); height: clamp(40px, 5.6vh, 60px); flex: none;
   display: grid; place-items: center; border-radius: 12px; background: #fff;
@@ -725,8 +742,10 @@
     </nav>
 
     <div class="ind__panel card">
-      <h2 class="ind__title">Industry Growth</h2>
-      <p class="ind__lede">We deliver smart technology solutions that help businesses improve efficiency, simplify operations, and grow faster.</p>
+      <div class="ind__head sec-head">
+        <h2 class="sec-title">Industry growth</h2>
+        <p class="sec-sub">We deliver smart technology solutions that help businesses improve efficiency, simplify operations, and grow faster.</p>
+      </div>
       <div class="ind__cards" aria-live="polite">
         <a class="ind__card card ind__card--main" href="#industries">
           <h3 class="ind__card-title" data-f="title">Healthcare</h3>
@@ -809,20 +828,20 @@
 </script>
 
 <!-- Fold 06 · Client outcomes · Figma 9294:24 (updated to 9393:72)
-     Design language v2: dark rounded panel (is-dark). The section heading is the featured case's two-tone headline
-     (muted grey + bold white); the featured card shows the 30% stat on the glass-panels illustration, with two
-     dark-glass .card-dark side cards overlapping it; links use the shared .cta--soft button. -->
+     Design language v2: dark rounded panel (is-dark). UI v3: the section heading is the featured case's headline as a
+     standard one-colour (white) .sec-title; the featured card shows the 30% stat on the glass-panels illustration, with two
+     dark-glass .card-dark side cards overlapping it (they keep a dark tint + blur so they read over the photo);
+     actions are .cta--soft: "Read case study", "Read cloud case study", "Visit Arivoo". -->
 <style>
-/* One fold = one screen: the title scales with viewport height (same clamp as .sec-title, 2 lines), and the
+/* One fold = one screen: the title is the standard .sec-title (budgeted at 2 lines), and the
    card row takes whatever height is left in --fold-inner (capped at the Figma 590px). */
 .outcomes {
-  --o-title: clamp(28px, 4.65vh, 52px); /* Figma 9393:72: ~37px at 800 tall */
+  --o-title: clamp(32px, 5.4vh, 60px); /* = .sec-title font-size in base.css */
   --o-gap: clamp(16px, 3.4vh, 40px);
-  --o-head: calc(2 * 1.08 * var(--o-title) + 4px);
+  --o-head: calc(2.24 * var(--o-title) + 4px); /* 2 lines × 1.08 + .sec-title padding-bottom .08em */
   --o-h: clamp(300px, calc(var(--fold-inner) - var(--o-head) - var(--o-gap)), 590px);
 }
-.outcomes__title { font-size: var(--o-title); font-weight: 500; color: #b4b4b6; }
-.outcomes__title strong { font-weight: 700; color: #fff; }
+.outcomes__title { text-wrap: balance; }
 .outcomes__inner { display: flex; flex-direction: column; gap: var(--o-gap); }
 
 /* Figma (1419 wide): featured card spans cols 1–2 (970 + 110 = 1080); the side column spans
@@ -833,7 +852,7 @@
 .outcomes__feature {
   grid-column: 1 / 3; grid-row: 1; position: relative; height: var(--o-h); padding: clamp(24px, 3.8vh, 44px);
   display: flex; flex-direction: column; align-items: flex-start; gap: clamp(10px, 2.3vh, 24px);
-  justify-content: center; border-radius: 22px; overflow: hidden; background: #05060c; color: #fff; line-height: 1.3;
+  justify-content: center; border-radius: var(--radius-card); overflow: hidden; background: #05060c; color: #fff; line-height: 1.3;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px rgba(0, 0, 0, .35);
 }
 /* Glass-panels illustration fills the card (cover); a light left scrim keeps the stat readable. */
@@ -849,12 +868,12 @@
 .outcomes__feature .cta { margin-top: auto; }
 
 .outcomes__side { grid-column: 2 / 4; grid-row: 1; z-index: 2; margin-top: clamp(16px, 3.8vh, 40px); display: flex; flex-direction: column; gap: clamp(10px, 1.9vh, 20px); line-height: 1.3; }
-/* Dark glass so the cards read over the photo. More specific than base.css's old light-card outline rule. */
+/* Shared .card-dark, plus a dark tint + blur so the cards read where they overlap the photo.
+   The box-shadow restates .card-dark's (it overrides base.css's old light-card outline rule for .outcomes__card). */
 .outcomes .outcomes__card.card-dark {
   min-height: min(245px, calc((var(--o-h) - 3.8vh - 1.9vh) / 2)); padding: clamp(16px, 2.6vh, 28px);
   background: rgba(20, 26, 40, .72); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
-  border-color: rgba(255, 255, 255, .12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 48px rgba(0, 0, 0, .4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
   display: flex; flex-direction: column; align-items: flex-start; gap: clamp(6px, 1.3vh, 14px); overflow: hidden;
   transition: transform .2s ease, border-color .2s ease;
 }
@@ -869,7 +888,7 @@
 <section class="outcomes fold is-dark" id="case-studies" data-figma="9294:24">
   <div class="outcomes__inner container">
     <div class="sec-head">
-      <h2 class="sec-title outcomes__title">From fragmented cash positions to a<br><strong>clear, connected forecast.</strong></h2>
+      <h2 class="sec-title outcomes__title">From fragmented cash positions to a clear, connected forecast.</h2>
     </div>
 
     <div class="outcomes__grid">
@@ -879,7 +898,7 @@
           <p class="outcomes__stat-value">30%</p>
           <p class="outcomes__stat-label">Improvement in cash forecasting</p>
         </div>
-        <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read Case Study</span></a>
+        <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read case study</span></a>
       </article>
 
       <div class="outcomes__side">
@@ -887,7 +906,7 @@
           <p class="outcomes__card-kicker">CLOUD MODERNISATION</p>
           <h3 class="outcomes__card-title">Building a resilient foundation for mission-critical operations.</h3>
           <p class="outcomes__card-text">A secure cloud architecture designed for agility, continuity, and scale.</p>
-          <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read Case Study</span></a>
+          <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read cloud case study</span></a>
         </article>
         <article class="outcomes__card card-dark">
           <p class="outcomes__card-kicker">EDUCATION TECHNOLOGY</p>
@@ -901,8 +920,9 @@
 </section>
 
 <!-- Fold 07 · Products and solutions · Figma 9294:23
-     Design language v2: light fold, centred header, three white .card product cards with the photo inset
-     on top (12px corners) and title / tagline / modules / "Visit site" (.cta--soft) below.
+     Design language v2: light fold on white, left-aligned header, three shared .card product cards with the photo inset
+     on top (12px corners) and title / tagline / modules / a specific .cta--soft ("Visit Arivoo", "Visit A-EYE", "Visit AIR-MIND").
+     UI v3: sentence-case .sec-title, no forced line break; cards inherit .card (hover adds lift + deeper shadow only).
      Figma 9393:26 update: new heading, 3D glass illustrations (398×256 photo slot), no "All solutions" button.
      Photo height is capped by viewport height so the fold fits one screen. -->
 <style>
@@ -912,7 +932,7 @@
 .solutions__cards { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.7vw, 24px); align-items: stretch; }
 .solutions__card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: clamp(6px, 1vh, 10px); color: var(--ink);
   transition: transform .25s ease, box-shadow .25s ease; }
-.solutions__card:hover { transform: translateY(-4px); box-shadow: 0 4px 16px rgba(255, 255, 255, .16), 0 20px 40px -4px rgba(16, 40, 90, .12), 0 2px 6px -1px rgba(0, 0, 0, .12); }
+.solutions__card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -4px rgba(16, 24, 40, .12), 0 2px 6px -1px rgba(16, 24, 40, .08); }
 .solutions__photo { position: relative; width: 100%; aspect-ratio: 398 / 256; max-height: clamp(130px, 32vh, 340px); overflow: hidden; border-radius: 12px; }
 /* Wide illustrations: keep the Figma crop (Arivoo shifted left of centre, AIR-MIND toward the panels on the right). */
 .solutions__card--arivoo .solutions__photo img { object-position: 30% 50%; }
@@ -931,7 +951,7 @@
 <section class="solutions fold" id="solutions" data-figma="9294:23">
   <div class="solutions__inner container">
     <div class="sec-head">
-      <h2 class="sec-title">Built Solutions for Complex<br>Business Needs</h2>
+      <h2 class="sec-title">Built solutions for complex business needs</h2>
       <p class="sec-sub">Focused platforms and accelerators designed around practical operational needs.</p>
     </div>
 
@@ -942,7 +962,7 @@
           <h3 class="solutions__name">Arivoo</h3>
           <p class="solutions__tagline">Intelligent Education Ecosystem</p>
           <p class="solutions__modules">School ERP · Campus LMS · Campus ERP</p>
-          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit Arivoo</span></span>
         </div>
       </a>
       <a class="solutions__card solutions__card--aeye card" href="#solutions">
@@ -951,7 +971,7 @@
           <h3 class="solutions__name">A-EYE</h3>
           <p class="solutions__tagline">AI-driven video analytics</p>
           <p class="solutions__modules">Intelligent surveillance</p>
-          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit A-EYE</span></span>
         </div>
       </a>
       <a class="solutions__card solutions__card--airmind card" href="#solutions">
@@ -960,139 +980,106 @@
           <h3 class="solutions__name">AIR-MIND</h3>
           <p class="solutions__tagline">AI-native business intelligence</p>
           <p class="solutions__modules">Intelligent business insights</p>
-          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit site</span></span>
+          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit AIR-MIND</span></span>
         </div>
       </a>
     </div>
   </div>
 </section>
 
-<!-- Fold 08 · About Adamas · Figma 9294:21 (updated to 9397:2226)
-     Light fold: a very light grey rounded panel inset like the dark panels (same inset/radius), two columns —
-     copy left (dark title, grey body, shared .cta), team photo right with rounded corners and a soft shadow.
-     The three highlights are light blue-tinted pills with blue icons. -->
+<!-- Fold 08 · About + Why Adamas (merged, UI review v3) · Figma 9294:21 + 9397:2160
+     Dark fold (.is-dark panel from base.css). Header row: .sec-head (title + one-line About summary) left,
+     primary .cta "Discover Adamas" right, bottom-aligned. Below: the six reasons as a 3×2 grid of .card-dark
+     cards, each with a blue line icon on top and title + text at the bottom. The cards grow with the viewport
+     so the block fills the fold; the whole block is centred vertically. #why-adamas is kept as an inner anchor. -->
 <style>
-.about::before { content: ""; position: absolute; inset: var(--panel-inset); z-index: -1; border-radius: var(--panel-radius); background: #f5f6f8; }
-.about__inner { display: grid; grid-template-columns: minmax(0, 660fr) minmax(0, 594fr); align-items: center; gap: clamp(32px, 6vw, 110px); }
-.about__copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(12px, 2.2vh, 24px); }
-.about__title { font-size: clamp(32px, 5.4vh, 60px); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; color: #14243d; }
-.about__text { font-size: clamp(15px, 1.95vh, 19px); line-height: 1.55; color: var(--ink-muted); }
-.about__copy .cta { margin-top: clamp(2px, .8vh, 10px); }
-.about__traits { list-style: none; margin: clamp(4px, 1.4vh, 16px) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.about__trait { display: inline-flex; align-items: center; gap: 10px; padding: clamp(7px, 1vh, 10px) 16px clamp(7px, 1vh, 10px) 10px; border-radius: 999px;
-  font-size: clamp(13px, 1.55vh, 15px); font-weight: 600; color: #14243d; white-space: nowrap;
-  background: #edf3fb; box-shadow: inset 0 0 0 1px #d6e4f7; }
-.about__trait svg { width: 18px; height: 18px; flex: none; color: var(--blue); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-/* Photo keeps its 594:529 ratio; on short screens it narrows so its height fits the fold. */
-.about__media { position: relative; justify-self: end; width: min(100%, calc(var(--fold-inner) * 594 / 529)); aspect-ratio: 594 / 529; border-radius: 20px; overflow: hidden;
-  box-shadow: 0 2px 6px rgba(16, 40, 90, .06), 0 24px 56px -8px rgba(16, 40, 90, .16); }
-</style>
-
-<section class="about fold" id="about" data-figma="9294:21">
-  <div class="about__inner container">
-    <div class="about__copy">
-      <h2 class="about__title">Technology That Moves<br>Businesses Forward</h2>
-      <p class="about__text">Adamas Tech Consulting brings together enterprise technology expertise, strategic thinking, and implementation capabilities to help organisations solve complex business challenges and build future-ready operations.</p>
-      <p class="about__text">We connect business ambition with practical implementation across cloud, SAP, AI, data and digital platforms—supporting Indian enterprises and institutions through our engineering and technology delivery capability.</p>
-      <a class="cta" href="#about"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Discover Adamas</span></a>
-      <ul class="about__traits">
-        <li class="about__trait"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>Global delivery</li>
-        <li class="about__trait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 12 12 21 3 12Z"/><path d="M12 8v8M8 12h8"/></svg>Smarter outcomes</li>
-        <li class="about__trait"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>Quality focused</li>
-      </ul>
-    </div>
-    <div class="about__media"><img class="hd" src="assets/ai-team-laptop.jpg" alt="Team collaborating around a laptop"></div>
-  </div>
-</section>
-
-<!-- Fold 09 · The Adamas difference · Figma 9397:2160 (modelled on bdemerson.com "Why Us")
-     Dark fold (.is-dark panel from base.css). A large rounded photo banner carries the heading at its lower-left;
-     six dark glass reason cards sit below it in a 3×2 grid. One fold = one screen: the banner takes whatever
-     height the cards leave inside --fold-inner, so it grows and shrinks with the viewport. -->
-<style>
-.diff { --d-gap: clamp(12px, 2vh, 18px); }
-.diff__inner { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: var(--d-gap); }
-
-/* Banner: Figma 1296×412, radius 24, photo cover + two shades (left → right, then bottom). */
-.diff__banner {
-  position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; border-radius: 24px;
-  background: #0b1226; display: flex; flex-direction: column; justify-content: flex-end;
-  padding: clamp(20px, 4vh, 44px) clamp(16px, 1.2vw, 24px) clamp(24px, 5.4vh, 48px);
-}
-.diff__banner > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
-.diff__banner::before, .diff__banner::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.diff__banner::before { background: linear-gradient(90deg, rgba(5, 7, 13, .92) 0%, rgba(5, 7, 13, .55) 55%, rgba(5, 7, 13, .15) 100%); }
-.diff__banner::after { background: linear-gradient(180deg, rgba(5, 7, 13, 0) 35%, rgba(5, 7, 13, .85) 100%); }
-.diff__copy { position: relative; z-index: 2; display: flex; flex-direction: column; gap: clamp(8px, 1.75vh, 16px); }
-.diff__title { font-size: clamp(34px, 6.75vh, 64px); font-weight: 600; line-height: 1.11; letter-spacing: -.03em; color: #fff; padding-bottom: .04em; }
-.diff__sub { max-width: 800px; font-size: clamp(14px, 2.25vh, 20px); line-height: 1.5; color: rgba(226, 232, 240, .72); }
-
-/* Reasons: 3×2 dark glass cards (Figma 421×120, radius 16, padding 26/28). */
-.diff__grid { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vh, 16px); }
-.diff__card {
-  display: flex; flex-direction: column; gap: clamp(4px, 1vh, 8px);
-  padding: clamp(14px, 2.75vh, 24px) clamp(18px, 2vw, 28px) clamp(14px, 2.75vh, 24px);
-  background: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .02)), #0b0f19;
-  border: 1px solid rgba(255, 255, 255, .09); border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+.about__inner { display: flex; flex-direction: column; gap: clamp(24px, 5vh, 56px); max-height: var(--fold-inner); }
+.about__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px clamp(32px, 5vw, 80px); }
+.about__head .sec-sub { max-width: 760px; }
+.about__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: clamp(12px, 2vh, 20px); }
+.about__card {
+  min-height: clamp(150px, 31vh, 330px); padding: clamp(18px, 3.2vh, 32px) clamp(20px, 2vw, 32px);
+  display: flex; flex-direction: column; gap: clamp(14px, 2.4vh, 24px);
   transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
 }
-.diff__card:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .35);
+.about__card:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .35);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 14px 30px -10px rgba(0, 0, 0, .6); }
-.diff__card-title { font-size: clamp(16px, 2.625vh, 22px); font-weight: 600; line-height: 1.29; letter-spacing: -.015em; color: #fff; }
-.diff__card-text { font-size: clamp(13px, 1.875vh, 16px); line-height: 1.53; color: rgba(226, 232, 240, .66); }
+.about__icon { width: clamp(22px, 3vh, 26px); height: clamp(22px, 3vh, 26px); flex: none; color: #9cc3ff;
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.about__copy { margin-top: auto; display: flex; flex-direction: column; gap: clamp(6px, 1vh, 10px); }
+.about__card-title { font-size: clamp(16px, 2.3vh, 21px); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: #fff; }
+.about__card-text { font-size: clamp(13px, 1.6vh, 15px); line-height: 1.55; min-height: 3.1em; color: rgba(226, 232, 240, .78); } /* 2 lines: titles line up across a row */
 </style>
 
-<section class="diff fold is-dark" id="why-adamas" data-figma="9294:26">
-  <div class="diff__inner container">
-    <div class="diff__banner">
-      <img src="assets/ai-cloud-office.jpg" alt="">
-      <div class="diff__copy">
-        <h2 class="diff__title">Why Organisations Choose Adamas</h2>
-        <p class="diff__sub">Senior practitioners across cloud, SAP, data and AI — accountable from strategy to delivery.</p>
+<section class="about fold is-dark" id="about" data-figma="9294:21">
+  <span id="why-adamas"></span>
+  <div class="about__inner container">
+    <div class="about__head">
+      <div class="sec-head">
+        <h2 class="sec-title">Why organisations choose Adamas</h2>
+        <p class="sec-sub">We bring together enterprise technology expertise, strategic thinking and implementation capability across cloud, SAP, AI, data and digital platforms — with senior practitioners accountable from strategy to delivery.</p>
       </div>
+      <a class="cta" href="#about"><span class="cta__in"><span class="cta__ico"><svg aria-hidden="true"><use href="#pix"/></svg></span>Discover Adamas</span></a>
     </div>
 
-    <div class="diff__grid">
-      <article class="diff__card">
-        <h3 class="diff__card-title">Enterprise technology expertise</h3>
-        <p class="diff__card-text">Practical capabilities across complex enterprise technology environments.</p>
+    <div class="about__grid">
+      <article class="about__card card-dark">
+        <svg class="about__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/></svg>
+        <div class="about__copy">
+          <h3 class="about__card-title">Enterprise technology expertise</h3>
+          <p class="about__card-text">Practical capabilities across complex enterprise technology environments.</p>
+        </div>
       </article>
-      <article class="diff__card">
-        <h3 class="diff__card-title">End-to-end transformation</h3>
-        <p class="diff__card-text">Connecting strategy to delivery and ongoing business outcomes.</p>
+      <article class="about__card card-dark">
+        <svg class="about__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7.2 6H15a3.5 3.5 0 0 1 0 7H9a3.5 3.5 0 0 0 0 7h7.8"/></svg>
+        <div class="about__copy">
+          <h3 class="about__card-title">End-to-end transformation</h3>
+          <p class="about__card-text">Connecting strategy to delivery and ongoing business outcomes.</p>
+        </div>
       </article>
-      <article class="diff__card">
-        <h3 class="diff__card-title">Cloud, SAP and AI expertise</h3>
-        <p class="diff__card-text">Cross-functional teams ready to build resilient enterprise foundations.</p>
+      <article class="about__card card-dark">
+        <svg class="about__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.7 4.7 0 0 0 7 18.5Z"/></svg>
+        <div class="about__copy">
+          <h3 class="about__card-title">Cloud, SAP and AI expertise</h3>
+          <p class="about__card-text">Cross-functional teams ready to build resilient enterprise foundations.</p>
+        </div>
       </article>
-      <article class="diff__card">
-        <h3 class="diff__card-title">Strategic consulting</h3>
-        <p class="diff__card-text">Technology decisions grounded in business priorities and measurable outcomes.</p>
+      <article class="about__card card-dark">
+        <svg class="about__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg>
+        <div class="about__copy">
+          <h3 class="about__card-title">Strategic consulting</h3>
+          <p class="about__card-text">Technology decisions grounded in business priorities and measurable outcomes.</p>
+        </div>
       </article>
-      <article class="diff__card">
-        <h3 class="diff__card-title">Quality-focused delivery</h3>
-        <p class="diff__card-text">Structured delivery with consistent execution quality.</p>
+      <article class="about__card card-dark">
+        <svg class="about__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>
+        <div class="about__copy">
+          <h3 class="about__card-title">Quality-focused delivery</h3>
+          <p class="about__card-text">Structured delivery with consistent execution quality.</p>
+        </div>
       </article>
-      <article class="diff__card">
-        <h3 class="diff__card-title">International presence</h3>
-        <p class="diff__card-text">On-the-ground expertise supported by a globally connected delivery model.</p>
+      <article class="about__card card-dark">
+        <svg class="about__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>
+        <div class="about__copy">
+          <h3 class="about__card-title">International presence</h3>
+          <p class="about__card-text">On-the-ground expertise supported by a globally connected delivery model.</p>
+        </div>
       </article>
     </div>
   </div>
 </section>
 
 <!-- Fold 10 · Technology excellence · Figma 9396:26 (modelled on Microsoft Copilot "How it works")
-     Light fold: big left-aligned heading; left = accordion of the four strengths (one open at a time, 3px blue bar
-     on the open item); right = large light panel (#F4F6FA, radius 24). The panel is empty in Figma: here it shows the
-     open item's 3D icon (white background multiplied onto the panel), crossfading when the open item changes. -->
+     Light fold on white: shared .sec-head/.sec-title heading; left = accordion of the four strengths (one open at a
+     time, 3px blue bar on the open item); right = large light panel (var(--panel-light), --panel-radius). The panel
+     shows the open item's 3D icon (white background multiplied onto the panel), crossfading when the item changes. -->
 <style>
+/* --x-title mirrors the .sec-title size in base.css; used only to size the visual panel. */
 .excel {
-  background: #fff;
-  --x-title: clamp(32px, 6.5vh, 60px);
+  --x-title: clamp(32px, 5.4vh, 60px);
   --x-gap: clamp(20px, 5.5vh, 48px);
   --x-panel: min(65vh, var(--fold-inner) - 1.2 * var(--x-title) - var(--x-gap));
 }
-.excel__title { font-size: var(--x-title); font-weight: 600; line-height: 1.15; letter-spacing: -.027em; color: var(--ink); padding-bottom: .04em; }
 .excel__row { margin-top: var(--x-gap); display: grid; grid-template-columns: minmax(0, 560fr) minmax(0, 664fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
 
 /* Accordion (Figma 560 wide; closed item 80 tall, title 22px; open body 17px/27) */
@@ -1121,8 +1108,8 @@
   opacity: 0; transition: opacity .3s ease; }
 .excel__item.is-open .excel__body { opacity: 1; transition-delay: .1s; }
 
-/* Visual panel (Figma 664×520, #F4F6FA, radius 24) */
-.excel__stage { position: relative; height: var(--x-panel); border-radius: 24px; background: #f4f6fa; overflow: hidden; }
+/* Visual panel (Figma 664×520): the shared light surface */
+.excel__stage { position: relative; height: var(--x-panel); border-radius: var(--panel-radius); background: var(--panel-light); overflow: hidden; }
 .excel__vis {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 2vh, 20px);
   opacity: 0; transform: scale(.96); transition: opacity .45s ease, transform .6s cubic-bezier(.22, 1, .36, 1); pointer-events: none;
@@ -1142,23 +1129,23 @@
 
 <section class="excel fold" id="excellence" data-figma="9294:29">
   <div class="container">
-    <h2 class="excel__title">Develop Innovations That Propel Your Business</h2>
+    <div class="sec-head"><h2 class="sec-title">Develop innovations that propel your business</h2></div>
     <div class="excel__row">
       <div class="excel__acc" data-excel-acc>
         <div class="excel__item is-open">
-          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-1" aria-expanded="true" aria-controls="excel-pan-1" data-vis="1">Customised Solutions<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-1" aria-expanded="true" aria-controls="excel-pan-1" data-vis="1">Customised solutions<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="excel__panel" id="excel-pan-1" role="region" aria-labelledby="excel-btn-1"><div class="excel__panel-in"><p class="excel__body">A client-centric approach that emphasises collaboration, understanding goals, and creating customised solutions for growth.</p></div></div>
         </div>
         <div class="excel__item">
-          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-2" aria-expanded="false" aria-controls="excel-pan-2" data-vis="2">Proven Expertise<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-2" aria-expanded="false" aria-controls="excel-pan-2" data-vis="2">Proven expertise<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="excel__panel" id="excel-pan-2" role="region" aria-labelledby="excel-btn-2" inert><div class="excel__panel-in"><p class="excel__body">Extensive implementation experience, delivering tailored solutions that drive measurable results.</p></div></div>
         </div>
         <div class="excel__item">
-          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-3" aria-expanded="false" aria-controls="excel-pan-3" data-vis="3">Certified Quality<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-3" aria-expanded="false" aria-controls="excel-pan-3" data-vis="3">Certified quality<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="excel__panel" id="excel-pan-3" role="region" aria-labelledby="excel-btn-3" inert><div class="excel__panel-in"><p class="excel__body">ISO 9001, ISO 27001 certified, and CMMI Level 3, ensuring high standards of quality, security and compliance.</p></div></div>
         </div>
         <div class="excel__item">
-          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-4" aria-expanded="false" aria-controls="excel-pan-4" data-vis="4">Comprehensive Services<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-4" aria-expanded="false" aria-controls="excel-pan-4" data-vis="4">Comprehensive services<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="excel__panel" id="excel-pan-4" role="region" aria-labelledby="excel-btn-4" inert><div class="excel__panel-in"><p class="excel__body">Offering full-cycle support from consultation to deployment, ensuring seamless integration and long-term success.</p></div></div>
         </div>
       </div>
@@ -1206,10 +1193,10 @@
 })();
 </script>
 
-<!-- Fold 11 · Global presence · Figma 9294:30 · design language v2 (light fold: review "I want the map to be in white") -->
+<!-- Fold 11 · Global presence · Figma 9294:30 · design system v3 (light fold on white: review "I want the map to be in white") -->
 <style>
-/* Design language v2: light (white) fold, left header, the pale dotted world map shown as it is on a
-   white panel, HTML city pins styled for light, office cards as white .card (Bengaluru HQ highlighted).
+/* Design system v3: light fold straight on white, shared .sec-head/.sec-title, the pale dotted world map on a
+   white panel, HTML city pins styled for light, office cards are the shared .card (Bengaluru HQ tinted blue).
    One fold = one screen. The container is a flex column limited to the fold's inner height;
    the map row absorbs the squeeze: it starts at the full-width map height and shrinks, and the
    map inside is as wide as that row's height allows (aspect kept, so the map keeps its shape). */
@@ -1250,20 +1237,14 @@
 .presence__region { font-size: clamp(11px, 1.15vh, 12px); font-weight: 600; letter-spacing: .04em; color: var(--blue); }
 .presence__city { font-size: clamp(17px, 2.2vh, 23px); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
 .presence__addr { font-size: clamp(13px, 1.5vh, 15px); line-height: 1.45; font-style: normal; color: var(--ink-muted); }
-/* Bengaluru HQ: light blue fill + blue border. */
-.presence__office--hq.card {
-  background: linear-gradient(180deg, #eef4fd, #f7faff) padding-box,
-              linear-gradient(180deg, rgba(18, 102, 223, .7), rgba(18, 102, 223, .15)) border-box;
-  box-shadow: 0 12px 32px rgba(18, 102, 223, .14);
-}
+/* Bengaluru HQ: the shared .card with only a blue-tinted fill and border (no own radius/shadow). */
+.presence__office--hq.card { background: #f5f9ff; border-color: rgba(18, 102, 223, .45); }
 .presence__office--hq .presence__region { color: #d9731a; }
-/* Inter descenders overflow the tight 1.08 line box by ~.05em: pad so nothing is clipped. */
-.presence .sec-title { padding-bottom: .08em; }
 </style>
 
 <section class="presence fold" id="presence" data-figma="9294:30">
   <div class="container">
-    <div class="sec-head"><h2 class="sec-title presence__title">Explore our global presence around the world</h2></div>
+    <div class="sec-head"><h2 class="sec-title">Explore our global presence around the world</h2></div>
     <div class="presence__stage"><div class="presence__map">
       <img class="hd" src="assets/ai-world-map-white.jpg" alt="World map showing Adamas offices in Palo Alto, London, Dubai, Bengaluru and Kolkata">
       <div class="presence__pin" style="--x:14.5%;--y:38.7%" aria-hidden="true"><span>Palo Alto</span></div>
@@ -1302,22 +1283,20 @@
   </div>
 </section>
 
-<!-- Fold 12 · Contact us · Figma 9391:204
-     Light fold: a light grey rounded panel (inset like the dark panels) holds two white cards — left: big heading and a
+<!-- Fold 12 · Contact us · Figma 9391:204 · design system v3
+     Light panel fold (.fold.is-panel from base.css) holding two shared .card cards — left: .sec-title heading and a
      follow-up line with a "Book a call" soft CTA; right: the enquiry form with boxed fields (label + input inside the box).
      One fold = one screen: card height follows the viewport (Figma 656 of 800) and every size scales with vh. -->
 <style>
-.contact { background: #fff; --ct-pad: clamp(22px, 5vh, 44px); }
-.contact::before { content: ""; position: absolute; inset: var(--panel-inset); z-index: -1; border-radius: var(--panel-radius); background: #f1f4f8; }
+.contact { --ct-pad: clamp(22px, 5vh, 44px); }
 .contact__grid { display: grid; grid-template-columns: minmax(0, 436fr) minmax(0, 836fr); gap: clamp(16px, 1.7vw, 28px);
   height: min(82vh, var(--fold-inner)); }
 .contact__card {
   min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(14px, 2.5vh, 24px);
-  padding: var(--ct-pad); background: #fff; border: 1px solid #e8ecf2; border-radius: 22px; box-shadow: 0 8px 24px rgba(15, 26, 51, .06);
+  padding: var(--ct-pad);
 }
 /* Left card */
 .contact__intro { padding-top: calc(var(--ct-pad) + clamp(0px, 1vh, 8px)); }
-.contact__title { font-size: clamp(36px, 7.75vh, 68px); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; color: var(--ink); padding-bottom: .05em; }
 .contact__follow { display: flex; flex-direction: column; gap: clamp(10px, 2vh, 18px); }
 .contact__promise { font-size: clamp(16px, 2.625vh, 22px); font-style: italic; line-height: 1.43; color: #111827; }
 .contact__alt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: clamp(13px, 1.75vh, 15px); color: var(--ink-muted); }
@@ -1350,11 +1329,11 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
 .contact__thanks[hidden] { display: none; }
 </style>
 
-<section class="contact fold" id="contact" data-figma="9294:31">
+<section class="contact fold is-panel" id="contact" data-figma="9294:31">
   <div class="container">
     <div class="contact__grid">
-      <div class="contact__card contact__intro">
-        <h2 class="contact__title">Tell us<br> about your<br> challenge.</h2>
+      <div class="contact__card contact__intro card">
+        <div class="sec-head"><h2 class="sec-title">Tell us about your challenge.</h2></div>
         <div class="contact__follow">
           <p class="contact__promise">We’ll get back to you within one business day.</p>
           <p class="contact__alt">Fill out the form or
@@ -1363,7 +1342,7 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
         </div>
       </div>
 
-      <form class="contact__card contact__form" id="contact-form" aria-label="Request a quote">
+      <form class="contact__card contact__form card" id="contact-form" aria-label="Request a quote">
         <div class="contact__fields">
           <label class="contact__field" for="contact-name">
             <span class="contact__label">Name<span class="contact__req" aria-hidden="true">*</span></span>
@@ -1410,7 +1389,7 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
 })();
 </script>
 
-<!-- Fold 13 · Footer · Figma 9294:32 · design language v2 (dark rounded panel) -->
+<!-- Fold 13 · Footer · Figma 9294:32 · design language v2 (dark rounded panel). Offices block removed in v3 (shown in Presence). -->
 <style>
 /* Design language v2: dark footer like bdemerson's — a rounded near-black panel inset from the
    viewport edges (same look as section.fold.is-dark::before). Not bound to one screen. */
@@ -1442,12 +1421,6 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
 .footer__head { font-size: 12px; font-weight: 600; letter-spacing: .08em; line-height: 1.4; color: rgba(226, 232, 240, .45); }
 .footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .footer__col a { font-size: 14px; color: rgba(226, 232, 240, .75); }
-
-.footer__offices { padding-top: clamp(28px, 4vh, 40px); border-top: 1px solid var(--dark-line); display: flex; flex-direction: column; gap: 22px; }
-.footer__office-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(24px, 3vw, 50px); align-items: start; }
-.footer__office { min-width: 0; display: flex; flex-direction: column; gap: 10px; line-height: 1.4; }
-.footer__city { font-size: 16px; font-weight: 600; color: #fff; }
-.footer__addr { font-size: 13px; font-style: normal; color: var(--on-dark-muted); }
 
 .footer__legal { display: grid; grid-template-columns: minmax(0, 310fr) minmax(0, 600fr) minmax(0, 300fr); align-items: center; gap: 35px;
   padding-top: clamp(20px, 3vh, 28px); border-top: 1px solid var(--dark-line); font-size: 12px; line-height: 1.4; color: rgba(226, 232, 240, .55); }
@@ -1513,32 +1486,6 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
       </nav>
     </div>
 
-    <div class="footer__offices">
-      <p class="footer__head">OUR OFFICES</p>
-      <div class="footer__office-row">
-        <div class="footer__office">
-          <p class="footer__city">London</p>
-          <address class="footer__addr">39 Roxborough Road<br>Harrow, London<br>United Kingdom HA1 1NS</address>
-        </div>
-        <div class="footer__office">
-          <p class="footer__city">Palo Alto</p>
-          <address class="footer__addr">530 Lytton Avenue, 2nd Floor<br>Palo Alto, CA 94301</address>
-        </div>
-        <div class="footer__office">
-          <p class="footer__city">Dubai</p>
-          <address class="footer__addr">Dubai<br>United Arab Emirates</address>
-        </div>
-        <div class="footer__office">
-          <p class="footer__city">Bengaluru</p>
-          <address class="footer__addr">2727, 27th Main Road<br>HSR Layout, Bengaluru<br>Karnataka 560102</address>
-        </div>
-        <div class="footer__office">
-          <p class="footer__city">Kolkata</p>
-          <address class="footer__addr">Haute Street, 86 A, Topsia Road<br>Kolkata, West Bengal 700046</address>
-        </div>
-      </div>
-    </div>
-
     <div class="footer__legal">
       <p class="footer__copy">© 2026 Adamas Tech Consulting</p>
       <p class="footer__policies"><a href="#">Privacy Policy</a><a href="#">Cookie Policy</a><a href="#">Terms of Use</a><a href="#contact">Contact us</a></p>
@@ -1547,6 +1494,6 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
   </div>
 </footer>
 
-<script src="app.js?v=1796113999"></script>
+<script src="app.js?v=1796119376"></script>
 </body>
 </html>

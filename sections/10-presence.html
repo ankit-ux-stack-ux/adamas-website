@@ -1,7 +1,7 @@
-<!-- Fold 11 · Global presence · Figma 9294:30 · design language v2 (light fold: review "I want the map to be in white") -->
+<!-- Fold 11 · Global presence · Figma 9294:30 · design system v3 (light fold on white: review "I want the map to be in white") -->
 <style>
-/* Design language v2: light (white) fold, left header, the pale dotted world map shown as it is on a
-   white panel, HTML city pins styled for light, office cards as white .card (Bengaluru HQ highlighted).
+/* Design system v3: light fold straight on white, shared .sec-head/.sec-title, the pale dotted world map on a
+   white panel, HTML city pins styled for light, office cards are the shared .card (Bengaluru HQ tinted blue).
    One fold = one screen. The container is a flex column limited to the fold's inner height;
    the map row absorbs the squeeze: it starts at the full-width map height and shrinks, and the
    map inside is as wide as that row's height allows (aspect kept, so the map keeps its shape). */
@@ -42,20 +42,14 @@
 .presence__region { font-size: clamp(11px, 1.15vh, 12px); font-weight: 600; letter-spacing: .04em; color: var(--blue); }
 .presence__city { font-size: clamp(17px, 2.2vh, 23px); font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
 .presence__addr { font-size: clamp(13px, 1.5vh, 15px); line-height: 1.45; font-style: normal; color: var(--ink-muted); }
-/* Bengaluru HQ: light blue fill + blue border. */
-.presence__office--hq.card {
-  background: linear-gradient(180deg, #eef4fd, #f7faff) padding-box,
-              linear-gradient(180deg, rgba(18, 102, 223, .7), rgba(18, 102, 223, .15)) border-box;
-  box-shadow: 0 12px 32px rgba(18, 102, 223, .14);
-}
+/* Bengaluru HQ: the shared .card with only a blue-tinted fill and border (no own radius/shadow). */
+.presence__office--hq.card { background: #f5f9ff; border-color: rgba(18, 102, 223, .45); }
 .presence__office--hq .presence__region { color: #d9731a; }
-/* Inter descenders overflow the tight 1.08 line box by ~.05em: pad so nothing is clipped. */
-.presence .sec-title { padding-bottom: .08em; }
 </style>
 
 <section class="presence fold" id="presence" data-figma="9294:30">
   <div class="container">
-    <div class="sec-head"><h2 class="sec-title presence__title">Explore our global presence around the world</h2></div>
+    <div class="sec-head"><h2 class="sec-title">Explore our global presence around the world</h2></div>
     <div class="presence__stage"><div class="presence__map">
       <img class="hd" src="assets/ai-world-map-white.jpg" alt="World map showing Adamas offices in Palo Alto, London, Dubai, Bengaluru and Kolkata">
       <div class="presence__pin" style="--x:14.5%;--y:38.7%" aria-hidden="true"><span>Palo Alto</span></div>

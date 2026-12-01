@@ -185,3 +185,31 @@ section.fold.is-dark::before, .hero::before {
 .cta--soft .cta__in { padding: 0 4px 0 14px; }
 .cta--end .cta__in { flex-direction: row; }
 .cta--plain .cta__in { padding: 0 18px; }
+
+/* ==========================================================================
+   DESIGN SYSTEM v3 — UI review (Dec 2026): one background rule, one H2, three button tiers, two cards.
+   1. Background: the page is white. Light folds sit straight on white; a fold that needs a surface uses
+      ONE light-grey panel (--panel-light, same inset/radius as the dark panel). Dark folds use .is-dark.
+   2. Headings: every section title is .sec-title (one size, sentence case), subline .sec-sub, gap from .sec-head.
+   3. Buttons: primary .cta · secondary .cta--soft (both arrow on the right) · tertiary .tlink (text link).
+   4. Cards: light .card (white, 1px line, soft shadow) · dark .card-dark. Radius --radius-card everywhere.
+   ========================================================================== */
+:root {
+  --panel-light: #f4f6f9;
+  --radius-card: 16px;
+  --card-line: #e6ecf4;
+  --card-shadow: 0 12px 30px -2px rgba(16, 24, 40, .06), 0 2px 6px -1px rgba(16, 24, 40, .08);
+}
+/* Light panel fold: <section class="fold is-panel"> draws the light-grey rounded panel. */
+section.fold.is-panel::before {
+  content: ""; position: absolute; inset: var(--panel-inset); z-index: -1; border-radius: var(--panel-radius); background: var(--panel-light);
+}
+.card {
+  background: #fff; border: 1px solid var(--card-line); border-radius: var(--radius-card); box-shadow: var(--card-shadow);
+}
+.card-dark { border-radius: var(--radius-card); }
+/* Tertiary action: plain text link with a small arrow. */
+.tlink { display: inline-flex; align-items: center; gap: 6px; font-size: clamp(13px, 1.5vh, 15px); font-weight: 600; color: var(--blue); }
+.tlink svg { width: 14px; height: 14px; transition: translate .2s ease; }
+.tlink:hover svg { translate: 2px 0; }
+.is-dark .tlink { color: #9cc3ff; }

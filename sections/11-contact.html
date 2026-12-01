@@ -1,19 +1,17 @@
-<!-- Fold 12 · Contact us · Figma 9391:204
-     Light fold: a light grey rounded panel (inset like the dark panels) holds two white cards — left: big heading and a
+<!-- Fold 12 · Contact us · Figma 9391:204 · design system v3
+     Light panel fold (.fold.is-panel from base.css) holding two shared .card cards — left: .sec-title heading and a
      follow-up line with a "Book a call" soft CTA; right: the enquiry form with boxed fields (label + input inside the box).
      One fold = one screen: card height follows the viewport (Figma 656 of 800) and every size scales with vh. -->
 <style>
-.contact { background: #fff; --ct-pad: clamp(22px, 5vh, 44px); }
-.contact::before { content: ""; position: absolute; inset: var(--panel-inset); z-index: -1; border-radius: var(--panel-radius); background: #f1f4f8; }
+.contact { --ct-pad: clamp(22px, 5vh, 44px); }
 .contact__grid { display: grid; grid-template-columns: minmax(0, 436fr) minmax(0, 836fr); gap: clamp(16px, 1.7vw, 28px);
   height: min(82vh, var(--fold-inner)); }
 .contact__card {
   min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(14px, 2.5vh, 24px);
-  padding: var(--ct-pad); background: #fff; border: 1px solid #e8ecf2; border-radius: 22px; box-shadow: 0 8px 24px rgba(15, 26, 51, .06);
+  padding: var(--ct-pad);
 }
 /* Left card */
 .contact__intro { padding-top: calc(var(--ct-pad) + clamp(0px, 1vh, 8px)); }
-.contact__title { font-size: clamp(36px, 7.75vh, 68px); font-weight: 600; line-height: 1.1; letter-spacing: -.035em; color: var(--ink); padding-bottom: .05em; }
 .contact__follow { display: flex; flex-direction: column; gap: clamp(10px, 2vh, 18px); }
 .contact__promise { font-size: clamp(16px, 2.625vh, 22px); font-style: italic; line-height: 1.43; color: #111827; }
 .contact__alt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: clamp(13px, 1.75vh, 15px); color: var(--ink-muted); }
@@ -46,11 +44,11 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
 .contact__thanks[hidden] { display: none; }
 </style>
 
-<section class="contact fold" id="contact" data-figma="9294:31">
+<section class="contact fold is-panel" id="contact" data-figma="9294:31">
   <div class="container">
     <div class="contact__grid">
-      <div class="contact__card contact__intro">
-        <h2 class="contact__title">Tell us<br> about your<br> challenge.</h2>
+      <div class="contact__card contact__intro card">
+        <div class="sec-head"><h2 class="sec-title">Tell us about your challenge.</h2></div>
         <div class="contact__follow">
           <p class="contact__promise">We’ll get back to you within one business day.</p>
           <p class="contact__alt">Fill out the form or
@@ -59,7 +57,7 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
         </div>
       </div>
 
-      <form class="contact__card contact__form" id="contact-form" aria-label="Request a quote">
+      <form class="contact__card contact__form card" id="contact-form" aria-label="Request a quote">
         <div class="contact__fields">
           <label class="contact__field" for="contact-name">
             <span class="contact__label">Name<span class="contact__req" aria-hidden="true">*</span></span>

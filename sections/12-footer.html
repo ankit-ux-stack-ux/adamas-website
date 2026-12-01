@@ -1,4 +1,4 @@
-<!-- Fold 13 · Footer · Figma 9294:32 · design language v2 (dark rounded panel) -->
+<!-- Fold 13 · Footer · Figma 9294:32 · design language v2 (dark rounded panel). Offices block removed in v3 (shown in Presence). -->
 <style>
 /* Design language v2: dark footer like bdemerson's — a rounded near-black panel inset from the
    viewport edges (same look as section.fold.is-dark::before). Not bound to one screen. */
@@ -30,12 +30,6 @@
 .footer__head { font-size: 12px; font-weight: 600; letter-spacing: .08em; line-height: 1.4; color: rgba(226, 232, 240, .45); }
 .footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
 .footer__col a { font-size: 14px; color: rgba(226, 232, 240, .75); }
-
-.footer__offices { padding-top: clamp(28px, 4vh, 40px); border-top: 1px solid var(--dark-line); display: flex; flex-direction: column; gap: 22px; }
-.footer__office-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(24px, 3vw, 50px); align-items: start; }
-.footer__office { min-width: 0; display: flex; flex-direction: column; gap: 10px; line-height: 1.4; }
-.footer__city { font-size: 16px; font-weight: 600; color: #fff; }
-.footer__addr { font-size: 13px; font-style: normal; color: var(--on-dark-muted); }
 
 .footer__legal { display: grid; grid-template-columns: minmax(0, 310fr) minmax(0, 600fr) minmax(0, 300fr); align-items: center; gap: 35px;
   padding-top: clamp(20px, 3vh, 28px); border-top: 1px solid var(--dark-line); font-size: 12px; line-height: 1.4; color: rgba(226, 232, 240, .55); }
@@ -99,32 +93,6 @@
           <li><a href="#stories">Blogs and resources</a></li>
         </ul>
       </nav>
-    </div>
-
-    <div class="footer__offices">
-      <p class="footer__head">OUR OFFICES</p>
-      <div class="footer__office-row">
-        <div class="footer__office">
-          <p class="footer__city">London</p>
-          <address class="footer__addr">39 Roxborough Road<br>Harrow, London<br>United Kingdom HA1 1NS</address>
-        </div>
-        <div class="footer__office">
-          <p class="footer__city">Palo Alto</p>
-          <address class="footer__addr">530 Lytton Avenue, 2nd Floor<br>Palo Alto, CA 94301</address>
-        </div>
-        <div class="footer__office">
-          <p class="footer__city">Dubai</p>
-          <address class="footer__addr">Dubai<br>United Arab Emirates</address>
-        </div>
-        <div class="footer__office">
-          <p class="footer__city">Bengaluru</p>
-          <address class="footer__addr">2727, 27th Main Road<br>HSR Layout, Bengaluru<br>Karnataka 560102</address>
-        </div>
-        <div class="footer__office">
-          <p class="footer__city">Kolkata</p>
-          <address class="footer__addr">Haute Street, 86 A, Topsia Road<br>Kolkata, West Bengal 700046</address>
-        </div>
-      </div>
     </div>
 
     <div class="footer__legal">

@@ -1,18 +1,18 @@
 <!-- Fold 06 · Client outcomes · Figma 9294:24 (updated to 9393:72)
-     Design language v2: dark rounded panel (is-dark). The section heading is the featured case's two-tone headline
-     (muted grey + bold white); the featured card shows the 30% stat on the glass-panels illustration, with two
-     dark-glass .card-dark side cards overlapping it; links use the shared .cta--soft button. -->
+     Design language v2: dark rounded panel (is-dark). UI v3: the section heading is the featured case's headline as a
+     standard one-colour (white) .sec-title; the featured card shows the 30% stat on the glass-panels illustration, with two
+     dark-glass .card-dark side cards overlapping it (they keep a dark tint + blur so they read over the photo);
+     actions are .cta--soft: "Read case study", "Read cloud case study", "Visit Arivoo". -->
 <style>
-/* One fold = one screen: the title scales with viewport height (same clamp as .sec-title, 2 lines), and the
+/* One fold = one screen: the title is the standard .sec-title (budgeted at 2 lines), and the
    card row takes whatever height is left in --fold-inner (capped at the Figma 590px). */
 .outcomes {
-  --o-title: clamp(28px, 4.65vh, 52px); /* Figma 9393:72: ~37px at 800 tall */
+  --o-title: clamp(32px, 5.4vh, 60px); /* = .sec-title font-size in base.css */
   --o-gap: clamp(16px, 3.4vh, 40px);
-  --o-head: calc(2 * 1.08 * var(--o-title) + 4px);
+  --o-head: calc(2.24 * var(--o-title) + 4px); /* 2 lines × 1.08 + .sec-title padding-bottom .08em */
   --o-h: clamp(300px, calc(var(--fold-inner) - var(--o-head) - var(--o-gap)), 590px);
 }
-.outcomes__title { font-size: var(--o-title); font-weight: 500; color: #b4b4b6; }
-.outcomes__title strong { font-weight: 700; color: #fff; }
+.outcomes__title { text-wrap: balance; }
 .outcomes__inner { display: flex; flex-direction: column; gap: var(--o-gap); }
 
 /* Figma (1419 wide): featured card spans cols 1–2 (970 + 110 = 1080); the side column spans
@@ -23,7 +23,7 @@
 .outcomes__feature {
   grid-column: 1 / 3; grid-row: 1; position: relative; height: var(--o-h); padding: clamp(24px, 3.8vh, 44px);
   display: flex; flex-direction: column; align-items: flex-start; gap: clamp(10px, 2.3vh, 24px);
-  justify-content: center; border-radius: 22px; overflow: hidden; background: #05060c; color: #fff; line-height: 1.3;
+  justify-content: center; border-radius: var(--radius-card); overflow: hidden; background: #05060c; color: #fff; line-height: 1.3;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px rgba(0, 0, 0, .35);
 }
 /* Glass-panels illustration fills the card (cover); a light left scrim keeps the stat readable. */
@@ -39,12 +39,12 @@
 .outcomes__feature .cta { margin-top: auto; }
 
 .outcomes__side { grid-column: 2 / 4; grid-row: 1; z-index: 2; margin-top: clamp(16px, 3.8vh, 40px); display: flex; flex-direction: column; gap: clamp(10px, 1.9vh, 20px); line-height: 1.3; }
-/* Dark glass so the cards read over the photo. More specific than base.css's old light-card outline rule. */
+/* Shared .card-dark, plus a dark tint + blur so the cards read where they overlap the photo.
+   The box-shadow restates .card-dark's (it overrides base.css's old light-card outline rule for .outcomes__card). */
 .outcomes .outcomes__card.card-dark {
   min-height: min(245px, calc((var(--o-h) - 3.8vh - 1.9vh) / 2)); padding: clamp(16px, 2.6vh, 28px);
   background: rgba(20, 26, 40, .72); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
-  border-color: rgba(255, 255, 255, .12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 48px rgba(0, 0, 0, .4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
   display: flex; flex-direction: column; align-items: flex-start; gap: clamp(6px, 1.3vh, 14px); overflow: hidden;
   transition: transform .2s ease, border-color .2s ease;
 }
@@ -59,7 +59,7 @@
 <section class="outcomes fold is-dark" id="case-studies" data-figma="9294:24">
   <div class="outcomes__inner container">
     <div class="sec-head">
-      <h2 class="sec-title outcomes__title">From fragmented cash positions to a<br><strong>clear, connected forecast.</strong></h2>
+      <h2 class="sec-title outcomes__title">From fragmented cash positions to a clear, connected forecast.</h2>
     </div>
 
     <div class="outcomes__grid">
@@ -69,7 +69,7 @@
           <p class="outcomes__stat-value">30%</p>
           <p class="outcomes__stat-label">Improvement in cash forecasting</p>
         </div>
-        <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read Case Study</span></a>
+        <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read case study</span></a>
       </article>
 
       <div class="outcomes__side">
@@ -77,7 +77,7 @@
           <p class="outcomes__card-kicker">CLOUD MODERNISATION</p>
           <h3 class="outcomes__card-title">Building a resilient foundation for mission-critical operations.</h3>
           <p class="outcomes__card-text">A secure cloud architecture designed for agility, continuity, and scale.</p>
-          <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read Case Study</span></a>
+          <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read cloud case study</span></a>
         </article>
         <article class="outcomes__card card-dark">
           <p class="outcomes__card-kicker">EDUCATION TECHNOLOGY</p>

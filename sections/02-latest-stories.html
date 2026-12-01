@@ -1,22 +1,18 @@
 <!-- Fold 02 · Latest stories · Figma 9294:19
-     Changes from Figma (agreed in review, option B):
-     - Carousel arrows replaced by a grid: one featured story on the left, three compact stories stacked on the right.
-     - "View all stories" removed (Figma review).
-     - Every card is fully clickable, carries a type label, and shares the hero cards' hover.
-     - Empty space under the fold trimmed (equal top/bottom padding).
-     Design language v2: light fold, centred header, .card story cards, 12px image corners,
-     "Read …" cues as .cta--soft (spans: the whole card is the link), "View all stories" as a centred .cta under the grid.
+     Layout (review, option B): one featured story on the left, three compact stories stacked on the right; no carousel,
+     no "View all stories". Every card is fully clickable, carries a type label and lifts on hover like the hero cards.
+     UI v3: light fold straight on the white page (no panel); left-aligned sentence-case .sec-title; cards are the shared
+     .card (hover adds lift + a slightly deeper shadow); image slots keep 12px corners; "Read …" cues are .cta--soft spans.
      The fold content fills --fold-inner; the featured photo absorbs the spare height so the fold never spills.
      Side stories are the three articles that used to be fold 11 (removed in review; file kept in sections/_removed/). Article pages do not exist yet, so the cards link to "#". -->
 <style>
 .stories__inner { height: var(--fold-inner); display: flex; flex-direction: column; gap: clamp(14px, 3vh, 32px); }
 .stories__head { flex: none; }
 .stories__grid { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: clamp(16px, 1.7vw, 24px); }
-.stories__foot { flex: none; display: flex; justify-content: center; }
 
 /* Shared card behaviour (matches hero cards: lift + photo zoom). */
 .story { display: flex; min-height: 0; overflow: hidden; color: inherit; transition: transform .25s ease, box-shadow .25s ease; }
-.story:hover { transform: translateY(-4px); box-shadow: 0 4px 16px rgba(255, 255, 255, .16), 0 20px 40px -4px rgba(16, 40, 90, .12), 0 2px 6px -1px rgba(0, 0, 0, .12); }
+.story:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -4px rgba(16, 24, 40, .12), 0 2px 6px -1px rgba(16, 24, 40, .08); }
 .story__media { position: relative; overflow: hidden; flex: none; border-radius: 12px; }
 .story__media img { position: absolute; max-width: none; transition: transform .6s cubic-bezier(.22, 1, .36, 1); transform-origin: center; }
 .story:hover .story__media img { transform: scale(1.05); }
@@ -50,8 +46,8 @@
 <section class="stories fold" id="stories" data-figma="9294:19">
   <div class="stories__inner container">
     <div class="stories__head sec-head sec-head--left">
-      <h2 class="sec-title">Latest Insights, Success Stories<br>and What’s Next</h2>
-      <p class="sec-sub">Explore our latest news, client success stories, industry insights and<br>upcoming events shaping enterprise digital future.</p>
+      <h2 class="sec-title">Latest insights, success stories and what’s next</h2>
+      <p class="sec-sub">Explore our latest news, client success stories, industry insights and upcoming events shaping enterprise digital future.</p>
     </div>
 
     <div class="stories__grid">

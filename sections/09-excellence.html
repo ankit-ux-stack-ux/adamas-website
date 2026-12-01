@@ -1,15 +1,14 @@
 <!-- Fold 10 · Technology excellence · Figma 9396:26 (modelled on Microsoft Copilot "How it works")
-     Light fold: big left-aligned heading; left = accordion of the four strengths (one open at a time, 3px blue bar
-     on the open item); right = large light panel (#F4F6FA, radius 24). The panel is empty in Figma: here it shows the
-     open item's 3D icon (white background multiplied onto the panel), crossfading when the open item changes. -->
+     Light fold on white: shared .sec-head/.sec-title heading; left = accordion of the four strengths (one open at a
+     time, 3px blue bar on the open item); right = large light panel (var(--panel-light), --panel-radius). The panel
+     shows the open item's 3D icon (white background multiplied onto the panel), crossfading when the item changes. -->
 <style>
+/* --x-title mirrors the .sec-title size in base.css; used only to size the visual panel. */
 .excel {
-  background: #fff;
-  --x-title: clamp(32px, 6.5vh, 60px);
+  --x-title: clamp(32px, 5.4vh, 60px);
   --x-gap: clamp(20px, 5.5vh, 48px);
   --x-panel: min(65vh, var(--fold-inner) - 1.2 * var(--x-title) - var(--x-gap));
 }
-.excel__title { font-size: var(--x-title); font-weight: 600; line-height: 1.15; letter-spacing: -.027em; color: var(--ink); padding-bottom: .04em; }
 .excel__row { margin-top: var(--x-gap); display: grid; grid-template-columns: minmax(0, 560fr) minmax(0, 664fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
 
 /* Accordion (Figma 560 wide; closed item 80 tall, title 22px; open body 17px/27) */
@@ -38,8 +37,8 @@
   opacity: 0; transition: opacity .3s ease; }
 .excel__item.is-open .excel__body { opacity: 1; transition-delay: .1s; }
 
-/* Visual panel (Figma 664×520, #F4F6FA, radius 24) */
-.excel__stage { position: relative; height: var(--x-panel); border-radius: 24px; background: #f4f6fa; overflow: hidden; }
+/* Visual panel (Figma 664×520): the shared light surface */
+.excel__stage { position: relative; height: var(--x-panel); border-radius: var(--panel-radius); background: var(--panel-light); overflow: hidden; }
 .excel__vis {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 2vh, 20px);
   opacity: 0; transform: scale(.96); transition: opacity .45s ease, transform .6s cubic-bezier(.22, 1, .36, 1); pointer-events: none;
@@ -59,23 +58,23 @@
 
 <section class="excel fold" id="excellence" data-figma="9294:29">
   <div class="container">
-    <h2 class="excel__title">Develop Innovations That Propel Your Business</h2>
+    <div class="sec-head"><h2 class="sec-title">Develop innovations that propel your business</h2></div>
     <div class="excel__row">
       <div class="excel__acc" data-excel-acc>
         <div class="excel__item is-open">
-          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-1" aria-expanded="true" aria-controls="excel-pan-1" data-vis="1">Customised Solutions<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-1" aria-expanded="true" aria-controls="excel-pan-1" data-vis="1">Customised solutions<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="excel__panel" id="excel-pan-1" role="region" aria-labelledby="excel-btn-1"><div class="excel__panel-in"><p class="excel__body">A client-centric approach that emphasises collaboration, understanding goals, and creating customised solutions for growth.</p></div></div>
         </div>
         <div class="excel__item">
-          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-2" aria-expanded="false" aria-controls="excel-pan-2" data-vis="2">Proven Expertise<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-2" aria-expanded="false" aria-controls="excel-pan-2" data-vis="2">Proven expertise<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="excel__panel" id="excel-pan-2" role="region" aria-labelledby="excel-btn-2" inert><div class="excel__panel-in"><p class="excel__body">Extensive implementation experience, delivering tailored solutions that drive measurable results.</p></div></div>
         </div>
         <div class="excel__item">
-          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-3" aria-expanded="false" aria-controls="excel-pan-3" data-vis="3">Certified Quality<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-3" aria-expanded="false" aria-controls="excel-pan-3" data-vis="3">Certified quality<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="excel__panel" id="excel-pan-3" role="region" aria-labelledby="excel-btn-3" inert><div class="excel__panel-in"><p class="excel__body">ISO 9001, ISO 27001 certified, and CMMI Level 3, ensuring high standards of quality, security and compliance.</p></div></div>
         </div>
         <div class="excel__item">
-          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-4" aria-expanded="false" aria-controls="excel-pan-4" data-vis="4">Comprehensive Services<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
+          <h3 class="excel__h"><button class="excel__btn" type="button" id="excel-btn-4" aria-expanded="false" aria-controls="excel-pan-4" data-vis="4">Comprehensive services<svg class="excel__chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3>
           <div class="excel__panel" id="excel-pan-4" role="region" aria-labelledby="excel-btn-4" inert><div class="excel__panel-in"><p class="excel__body">Offering full-cycle support from consultation to deployment, ensuring seamless integration and long-term success.</p></div></div>
         </div>
       </div>
