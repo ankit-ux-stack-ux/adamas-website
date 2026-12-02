@@ -9,7 +9,11 @@
        text stays legible. Hides while scrolling down, returns on scroll up.
      - Three feature cards (Figma "Group 7"): frosted glass (8% white + sheen, blur, gradient edge, radius 18), each with
        a rounded square image on the left and title + short description on the right.
-     - Page-load motion: copy rises, the feature cards slide in one by one. -->
+     - Page-load motion: copy rises, the feature cards slide in one by one.
+     Sync 2026-12-02 (Figma frame is now 1440×895; sizes map to vh at 895): lede 16px (1.79vh); buttons 50px tall
+     outer (primary inner 4.94vh, ghost 5.59vh); feature cards now have a flat 1px 50%-white border, a fixed 243px text
+     column (so "Join us at the House of / Lords" wraps), card 1 title bold, card 3 title 15.2px, titles 18px / desc 14px;
+     card 1 art is stretched to fill its square as in Figma (not cover-cropped). -->
 
 <!-- Shared icon sprite (used by every fold): simple arrow (review: replaced the pixel-arrow pattern) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -62,13 +66,13 @@
 .hero__grid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
 .hero__copy { max-width: 940px; display: flex; flex-direction: column; align-items: center; }
 .hero__title { color: #fff; font-size: clamp(38px, 6.8vh, 72px); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; max-width: 15.3em; }
-.hero__lede { max-width: 692px; margin-top: clamp(16px, 5vh, 48px); font-size: clamp(14px, 1.95vh, 18px); line-height: 1.55; color: rgba(226, 232, 240, .8); }
+.hero__lede { max-width: 43.25em; margin-top: clamp(16px, 5vh, 48px); font-size: clamp(14px, 1.79vh, 18px); line-height: 1.55; color: rgba(226, 232, 240, .8); }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: clamp(18px, 5.6vh, 52px); }
 .hero .cta { border-radius: 12.8px; padding: 2.9px; }
-.hero .cta__in { height: clamp(38px, 5.6vh, 44px); font-size: clamp(13px, 1.7vh, 15px); border-radius: 10.5px; gap: 11.6px; }
+.hero .cta__in { height: clamp(36px, 4.94vh, 44px); font-size: clamp(13px, 1.7vh, 15px); border-radius: 10.5px; gap: 11.6px; }
 .hero__actions .cta__ico { border-radius: 8px; }
 /* Secondary: Figma "hero__ghost" — 8% white, no ring, no icon. */
-.hero__ghost { display: inline-flex; align-items: center; height: clamp(44px, 6.2vh, 50px); padding: 0 clamp(18px, 1.7vw, 24px); border-radius: 10.5px;
+.hero__ghost { display: inline-flex; align-items: center; height: clamp(40px, 5.59vh, 50px); padding: 0 clamp(18px, 1.7vw, 24px); border-radius: 10.5px;
   background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .82); font-size: clamp(13px, 1.7vh, 15px); font-weight: 500; white-space: nowrap; transition: background .2s ease, color .2s ease; }
 .hero__ghost:hover { background: rgba(255, 255, 255, .14); color: #fff; }
 
@@ -76,8 +80,8 @@
 .hero__rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 21px); margin-top: clamp(14px, 3vh, 36px); }
 .feature-card { --card-h: clamp(112px, 17.7vh, 180px); --pad: clamp(5px, .75vh, 7px);
   position: relative; height: var(--card-h); padding: var(--pad); border-radius: 18px; color: #fff;
-  display: flex; align-items: center; gap: 16px; overflow: hidden;
-  --edge: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .26) 50%, rgba(255, 255, 255, .4));
+  display: flex; align-items: center; gap: clamp(12px, 1.79vh, 16px); overflow: hidden;
+  --edge: linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .5)); /* Figma: flat 1px 50% white border */
   background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02)), rgba(255, 255, 255, .08);
   -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
   box-shadow: 0 16px 36px -10px rgba(5, 15, 41, .3), inset 0 1px 0 rgba(255, 255, 255, .2);
@@ -87,9 +91,15 @@
 .feature-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
 .feature-card__media::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
 .feature-card:hover .feature-card__media img { transform: scale(1.05); }
-.feature-card__text { min-width: 0; padding-right: clamp(8px, 1vw, 14px); display: flex; flex-direction: column; gap: clamp(4px, .9vh, 8px); }
-.feature-card__title { font-size: clamp(14px, 2.1vh, 18px); font-weight: 600; line-height: 1.12; color: #fff; }
-.feature-card__desc { font-size: clamp(12px, 1.6vh, 14px); line-height: 1.25; color: rgba(226, 232, 240, .8); }
+.feature-card__text { min-width: 0; flex: 0 1 calc(var(--card-h) * 243 / 160); display: flex; flex-direction: column; gap: clamp(4px, .67vh, 6px); }
+.feature-card__title { font-size: clamp(14px, 2.01vh, 18px); font-weight: 600; line-height: 1.06; color: #fff; }
+.feature-card__desc { font-size: clamp(12px, 1.56vh, 14px); line-height: 1.21; color: rgba(226, 232, 240, .8); }
+/* Per-card differences in Figma: card 1 title bold, normal leading, 8px gap; card 3 title smaller (15.2px). */
+.feature-card:nth-child(1) .feature-card__text { gap: clamp(5px, .9vh, 8px); }
+.feature-card:nth-child(1) .feature-card__title { font-weight: 700; line-height: 1.21; }
+.feature-card:nth-child(3) .feature-card__title { font-size: clamp(13px, 1.7vh, 15.2px); line-height: 1.25; }
+/* Figma stretches the House of Lords art to fill its square (w 100%, h 117.57%, top -8.79%), not a cover crop. */
+.feature-card:nth-child(1) .feature-card__media img { object-fit: fill; top: -8.79%; height: 117.57%; }
 
 /* Load motion */
 .hero__title  { animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) .2s both; }

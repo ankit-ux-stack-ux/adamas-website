@@ -1,7 +1,9 @@
 <!-- Fold 10 · Global presence · Figma 9471:2893 (v2 prototype 1440; earlier 9294:30)
      Light fold on white. Centred .sec-title; the pale dotted world map (Figma 1013×453 at 800 tall, centred) sits
-     straight on white with no frame; HTML city pins (white dot, blue ring + glow; Bengaluru orange); five office
-     cards in one row (Figma 248.5×155, solid white .card; Bengaluru = pale blue gradient, no border/shadow). -->
+     straight on white with no frame; HTML city pins (white 10px dot with a soft blue glow, no ring; Bengaluru orange
+     glow); five office cards in one row (Figma 248.5×155, solid white .card; Bengaluru = pale blue gradient, no
+     border/shadow, address 213 wide so it wraps after "Karnataka"). Figma sync 2 Dec: title sits higher (top 43 at
+     800 tall, not the 52 fold pad) so the map grows to 1013×453; pin rings removed. -->
 <style>
 /* Design system v3: light fold straight on white, shared .sec-head/.sec-title, the pale dotted world map on a
    white panel, HTML city pins styled for light, office cards are the shared .card (Bengaluru HQ tinted blue).
@@ -10,7 +12,9 @@
    map inside is as wide as that row's height allows (aspect kept, so the map keeps its shape). */
 .presence { container-type: inline-size; }
 .presence .sec-head { align-items: center; text-align: center; }
-.presence > .container { flex: 0 1 auto; min-height: 0; max-height: calc(var(--fold-inner) - 1px); display: flex; flex-direction: column; } /* -1px: sub-pixel headroom */
+/* Figma: title top 43 at 800 tall (fold pad is 52) — tighter top pad; the map row takes the extra height. */
+section.presence.fold { --pr-top: clamp(26px, 5.4vh, 80px); padding-top: var(--pr-top); }
+.presence > .container { flex: 0 1 auto; min-height: 0; max-height: calc(var(--fold-h) - var(--pr-top) - var(--fold-pad) - 1px); display: flex; flex-direction: column; } /* -1px: sub-pixel headroom */
 .presence > .container > * { flex-shrink: 0; }
 .presence > .container > .presence__stage {
   flex: 0 1 calc(min(var(--page-max), 100cqw - 2 * var(--page-gutter)) * 453 / 1296); min-height: 0;
@@ -25,11 +29,11 @@
 /* City pins: real HTML on top of the HD map. Positions are % of the map box. */
 .presence__pin { position: absolute; z-index: 1; left: var(--x); top: var(--y); width: 0; height: 0; }
 .presence__pin::before { content: ""; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%;
-  background: #fff; box-shadow: 0 0 0 3px var(--blue), 0 0 14px 4px rgba(18, 102, 223, .35); }
+  background: #fff; box-shadow: 0 0 14px 0 rgba(18, 102, 223, .35); }
 .presence__pin span { position: absolute; left: 50%; bottom: 13px; transform: translateX(-50%); white-space: nowrap;
   padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--ink); border: 1px solid #dbe5f3;
   font-size: 11px; line-height: 14px; font-weight: 600; filter: drop-shadow(0 4px 7px rgba(16, 40, 90, .12)); }
-.presence__pin--hq::before { box-shadow: 0 0 0 3px #f28c28, 0 0 16px 5px rgba(242, 140, 40, .4); }
+.presence__pin--hq::before { box-shadow: 0 0 16px 0 rgba(242, 140, 40, .4); }
 .presence__pin--hq span { background: #f28c28; border-color: #f8b26a; color: #fff; }
 .presence__pin--below span { bottom: auto; top: 13px; }
 
@@ -46,6 +50,8 @@
 /* Bengaluru HQ: the shared .card with only a blue-tinted fill and border (no own radius/shadow). */
 .presence__office--hq.card { background: linear-gradient(180deg, #eef4fd, #f7faff); border-color: transparent; box-shadow: none; }
 .presence__office--hq .presence__region { color: #d9731a; }
+/* Figma: HQ address box is 213 of 248.5 (right inset 15.5, not 20) so it breaks after "Karnataka". */
+.presence__office--hq .presence__addr { margin-right: calc(-1 * clamp(4px, .75vh, 8px)); }
 </style>
 
 <section class="presence fold" id="presence" data-figma="9471:2893">

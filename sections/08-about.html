@@ -9,7 +9,10 @@
        + 10px backdrop blur, white .85 edge, blue-tinted shadow; light-blue icon chip on top, title + text at the bottom.
      - Stat tile (cols 7–12, row 2): blue → black gradient (163°) with three thin concentric rings top-right;
        "5 offices in 4 countries" + International presence + city chips.
-     #why-adamas is kept as an inner anchor. -->
+     #why-adamas is kept as an inner anchor.
+     Re-synced Dec 2026 (2nd pass): team photo centred (object-cover 50% 50%, as Figma); stat tile has no outer glow
+     shadow (inset highlight only); "5" centred vertically 30px in, its label 66px from the tile's number edge and ~13px
+     below centre; the copy column starts at 215/641 of the tile (400 wide). -->
 <style>
 .about__grid {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr));
@@ -21,7 +24,7 @@
   padding: clamp(20px, 3.6vh, 40px); isolation: isolate;
   background: #0b1220; border: 1px solid var(--glass-edge);
   box-shadow: 0 2px 6px rgba(24, 58, 130, .05), 0 10px 34px -6px rgba(24, 58, 130, .14), inset 0 1px 0 rgba(255, 255, 255, .9); }
-.about__lead > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; z-index: -2;
+.about__lead > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; z-index: -2;
   transition: transform .8s cubic-bezier(.22, 1, .36, 1); }
 .about__lead:hover > img { transform: scale(1.03); }
 .about__lead::before { content: ""; position: absolute; inset: 0; z-index: -1;
@@ -54,21 +57,22 @@
 
 /* Stat tile: the one blue surface in the fold — its focal point. */
 .about__stat { grid-column: 7 / 13; grid-row: 2; min-width: 0; min-height: 0; overflow: hidden; position: relative; isolation: isolate;
-  border-radius: var(--radius-card); padding: clamp(16px, 2.8vh, 28px) clamp(20px, 2vw, 32px);
-  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(20px, 2.6vw, 44px);
+  border-radius: var(--radius-card); padding: clamp(10px, 2vh, 20px) clamp(16px, 1.8vw, 30px) clamp(10px, 2vh, 20px) clamp(20px, 2.08vw, 34px);
+  /* Figma (641 wide): number at 30, copy column at 215 (400 wide) → 185 : 400 of the content box. */
+  display: grid; grid-template-columns: minmax(0, 185fr) minmax(0, 400fr); align-items: center; gap: 0;
   background: linear-gradient(163deg, #1a72ee 21.6%, #000 101%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 18px 40px -16px rgba(18, 102, 223, .6); }
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2); }
 /* Three thin concentric rings, centred near the top-right (Figma: centre at 78% / 17% of the tile, r 192/232/272 at 1440×800). */
 .about__rings { position: absolute; z-index: -1; width: clamp(420px, 68vh, 760px); aspect-ratio: 1; left: 78%; top: 17%; translate: -50% -50%; pointer-events: none; }
 .about__rings circle { fill: none; stroke: #fff; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .about__stat .about__copy { gap: clamp(4px, .8vh, 8px); max-width: 400px; }
 .about__stat .about__card-title { line-height: 1.2; }
 .about__stat .about__card-text { line-height: 1.5; }
-.about__num { display: flex; align-items: baseline; gap: 10px; }
+.about__num { display: flex; align-items: center; gap: 16px; }
 .about__num b { font-size: clamp(56px, 11vh, 112px); font-weight: 600; line-height: .9; letter-spacing: -.04em; color: #fff; }
-.about__num span { font-size: clamp(14px, 1.9vh, 18px); padding-bottom: .1em; font-weight: 500; line-height: 1.3; color: rgba(255, 255, 255, .9); }
+.about__num span { position: relative; top: clamp(8px, 1.65vh, 18px); font-size: clamp(14px, 1.9vh, 18px); font-weight: 500; line-height: 1.3; color: rgba(255, 255, 255, .9); }
 .about__stat .about__card-text { color: rgba(255, 255, 255, .82); }
-.about__cities { display: flex; flex-wrap: wrap; gap: 6px; margin-top: clamp(2px, .5vh, 6px); list-style: none; padding: 0; }
+.about__cities { display: flex; flex-wrap: wrap; gap: 6px; margin: clamp(2px, .5vh, 6px) 0 0; list-style: none; padding: 0; }
 .about__cities li { padding: 3px 10px; border-radius: 999px; font-size: clamp(11px, 1.44vh, 13px); font-weight: 500; color: #fff;
   background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
 </style>

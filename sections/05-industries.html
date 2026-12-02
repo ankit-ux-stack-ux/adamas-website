@@ -5,7 +5,11 @@
        a peek at the next one. In each card the title and text sit at the TOP; the main card has the line illustration
        (rings + heptagon + blue icon) centred in its lower half; a white arrow tile (black arrow) sits bottom-right of both.
        Both cards are white with a white hairline edge + soft blue-tinted glass shadow (Figma). Clicking/arrow keys swap both.
-     One-line industry copy is DRAFT (Figma only had Healthcare and Financial Services text). -->
+     One-line industry copy is DRAFT (Figma only had Healthcare and Financial Services text).
+     Re-synced Dec 2026 (2nd pass): sub-heading colour #5b6678 / line-height 1.45; panel padding is asymmetric as in Figma
+     (37.5 left, 26 right) and the cards' right padding is tighter so the card copy keeps Figma's line breaks
+     ("…systems that enable / better healthcare outcomes.", "…banking, lending / and insurance.") inside our narrower
+     1296 container (Figma lays this fold out at 1352). -->
 <style>
 .industries { --ind-line: #e8edf4; }
 .ind {
@@ -35,9 +39,9 @@
 .ind__item:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 2px; border-radius: 6px; }
 
 /* Right: heading + two cards */
-.industries .ind__panel { display: flex; flex-direction: column; padding: clamp(22px, 4vh, 48px) clamp(24px, 2.6vw, 40px); }
+.industries .ind__panel { display: flex; flex-direction: column; padding: clamp(22px, 4vh, 48px) clamp(18px, 1.8vw, 28px) clamp(22px, 4vh, 48px) clamp(24px, 2.6vw, 40px); }
 .ind__head { flex: none; gap: clamp(10px, 3.25vh, 34px); }
-.ind__head .sec-sub { max-width: 774px; font-size: clamp(14px, 2.05vh, 20px); } /* Figma 16.4px at 800 tall */
+.ind__head .sec-sub { max-width: 774px; font-size: clamp(14px, 2.05vh, 20px); line-height: 1.45; color: #5b6678; } /* Figma 16.4px / 23.78px at 800 tall */
 .ind__cards { flex: 1; min-height: 0; margin-top: clamp(16px, 3.75vh, 48px); display: grid; grid-template-columns: minmax(0, 532fr) minmax(0, 405fr); gap: clamp(14px, 1.6vw, 24px); }
 .ind__card { position: relative; min-width: 0; min-height: 0; overflow: hidden;
   padding: clamp(16px, 2.9vh, 30px) clamp(18px, 1.85vw, 28px); display: flex; flex-direction: column; color: inherit;
@@ -47,6 +51,8 @@
   box-shadow: 0 2px 6px rgba(24, 58, 130, .05), 0 10px 34px -6px rgba(24, 58, 130, .14), inset 0 1px 0 rgba(255, 255, 255, .9); }
 .industries .ind__card.card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(24, 58, 130, .07), 0 18px 40px -6px rgba(24, 58, 130, .2); }
 .ind__card-title { position: relative; z-index: 1; font-size: clamp(24px, 3.9vh, 42px); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; color: var(--c-blue); }
+.ind__card--main { padding-right: clamp(14px, 1.5vw, 24px); }
+.ind__card--peek { padding-right: clamp(8px, .8vw, 14px); }
 .ind__card--peek .ind__card-title { font-size: clamp(20px, 3.3vh, 34px); padding-right: 20%; overflow-wrap: anywhere; }
 .ind__card-text { position: relative; z-index: 1; margin-top: clamp(10px, 2.9vh, 28px); max-width: 472px; font-size: clamp(14px, 1.95vh, 20px); line-height: 1.45; color: #3a4558; }
 /* Arrow tile: bottom-right corner of the card. */
@@ -87,7 +93,7 @@
   </g>
 </svg>
 
-<section class="industries fold" id="industries" data-figma="9294:25">
+<section class="industries fold" id="industries" data-figma="9471:2753">
   <div class="ind container">
     <nav class="ind__nav card" aria-label="All industries">
       <p class="ind__label">ALL INDUSTRIES</p>

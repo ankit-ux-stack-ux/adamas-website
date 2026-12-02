@@ -4,7 +4,9 @@
      on top (398×256, 12px corners), then name (23px semibold), tagline (14px grey) and modules (12px blue).
      Figma removed the per-card "Visit …" buttons — the whole card is the link. AIR-MIND now uses the
      "Glass AI Governance Platform" illustration (assets/fig-solutions-airmind-gov.jpg).
-     Photo height is capped by viewport height so the fold fits one screen. -->
+     Photo height is capped by viewport height so the fold fits one screen.
+     Re-synced Dec 2026 (2nd pass): the AIR-MIND illustration frame is 397×261 (5px taller than the other photos, its
+     bottom edge sits lower) while the card text stays on the same line as the other cards. -->
 <style>
 .solutions__inner { display: flex; flex-direction: column; align-items: center; } .solutions__inner > .sec-head { align-self: stretch; } /* header left-aligned (review) */
 .solutions__inner { gap: clamp(20px, 5vh, 56px); }
@@ -20,6 +22,8 @@
 /* Keep the Figma crops: Arivoo shifted left of centre, AIR-MIND pushed toward the platform on the right. */
 .solutions__card--arivoo .solutions__photo img { object-position: 30% 50%; }
 .solutions__card--airmind .solutions__photo img { object-position: 100% 50%; }
+/* Figma: AIR-MIND frame 397×261 vs 398×256 — taller, eating into the text padding so the name stays aligned. */
+.solutions__card--airmind .solutions__photo { width: calc(100% - 1px); aspect-ratio: 397 / 261; max-height: calc(clamp(130px, 32vh, 340px) * 261 / 256); margin-bottom: -1.42%; }
 .solutions__photo img { transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
 .solutions__card:hover .solutions__photo img { transform: scale(1.05); }
 .solutions__desc { flex: 1; padding: clamp(10px, 2.1vh, 22px) 14px clamp(8px, 1.5vh, 16px); display: flex; flex-direction: column; align-items: flex-start; line-height: 1.3; }

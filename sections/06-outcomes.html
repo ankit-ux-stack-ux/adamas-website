@@ -4,18 +4,23 @@
      Featured card (986/1296 wide, radius 22): glass-panels illustration, left scrim, the 30% stat at the TOP-left
      (88px, label in two lines) and "Read case study" at the bottom-left. Two dark-glass side cards (410 wide, 245 tall)
      overlap its right edge by 100px, 30px down from its top; no kicker labels any more — title, text, then the CTA at the
-     bottom: "Read cloud case study", "Visit Arivoo". CTAs are the "Soft dark" .cta--soft (13px label, 24px icon tile). -->
+     bottom: "Read cloud case study", "Visit Arivoo". CTAs are the "Soft dark" .cta--soft (13px label, 24px icon tile).
+     Re-synced Dec 2026 (2nd pass): 18px from the title to the card row (was 24); the stat sits lower (58px from the card
+     top) and "Read case study" 31px off the bottom; side-card copy is 374px wide so the first title breaks after
+     "mission-" as in Figma; the headline is indented 14px from the container edge (Figma x 86). -->
 <style>
 /* One fold = one screen: the title is the standard .sec-title (2 lines), and the card row takes the height left in
    --fold-inner (Figma 1440×800: 571.5px). */
 .outcomes {
   --o-title: clamp(32px, 5.4vh, 60px); /* = .sec-title font-size in base.css */
-  --o-gap: clamp(14px, 3vh, 36px);
+  --o-gap: clamp(8px, 1.75vh, 20px); /* Figma: 18px from the title text box to the cards (the box has .08em padding) */
+  --o-room: clamp(14px, 3vh, 36px); /* kept below the card row */
   --o-head: calc(2.24 * var(--o-title) + 4px); /* 2 lines × 1.08 + .sec-title padding-bottom .08em */
-  --o-h: clamp(300px, calc(var(--fold-inner) - var(--o-head) - var(--o-gap)), 640px);
+  --o-h: clamp(300px, calc(var(--fold-inner) - var(--o-head) - var(--o-room)), 640px);
 }
-.outcomes__title { max-width: 70.5%; } /* Figma text box 913 / 1296: wraps after "clear," */
-.outcomes__inner { display: flex; flex-direction: column; gap: var(--o-gap); }
+.outcomes__title { max-width: 70.5%; margin-left: clamp(8px, .97vw, 18px); } /* Figma text box 913 / 1296: wraps after "clear,"; it now starts 14px in from the card edge (x 86 vs 72 at 1440) */
+.outcomes__inner { display: flex; flex-direction: column; gap: var(--o-gap);
+  padding-bottom: clamp(0px, 1.25vh, 14px); } /* the fold centres its content: this keeps the title at Figma's y while the row sits higher */
 
 /* Figma (1296 container): featured card 0–986.5; side cards 886–1296 (410 wide), so they overlap the card by 100.5px,
    30px from its top. Columns are proportional so the overlap scales with the container. */
@@ -23,7 +28,7 @@
 
 .outcomes__feature {
   grid-column: 1 / 3; grid-row: 1; position: relative; height: var(--o-h);
-  padding: clamp(24px, 5vh, 56px) clamp(22px, 2.15vw, 34px) clamp(18px, 3.5vh, 40px);
+  padding: clamp(28px, 6.6vh, 72px) clamp(22px, 2.15vw, 34px) clamp(18px, 3.9vh, 44px);
   display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
   border-radius: 22px; overflow: hidden; background: linear-gradient(270deg, #232323, #051d35); color: #fff; line-height: 1.3;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09), 0 30px 60px rgba(0, 0, 0, .35);
@@ -41,7 +46,7 @@
 .outcomes__side { grid-column: 2 / 4; grid-row: 1; z-index: 2; margin-top: clamp(16px, 3.8vh, 40px); display: flex; flex-direction: column; gap: clamp(10px, 1.95vh, 20px); line-height: 1.3; }
 /* Dark glass (Figma): rgba(20,26,40,.72) + 7px blur, 1px white/12% edge, deep drop shadow, inner top highlight. */
 .outcomes .outcomes__card.card-dark {
-  height: min(245px, calc((var(--o-h) - 2 * 3.8vh - 1.95vh) / 2)); padding: clamp(14px, 2.3vh, 24px) clamp(16px, 1.45vw, 24px) clamp(14px, 2.6vh, 26px);
+  height: min(245px, calc((var(--o-h) - 2 * 3.8vh - 1.95vh) / 2)); padding: clamp(14px, 2.3vh, 24px) clamp(12px, 1.05vw, 16px) clamp(14px, 2.6vh, 26px) clamp(16px, 1.45vw, 24px);
   background: rgba(20, 26, 40, .72); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
   border: 1px solid rgba(255, 255, 255, .12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 48px rgba(0, 0, 0, .4);
   display: flex; flex-direction: column; align-items: flex-start; gap: clamp(6px, 1.5vh, 12px); overflow: hidden;

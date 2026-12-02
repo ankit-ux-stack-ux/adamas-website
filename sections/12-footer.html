@@ -3,7 +3,9 @@
      a blue glow top-right and a faint one bottom-left. Logo on a white plate (top corners 12, drop shadow).
      Company block (India / UK & Ireland / GCC contacts) + four link columns; legal row under a 1px line.
      Text colours from Figma: headings white, contacts rgba(226,232,240,.66), links .75, legal .55; column heads are
-     .45 in Figma, raised to .52 here so they reach 4.5:1 on the dark ground. -->
+     .45 in Figma, raised to .52 here so they reach 4.5:1 on the dark ground.
+     Figma sync 2 Dec: legal row spacing from Figma — policy links 15 apart, social items 9 apart, and the social
+     group ends 18 short of the rule's right end (Figma "India ⌄" right edge 1295.5 of 1314). -->
 <style>
 /* footer#footer beats base.css "footer.footer { background: transparent }". */
 footer.footer#footer {
@@ -35,8 +37,8 @@ footer.footer#footer {
 .footer__legal { display: flex; align-items: center; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .09);
   font-size: 12px; line-height: 16.8px; color: rgba(226, 232, 240, .55); white-space: nowrap; }
 .footer__copy { flex: 0 0 auto; width: 349px; }
-.footer__policies { min-width: 0; display: flex; gap: 12px; }
-.footer__social { margin-left: auto; display: flex; align-items: center; gap: 10px; }
+.footer__policies { min-width: 0; display: flex; gap: 15px; }
+.footer__social { margin-left: auto; margin-right: 18px; display: flex; align-items: center; gap: 9px; }
 .footer__sep { opacity: 1; }
 .footer__legal a, .footer__legal button { color: inherit; }
 .footer__legal button { background: none; border: 0; padding: 0; font-size: inherit; line-height: inherit; transition: color .15s ease; }
