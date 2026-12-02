@@ -1,11 +1,14 @@
-<!-- Fold 01 · Hero and navigation · Figma 9293:744 (updated to 9391:239: taller nav with full-colour logo, 3D glass feature cards)
-     Light mode + glass (review, Dec 2026: "the other dark sections go light; adopt HCLTech's glass effect"):
-     - No dark panel: the hero sits on base.css's white background with soft blue glows; H1 --ink, lede --ink-muted.
-     - Copy centred. "Book a consultation" is the primary .cta (arrow); "Explore services" the light .cta--soft (no icon).
-     - Floating light-glass nav (--glass-bg-strong, edge, blur, shadow), fixed to the top of the window, dark text,
-       full-colour logo; it also floats over the dark Client-outcomes fold. Nav CTA is the primary blue .cta, no icon.
-       Hides while scrolling down, returns on scroll up.
-     - The three feature cards along the bottom stay photo cards (dark scrim, white text) with the glass edge + shadow.
+<!-- Fold 01 · Hero and navigation · Figma 9514:3934 "01 · Hero" (v2 prototype, 1440 frame — Figma is the source of truth)
+     - Dark hero: a near-black rounded panel (inset 4px, radius 12px) replaces base.css's light gradient panel; white H1,
+       light-grey lede (rgba(226,232,240,.8)). "Book a consultation" is the primary .cta (arrow); "Explore services" a
+       translucent dark ghost button (8% white, no icon).
+     - Nav (Figma "Nav"): fixed, dark smoked glass — dark tint rgba(30,34,46,.42) + white top sheen, backdrop blur,
+       light-catching 1px gradient edge, inner highlight + faint blue inner glow, soft drop shadow, radius 18.
+       White text (86%), chevrons on Services / Solutions / Insights / India, white "Talk to an expert" (.cta--light).
+       Over light folds the tint deepens (.nav--on-light, toggled on scroll by the fold under the nav) so the white
+       text stays legible. Hides while scrolling down, returns on scroll up.
+     - Three feature cards (Figma "Group 7"): frosted glass (8% white + sheen, blur, gradient edge, radius 18), each with
+       a rounded square image on the left and title + short description on the right.
      - Page-load motion: copy rises, the feature cards slide in one by one. -->
 
 <!-- Shared icon sprite (used by every fold): simple arrow (review: replaced the pixel-arrow pattern) -->
@@ -14,59 +17,79 @@
 </svg>
 
 <style>
-/* ---------- Nav (fixed, light glass) ---------- */
+/* ---------- Nav (fixed, dark smoked glass · Figma "Nav") ---------- */
 .nav {
-  position: fixed; z-index: 50; top: clamp(22px, 3.4vh, 36px); left: 50%; translate: -50% 0;
+  --nav-tint: rgba(30, 34, 46, .42);
+  position: fixed; z-index: 50; top: clamp(22px, 5.6vh, 47px); left: 50%; translate: -50% 0;
   width: min(var(--page-max), 100% - 2 * var(--page-gutter));
-  display: flex; align-items: center; gap: 24px; height: clamp(56px, 8.7vh, 80px); padding: 0 clamp(14px, 1.7vw, 24px);
-  border-radius: 15px; background: rgba(255, 255, 255, .86); border: 1px solid var(--glass-edge);
-  backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
-  box-shadow: var(--glass-shadow);
-  transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .35s ease;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; height: clamp(56px, 8.9vh, 80px); padding: 0 clamp(14px, 1.7vw, 24px);
+  border-radius: 18px; color: #fff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .03)), linear-gradient(var(--nav-tint), var(--nav-tint));
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 14px 20px rgba(5, 10, 26, .28), inset 0 -10px 24px rgba(140, 184, 255, .10), inset 0 1px 0 rgba(255, 255, 255, .22);
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .35s ease, --nav-tint .3s ease;
 }
+/* Light-catching 1px gradient edge, drawn as a masked ring so the translucent fill stays clean. */
+.nav::before, .feature-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: var(--edge);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.nav { --edge: linear-gradient(180deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .08) 45%, rgba(140, 184, 255, .18)); }
+@property --nav-tint { syntax: "<color>"; inherits: true; initial-value: rgba(30, 34, 46, .42); }
+/* Floating over a light fold: deeper tint keeps the white type legible (Figma only shows the nav over the dark hero). */
+.nav.nav--on-light { --nav-tint: rgba(22, 26, 38, .86); }
 .nav.is-hidden { transform: translateY(calc(-100% - 24px)); opacity: 0; }
-.nav__logo img { height: clamp(32px, 4.8vh, 44px); width: auto; } /* full-colour logo (original colours) on the light nav */
-.nav__links { flex: 1; display: flex; justify-content: center; gap: clamp(16px, 2vw, 28px); }
+.nav__logo img { height: clamp(32px, 5.5vh, 44px); width: auto; } /* full-colour logo, as in Figma */
+.nav__links { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); }
+.nav__end { display: flex; align-items: center; gap: 24px; }
 .nav__item { display: inline-flex; align-items: center; gap: 2px; padding: 6px 0; border: 0; background: none;
-  font-size: 14px; font-weight: 500; color: rgba(3, 7, 18, .8); transition: color .2s ease; }
-.nav__item:hover { color: #030712; }
-.nav__item img { width: 18px; height: 18px; opacity: .6; filter: brightness(0); /* white chevron asset → dark on the light nav */ transform: rotate(-90deg) scaleY(-1); }
-.nav__locale { font-size: 13px; }
-.nav .cta__in { height: clamp(36px, 4.6vh, 46px); }
+  font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .86); white-space: nowrap; transition: color .2s ease; }
+.nav__item:hover { color: #fff; }
+.nav__item img { width: 18px; height: 18px; opacity: .86; transform: rotate(-90deg) scaleY(-1); } /* white chevron asset */
+.nav__locale { gap: 4px; font-size: 13px; }
+.nav .cta__in { height: clamp(34px, 4.9vh, 40px); font-size: 13px; }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero (dark panel) ---------- */
 .hero {
-  position: relative; isolation: isolate; height: 100vh; height: 100svh; color: var(--ink);
+  position: relative; isolation: isolate; height: 100vh; height: 100svh; color: #fff;
   display: flex; flex-direction: column;
-  padding: calc(clamp(22px, 3.4vh, 36px) + clamp(56px, 8.7vh, 80px) + clamp(12px, 3vh, 40px)) 0 clamp(22px, 4vh, 48px);
+  padding: calc(clamp(22px, 5.6vh, 47px) + clamp(56px, 8.9vh, 80px) + clamp(12px, 3vh, 40px)) 0 clamp(26px, 5.6vh, 51px);
 }
-.hero__grid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; text-align: center; } /* side visual removed for now (review) */
-.hero__copy { max-width: 920px; display: flex; flex-direction: column; align-items: center; }
-.hero__title { color: var(--ink); font-size: clamp(38px, 6.4vh, 70px); font-weight: 600; line-height: 1.06; letter-spacing: -.028em; text-wrap: balance; }
-.hero__lede { max-width: 680px; margin-top: clamp(14px, 2.4vh, 26px); font-size: clamp(15px, 2vh, 19px); line-height: 1.55; color: var(--ink-muted); }
-/* Light hero: the secondary button is the light soft pill (base.css still tints it for the old dark hero). */
-.hero .cta--soft .cta__in { background: #eef4fd; color: var(--blue); }
-.hero__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: clamp(18px, 3.4vh, 36px); }
+/* Figma hero::before: near-black panel inset 4px, radius 12 (overrides base.css's light gradient panel). */
+.hero::before { inset: 4px; border-radius: 12px; box-shadow: none;
+  background:
+    #000; }
+.hero__grid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
+.hero__copy { max-width: 940px; display: flex; flex-direction: column; align-items: center; }
+.hero__title { color: #fff; font-size: clamp(38px, 6.8vh, 72px); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; max-width: 15.3em; }
+.hero__lede { max-width: 692px; margin-top: clamp(16px, 5vh, 48px); font-size: clamp(14px, 1.95vh, 18px); line-height: 1.55; color: rgba(226, 232, 240, .8); }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: clamp(18px, 5.6vh, 52px); }
+.hero .cta { border-radius: 12.8px; padding: 2.9px; }
+.hero .cta__in { height: clamp(38px, 5.6vh, 44px); font-size: clamp(13px, 1.7vh, 15px); border-radius: 10.5px; gap: 11.6px; }
+.hero__actions .cta__ico { border-radius: 8px; }
+/* Secondary: Figma "hero__ghost" — 8% white, no ring, no icon. */
+.hero__ghost { display: inline-flex; align-items: center; height: clamp(44px, 6.2vh, 50px); padding: 0 clamp(18px, 1.7vw, 24px); border-radius: 10.5px;
+  background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .82); font-size: clamp(13px, 1.7vh, 15px); font-weight: 500; white-space: nowrap; transition: background .2s ease, color .2s ease; }
+.hero__ghost:hover { background: rgba(255, 255, 255, .14); color: #fff; }
 
-
-/* Bottom rail: three feature cards */
-.hero__rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); margin-top: clamp(14px, 3vh, 36px); }
-.feature-card { position: relative; overflow: hidden; height: clamp(104px, 16vh, 180px); /* radius + border: shared .card-dark */
-  display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(12px, 2vh, 20px); color: #fff;
-  border: 1px solid var(--glass-edge); box-shadow: var(--glass-shadow); /* glass edge on the photo cards */
+/* Bottom rail: three frosted-glass feature cards (Figma "Group 7") */
+.hero__rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 21px); margin-top: clamp(14px, 3vh, 36px); }
+.feature-card { --card-h: clamp(112px, 17.7vh, 180px); --pad: clamp(5px, .75vh, 7px);
+  position: relative; height: var(--card-h); padding: var(--pad); border-radius: 18px; color: #fff;
+  display: flex; align-items: center; gap: 16px; overflow: hidden;
+  --edge: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .26) 50%, rgba(255, 255, 255, .4));
+  background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .02)), rgba(255, 255, 255, .08);
+  -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 16px 36px -10px rgba(5, 15, 41, .3), inset 0 1px 0 rgba(255, 255, 255, .2);
   transition: transform .25s ease, box-shadow .25s ease; }
-.feature-card > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
-.feature-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(69deg, rgba(0, 0, 0, .92) 6.8%, rgba(90, 121, 228, .15) 102%); } /* Figma revamp overlay */
-.feature-card:hover { transform: translateY(-3px); box-shadow: var(--glass-shadow), 0 16px 40px -10px rgba(18, 102, 223, .35); }
-/* Arivoo image is bright in the middle: a stronger scrim keeps its white caption legible. */
-.feature-card:nth-child(2)::after { background: linear-gradient(0deg, rgba(2, 6, 23, .6) 0%, rgba(2, 6, 23, .25) 60%, transparent 85%), linear-gradient(69deg, rgba(0, 0, 0, .94) 10%, rgba(5, 12, 40, .72) 60%, rgba(10, 24, 80, .5) 102%); }
-.feature-card:hover > img { transform: scale(1.05); }
-.feature-card__caption { position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.feature-card__kicker { font-size: 12px; font-weight: 600; letter-spacing: .02em; color: #fff; }
-.feature-card__title { margin-top: 4px; font-size: clamp(14px, 1.9vh, 18px); font-weight: 600; line-height: 1.25; }
-.feature-card__go { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: #fff; color: var(--blue); transition: translate .2s ease; }
-.feature-card__go svg { width: 14px; height: 14px; }
-.feature-card:hover .feature-card__go { translate: 3px 0; }
+.feature-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -10px rgba(18, 102, 223, .35), inset 0 1px 0 rgba(255, 255, 255, .2); }
+.feature-card__media { position: relative; flex: none; height: 100%; aspect-ratio: 1; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.feature-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.feature-card__media::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.feature-card:hover .feature-card__media img { transform: scale(1.05); }
+.feature-card__text { min-width: 0; padding-right: clamp(8px, 1vw, 14px); display: flex; flex-direction: column; gap: clamp(4px, .9vh, 8px); }
+.feature-card__title { font-size: clamp(14px, 2.1vh, 18px); font-weight: 600; line-height: 1.12; color: #fff; }
+.feature-card__desc { font-size: clamp(12px, 1.6vh, 14px); line-height: 1.25; color: rgba(226, 232, 240, .8); }
 
 /* Load motion */
 .hero__title  { animation: hero-rise .9s cubic-bezier(.22, 1, .36, 1) .2s both; }
@@ -85,14 +108,16 @@
 <nav class="nav" aria-label="Main">
   <a class="nav__logo" href="#top"><img src="assets/logo.png" alt="Adamas Tech Consulting"></a>
   <div class="nav__links">
-    <button class="nav__item" type="button">About Us<img src="assets/chevron-nav.svg" alt=""></button>
+    <a class="nav__item" href="#about">About Us</a>
     <button class="nav__item" type="button">Services<img src="assets/chevron-nav.svg" alt=""></button>
     <button class="nav__item" type="button">Solutions<img src="assets/chevron-nav.svg" alt=""></button>
     <a class="nav__item" href="#case-studies">Case Studies</a>
     <button class="nav__item" type="button">Insights<img src="assets/chevron-nav.svg" alt=""></button>
   </div>
-  <button class="nav__item nav__locale" type="button">India<img src="assets/chevron-nav.svg" alt=""></button>
-  <a class="cta cta--plain" href="#contact"><span class="cta__in">Talk to an expert</span></a>
+  <div class="nav__end">
+    <button class="nav__item nav__locale" type="button">India<img src="assets/chevron-nav.svg" alt=""></button>
+    <a class="cta cta--light cta--plain" href="#contact"><span class="cta__in">Talk to an expert</span></a>
+  </div>
 </nav>
 
 <header class="hero" id="top">
@@ -102,32 +127,32 @@
       <p class="hero__lede">Accelerating digital sovereignty, automated e-invoicing compliance, and mission-critical cloud modernisation for governments and top enterprises across India.</p>
       <div class="hero__actions">
         <a class="cta cta--end" href="#contact"><span class="cta__in">Book a consultation<span class="cta__ico"><svg><use href="#pix"/></svg></span></span></a>
-        <a class="cta cta--soft cta--plain" href="#services"><span class="cta__in">Explore services</span></a>
+        <a class="hero__ghost" href="#services">Explore services</a>
       </div>
     </div>
   </div>
 
   <div class="hero__rail container">
-    <a class="feature-card card-dark" href="#contact">
-      <img src="assets/fig-hero-event.jpg" alt="Event — glass panels in blue light">
-      <div class="feature-card__caption">
-        <div><p class="feature-card__kicker">Event · 26 November 2026</p><p class="feature-card__title">Join us at the House of Lords, London</p></div>
-        <span class="feature-card__go" aria-hidden="true"><svg><use href="#pix"/></svg></span>
-      </div>
+    <a class="feature-card" href="#contact">
+      <span class="feature-card__media"><img src="assets/fig-hero-event.jpg" alt="House of Lords event — glass panels in blue light"></span>
+      <span class="feature-card__text">
+        <span class="feature-card__title">Join us at the House of Lords</span>
+        <span class="feature-card__desc">Accelerating digital sovereignty, automated e-invoicing compliance,</span>
+      </span>
     </a>
-    <a class="feature-card card-dark" href="#solutions">
-      <img src="assets/fig-hero-arivoo.jpg" alt="Arivoo — layered learning platform illustration">
-      <div class="feature-card__caption">
-        <div><p class="feature-card__kicker">Solutions</p><p class="feature-card__title">Arivoo runs universities, schools and learning programmes</p></div>
-        <span class="feature-card__go" aria-hidden="true"><svg><use href="#pix"/></svg></span>
-      </div>
+    <a class="feature-card" href="#solutions">
+      <span class="feature-card__media"><img src="assets/fig-hero-arivoo.jpg" alt="Arivoo — layered learning platform illustration"></span>
+      <span class="feature-card__text">
+        <span class="feature-card__title">Arivoo runs universities, schools and learning programmes</span>
+        <span class="feature-card__desc">Accelerating digital sovereignty, automated e-invoicing compliance,</span>
+      </span>
     </a>
-    <a class="feature-card card-dark" href="#case-studies">
-      <img src="assets/fig-hero-sap.jpg" alt="SAP Treasury — forecast panels illustration">
-      <div class="feature-card__caption">
-        <div><p class="feature-card__kicker">Case study</p><p class="feature-card__title">How SAP Treasury improved cash forecasting by 30%</p></div>
-        <span class="feature-card__go" aria-hidden="true"><svg><use href="#pix"/></svg></span>
-      </div>
+    <a class="feature-card" href="#case-studies">
+      <span class="feature-card__media"><img src="assets/fig-hero-sap.jpg" alt="SAP Treasury — forecast panels illustration"></span>
+      <span class="feature-card__text">
+        <span class="feature-card__title">How SAP Treasury improved cash forecasting by 30%</span>
+        <span class="feature-card__desc">Accelerating digital sovereignty, automated e-invoicing compliance,</span>
+      </span>
     </a>
   </div>
 </header>
@@ -135,15 +160,27 @@
 <script>
 (() => {
   // Nav: hides while scrolling down; comes back on scroll up, near the top, and on reaching the bottom of the page.
+  // It also deepens its tint while it floats over a light fold (a fold whose text colour is dark).
   const nav = document.querySelector('.nav');
   if (!nav) return;
   let last = scrollY;
   const atBottom = y => y + innerHeight >= document.documentElement.scrollHeight - 8;
+  const folds = () => document.querySelectorAll('.hero, section, footer');
+  const lum = c => { const m = c.match(/[\d.]+/g) || [0, 0, 0]; return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; };
+  const tone = () => {
+    const r = nav.getBoundingClientRect(), y = r.top + r.height / 2;
+    let under = null;
+    for (const f of folds()) { const b = f.getBoundingClientRect(); if (b.top <= y && b.bottom > y) under = f; }
+    nav.classList.toggle('nav--on-light', !!under && lum(getComputedStyle(under).color) < 0.5);
+  };
   addEventListener('scroll', () => {
     const y = scrollY;
     if (y <= 160 || atBottom(y) || y < last - 2) nav.classList.remove('is-hidden');
     else if (y > last + 2) nav.classList.add('is-hidden');
     last = y;
+    tone();
   }, { passive: true });
+  addEventListener('resize', tone);
+  tone();
 })();
 </script>

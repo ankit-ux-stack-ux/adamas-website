@@ -1,32 +1,45 @@
-<!-- Fold 12 · Contact us · Figma 9391:204 · design system v3
-     Light panel fold (.fold.is-panel from base.css) holding two shared .card cards — left: .sec-title heading and a
-     follow-up line with a "Book a call" soft CTA; right: the enquiry form with boxed fields (label + input inside the box).
-     One fold = one screen: card height follows the viewport (Figma 656 of 800) and every size scales with vh. -->
+<!-- Fold 11 · Contact · Figma 9514:4222 / contact frame 9471:3277 (v2 prototype 1440; earlier 9391:204)
+     Light "gradient moment" panel (Figma "Gradient moment" over the #f4f6f9 light panel: inset 13, radius 28, 1px
+     rgba(18,102,223,.08) edge, three radial glows over a 170° #f5f9ff → #eaf2ff wash) holding two glass cards
+     (Figma Intro card 436 / Form card 836, gap 24, 555 tall; white .62 + blur 10 + white .85 edge + soft blue shadow).
+     Intro: 63.2px heading at the top, 21px follow-up line at the bottom. Form: boxed fields (80 tall, message 150),
+     consent, "Request a quote" CTA at the bottom. Submit shows the inline thanks. One fold = one screen. -->
 <style>
-.contact { --ct-pad: clamp(22px, 5vh, 44px); }
-.contact__grid { display: grid; grid-template-columns: minmax(0, 436fr) minmax(0, 836fr); gap: clamp(16px, 1.7vw, 28px);
-  height: min(82vh, var(--fold-inner)); }
-.contact__card {
+/* Panel: base .is-glow draws the moment; override it with the Figma gradient. */
+section.contact.fold.is-glow::before {
+  inset: 13px; border-radius: 28px; border: 1px solid rgba(18, 102, 223, .08); box-shadow: none;
+  background:
+    radial-gradient(778px 501px at 88% 8%, rgba(18, 102, 223, .26), rgba(18, 102, 223, 0) 72%),
+    radial-gradient(707px 468px at 8% 92%, rgba(91, 203, 242, .30), rgba(91, 203, 242, 0) 72%),
+    radial-gradient(636px 367px at 55% 55%, rgba(124, 108, 242, .10), rgba(124, 108, 242, 0) 72%),
+    linear-gradient(170.3deg, #f5f9ff 0%, #eaf2ff 78.125%);
+}
+.contact__grid { display: grid; grid-template-columns: minmax(0, 436fr) minmax(0, 836fr); gap: 24px;
+  height: min(69.4vh, var(--fold-inner)); min-height: min(500px, var(--fold-inner)); }
+/* Glass card (Figma: white .62, backdrop blur 10, 1px white .85 edge, two soft shadows, inner top highlight). */
+.is-glow .contact__card.card {
   min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(14px, 2.5vh, 24px);
-  padding: var(--ct-pad);
+  padding: clamp(24px, 5vh, 40px);
+  background: rgba(255, 255, 255, .62); border: 1px solid rgba(255, 255, 255, .85); border-radius: 16px;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: 0 2px 6px rgba(24, 58, 130, .05), 0 10px 34px -6px rgba(24, 58, 130, .14), inset 0 1px 0 rgba(255, 255, 255, .9);
 }
 /* Left card */
-.contact__intro { padding-top: calc(var(--ct-pad) + clamp(0px, 1vh, 8px)); }
-.contact__follow { display: flex; flex-direction: column; gap: clamp(10px, 2vh, 18px); }
-.contact__promise { font-size: clamp(16px, 2.625vh, 22px); font-style: italic; line-height: 1.43; color: #111827; }
-.contact__alt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: clamp(13px, 1.75vh, 15px); color: var(--ink-muted); }
+.is-glow .contact__intro.card { padding-top: clamp(28px, 6vh, 48px); }
+.contact__title { font-size: clamp(40px, min(7.9vh, 4.4vw), 64px); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; color: #030712; padding-bottom: .08em; }
+.contact__promise { font-size: clamp(16px, 2.625vh, 22px); line-height: 1.43; color: #111827; }
 
 /* Right card = the form */
 .contact__fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2.5vh, 20px); }
 .contact__field {
-  display: flex; flex-direction: column; gap: clamp(4px, .875vh, 7px); min-width: 0;
-  padding: clamp(8px, 2vh, 16px) 20px clamp(9px, 2.25vh, 18px);
+  display: flex; flex-direction: column; gap: clamp(4px, 1vh, 8px); min-width: 0; height: clamp(62px, 10vh, 80px);
+  padding: clamp(10px, 2.25vh, 18px) 20px clamp(10px, 2.5vh, 20px);
   background: #fff; border: 1px solid #e5e7eb; border-radius: 14px; cursor: text;
   transition: border-color .15s ease, box-shadow .15s ease;
 }
 .contact__field:hover { border-color: #d1d5db; }
 .contact__field:focus-within { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(18, 102, 223, .16); }
-.contact__field--wide { grid-column: 1 / -1; height: clamp(96px, 18.75vh, 160px); }
+.contact__field--wide { grid-column: 1 / -1; height: clamp(96px, 18.75vh, 150px); }
 .contact__label { display: flex; gap: 3px; font-size: clamp(13px, 1.875vh, 15px); font-weight: 500; line-height: 1.2; color: #111827; }
 .contact__req { color: #e11d48; }
 .contact__field input, .contact__field textarea {
@@ -44,17 +57,12 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
 .contact__thanks[hidden] { display: none; }
 </style>
 
-<section class="contact fold is-glow" id="contact" data-figma="9294:31">
+<section class="contact fold is-glow" id="contact" data-figma="9471:3277">
   <div class="container">
     <div class="contact__grid">
       <div class="contact__card contact__intro card">
-        <div class="sec-head"><h2 class="sec-title">Tell us about your challenge.</h2></div>
-        <div class="contact__follow">
-          <p class="contact__promise">We’ll get back to you within one business day.</p>
-          <p class="contact__alt">Fill out the form or
-            <a class="cta cta--soft" href="#contact"><span class="cta__in"><span class="cta__ico"><svg aria-hidden="true"><use href="#pix"/></svg></span>Book a call</span></a>
-          </p>
-        </div>
+        <h2 class="contact__title">Tell us about your challenge.</h2>
+        <p class="contact__promise">We’ll get back to you within one business day.</p>
       </div>
 
       <form class="contact__card contact__form card" id="contact-form" aria-label="Request a quote">

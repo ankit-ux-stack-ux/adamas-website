@@ -1,62 +1,63 @@
-<!-- Fold 06 · Client outcomes · Figma 9294:24 (updated to 9393:72)
-     Design language v2: dark rounded panel (is-dark). UI v3: the section heading is the featured case's headline as a
-     standard one-colour (white) .sec-title; the featured card shows the 30% stat on the glass-panels illustration, with two
-     dark-glass .card-dark side cards overlapping it (they keep a dark tint + blur so they read over the photo);
-     actions are .cta--soft: "Read case study", "Read cloud case study", "Visit Arivoo". -->
+<!-- Fold 06 · Client outcomes · Figma 9471:2801 (v2 prototype, 1440 frame; synced Dec 2026 — Figma is the source of truth)
+     Stays dark (is-dark panel, #05070d with a blue glow top-right). Heading: the featured case's headline as a white
+     .sec-title, two lines ("…to a clear, / connected forecast.") — wrap width 913/1296 of the container.
+     Featured card (986/1296 wide, radius 22): glass-panels illustration, left scrim, the 30% stat at the TOP-left
+     (88px, label in two lines) and "Read case study" at the bottom-left. Two dark-glass side cards (410 wide, 245 tall)
+     overlap its right edge by 100px, 30px down from its top; no kicker labels any more — title, text, then the CTA at the
+     bottom: "Read cloud case study", "Visit Arivoo". CTAs are the "Soft dark" .cta--soft (13px label, 24px icon tile). -->
 <style>
-/* One fold = one screen: the title is the standard .sec-title (budgeted at 2 lines), and the
-   card row takes whatever height is left in --fold-inner (capped at the Figma 590px). */
+/* One fold = one screen: the title is the standard .sec-title (2 lines), and the card row takes the height left in
+   --fold-inner (Figma 1440×800: 571.5px). */
 .outcomes {
   --o-title: clamp(32px, 5.4vh, 60px); /* = .sec-title font-size in base.css */
-  --o-gap: clamp(16px, 3.4vh, 40px);
+  --o-gap: clamp(14px, 3vh, 36px);
   --o-head: calc(2.24 * var(--o-title) + 4px); /* 2 lines × 1.08 + .sec-title padding-bottom .08em */
-  --o-h: clamp(300px, calc(var(--fold-inner) - var(--o-head) - var(--o-gap)), 590px);
+  --o-h: clamp(300px, calc(var(--fold-inner) - var(--o-head) - var(--o-gap)), 640px);
 }
-.outcomes__title { text-wrap: balance; }
+.outcomes__title { max-width: 70.5%; } /* Figma text box 913 / 1296: wraps after "clear," */
 .outcomes__inner { display: flex; flex-direction: column; gap: var(--o-gap); }
 
-/* Figma (1419 wide): featured card spans cols 1–2 (970 + 110 = 1080); the side column spans
-   cols 2–3 (110 + 339), so it overlaps the featured image by 110/1419 of the width, offset 40px
-   from the top. Columns are proportional so the overlap scales with the container. */
-.outcomes__grid { display: grid; grid-template-columns: minmax(0, 970fr) minmax(0, 110fr) minmax(0, 339fr); align-items: start; }
+/* Figma (1296 container): featured card 0–986.5; side cards 886–1296 (410 wide), so they overlap the card by 100.5px,
+   30px from its top. Columns are proportional so the overlap scales with the container. */
+.outcomes__grid { display: grid; grid-template-columns: minmax(0, 886fr) minmax(0, 100.5fr) minmax(0, 309.5fr); align-items: start; }
 
 .outcomes__feature {
-  grid-column: 1 / 3; grid-row: 1; position: relative; height: var(--o-h); padding: clamp(24px, 3.8vh, 44px);
-  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(10px, 2.3vh, 24px);
-  justify-content: center; border-radius: var(--radius-card); overflow: hidden; background: #05060c; color: #fff; line-height: 1.3;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), 0 30px 60px rgba(0, 0, 0, .35);
+  grid-column: 1 / 3; grid-row: 1; position: relative; height: var(--o-h);
+  padding: clamp(24px, 5vh, 56px) clamp(22px, 2.15vw, 34px) clamp(18px, 3.5vh, 40px);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+  border-radius: 22px; overflow: hidden; background: linear-gradient(270deg, #232323, #051d35); color: #fff; line-height: 1.3;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09), 0 30px 60px rgba(0, 0, 0, .35);
 }
-/* Glass-panels illustration fills the card (cover); a light left scrim keeps the stat readable. */
+/* Glass-panels illustration fills the card; a left scrim keeps the stat readable (Figma: 501px wide, .9 → .62 → 0). */
 .outcomes__photo { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
 .outcomes__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
-.outcomes__feature::after { content: ""; position: absolute; inset: 0; z-index: 0;
-  background: linear-gradient(90deg, rgba(5, 6, 12, .55) 0%, rgba(5, 6, 12, .15) 40%, transparent 70%); }
+.outcomes__feature::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 51%; z-index: 0;
+  background: linear-gradient(90deg, rgba(5, 7, 13, .9) 0%, rgba(5, 7, 13, .62) 33.6%, rgba(5, 7, 13, 0) 74.8%); }
 .outcomes__feature > :not(.outcomes__photo) { position: relative; z-index: 1; }
-/* Stat sits in the vertical middle of the card (Figma), the CTA pinned to the bottom-left. */
-.outcomes__stat { max-width: 400px; margin-top: auto; display: flex; flex-direction: column; gap: clamp(2px, .6vh, 6px); }
-.outcomes__stat-value { font-size: clamp(48px, 10vh, 96px); font-weight: 500; line-height: 1.05; padding-bottom: .04em; letter-spacing: -.03em; color: #fff; }
-.outcomes__stat-label { font-size: clamp(13px, 1.9vh, 16px); font-weight: 400; color: rgba(226, 232, 240, .6); }
-.outcomes__feature .cta { margin-top: auto; }
+.outcomes__stat { display: flex; flex-direction: column; gap: clamp(4px, 1.4vh, 14px); }
+.outcomes__stat-value { font-size: clamp(56px, 10.95vh, 116px); font-weight: 600; line-height: .76; letter-spacing: -.02em; color: #fff; padding-top: .06em; }
+.outcomes__stat-label { max-width: 11.5em; font-size: clamp(15px, 2.25vh, 22px); font-weight: 400; line-height: 1.25; color: #e2e8f0; }
 
-.outcomes__side { grid-column: 2 / 4; grid-row: 1; z-index: 2; margin-top: clamp(16px, 3.8vh, 40px); display: flex; flex-direction: column; gap: clamp(10px, 1.9vh, 20px); line-height: 1.3; }
-/* Shared .card-dark, plus a dark tint + blur so the cards read where they overlap the photo.
-   The box-shadow restates .card-dark's (it overrides base.css's old light-card outline rule for .outcomes__card). */
+.outcomes__side { grid-column: 2 / 4; grid-row: 1; z-index: 2; margin-top: clamp(16px, 3.8vh, 40px); display: flex; flex-direction: column; gap: clamp(10px, 1.95vh, 20px); line-height: 1.3; }
+/* Dark glass (Figma): rgba(20,26,40,.72) + 7px blur, 1px white/12% edge, deep drop shadow, inner top highlight. */
 .outcomes .outcomes__card.card-dark {
-  min-height: min(245px, calc((var(--o-h) - 3.8vh - 1.9vh) / 2)); padding: clamp(16px, 2.6vh, 28px);
-  background: rgba(20, 26, 40, .72); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
-  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(6px, 1.3vh, 14px); overflow: hidden;
+  height: min(245px, calc((var(--o-h) - 2 * 3.8vh - 1.95vh) / 2)); padding: clamp(14px, 2.3vh, 24px) clamp(16px, 1.45vw, 24px) clamp(14px, 2.6vh, 26px);
+  background: rgba(20, 26, 40, .72); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+  border: 1px solid rgba(255, 255, 255, .12); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 24px 48px rgba(0, 0, 0, .4);
+  display: flex; flex-direction: column; align-items: flex-start; gap: clamp(6px, 1.5vh, 12px); overflow: hidden;
   transition: transform .2s ease, border-color .2s ease;
 }
 .outcomes .outcomes__card.card-dark:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .4); }
-.outcomes__card-kicker { font-size: clamp(12px, 1.35vh, 14px); font-weight: 600; letter-spacing: .04em; color: #7fb6ff; }
-.outcomes__card-title { font-size: clamp(16px, 2vh, 21px); font-weight: 600; color: #fff; }
-.outcomes__card-text { font-size: clamp(13px, 1.55vh, 16px); font-weight: 400; color: var(--on-dark-muted); }
+.outcomes__card-title { font-size: clamp(16px, 2.25vh, 21px); font-weight: 600; line-height: 1.16; color: #fff; }
+.outcomes__card-text { font-size: clamp(13px, 1.75vh, 16px); font-weight: 400; line-height: 1.2; color: var(--on-dark-muted); }
 .outcomes__card .cta { margin-top: auto; }
-.outcomes .cta--soft .cta__in { height: clamp(32px, 4.2vh, 38px); }
+/* "Soft dark" CTA: 13px label, 24px icon tile, 4px inset. */
+.outcomes .cta--soft .cta__in { height: clamp(30px, 4vh, 36px); font-size: 13px; padding: 0 4px 0 14px; }
+.outcomes .cta--soft .cta__ico { border-radius: 6px; }
+.outcomes .cta--soft .cta__ico svg { width: 14px; height: 14px; }
 </style>
 
-<section class="outcomes fold is-dark" id="case-studies" data-figma="9294:24">
+<section class="outcomes fold is-dark" id="case-studies" data-figma="9471:2801">
   <div class="outcomes__inner container">
     <div class="sec-head">
       <h2 class="sec-title outcomes__title">From fragmented cash positions to a clear, connected forecast.</h2>
@@ -74,13 +75,11 @@
 
       <div class="outcomes__side">
         <article class="outcomes__card card-dark">
-          <p class="outcomes__card-kicker">CLOUD MODERNISATION</p>
           <h3 class="outcomes__card-title">Building a resilient foundation for mission-critical operations.</h3>
           <p class="outcomes__card-text">A secure cloud architecture designed for agility, continuity, and scale.</p>
           <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read cloud case study</span></a>
         </article>
         <article class="outcomes__card card-dark">
-          <p class="outcomes__card-kicker">EDUCATION TECHNOLOGY</p>
           <h3 class="outcomes__card-title">Connecting the entire learning journey through Arivoo.</h3>
           <p class="outcomes__card-text">One digital ecosystem for institutions and seamless student experiences.</p>
           <a class="cta cta--soft" href="#solutions"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit Arivoo</span></a>

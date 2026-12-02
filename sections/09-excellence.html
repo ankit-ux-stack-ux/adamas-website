@@ -1,13 +1,14 @@
-<!-- Fold 10 · Technology excellence · Figma 9396:26 (modelled on Microsoft Copilot "How it works")
-     Light fold on white: shared .sec-head/.sec-title heading; left = accordion of the four strengths (one open at a
-     time, 3px blue bar on the open item); right = large light panel (var(--panel-light), --panel-radius). The panel
-     shows the open item's 3D icon (white background multiplied onto the panel), crossfading when the item changes. -->
+<!-- Fold 09 · Technology excellence · Figma 9471:2883 (v2 prototype 1440; earlier 9396:26)
+     Light fold on white: shared .sec-head/.sec-title heading (Figma 43.2px at 800 tall = the .sec-title clamp), gap 44;
+     left = accordion of the four strengths (560 wide, one open at a time, 3px blue bar on the open item, closed rows
+     80 tall, title 22px, body 17/27); right = visual panel (Figma 664×520, radius 24) showing the designer's single
+     isometric illustration (assets/fig-excellence-panel.jpg) for every item — Figma has no per-item visuals. -->
 <style>
-/* --x-title mirrors the .sec-title size in base.css; used only to size the visual panel. */
+/* --x-title mirrors the .sec-title size in base.css; used only to size the visual panel (max 520 = Figma). */
 .excel {
   --x-title: clamp(32px, 5.4vh, 60px);
-  --x-gap: clamp(20px, 5.5vh, 48px);
-  --x-panel: min(65vh, var(--fold-inner) - 1.2 * var(--x-title) - var(--x-gap));
+  --x-gap: clamp(20px, 5.5vh, 44px);
+  --x-panel: min(65vh, 520px, var(--fold-inner) - 1.2 * var(--x-title) - var(--x-gap));
 }
 .excel__row { margin-top: var(--x-gap); display: grid; grid-template-columns: minmax(0, 560fr) minmax(0, 664fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
 
@@ -38,25 +39,14 @@
 .excel__item.is-open .excel__body { opacity: 1; transition-delay: .1s; }
 
 /* Visual panel (Figma 664×520): the shared light surface */
-.excel__stage { position: relative; height: var(--x-panel); border-radius: var(--panel-radius); background: var(--panel-light); overflow: hidden; }
-.excel__vis {
-  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 2vh, 20px);
-  opacity: 0; transform: scale(.96); transition: opacity .45s ease, transform .6s cubic-bezier(.22, 1, .36, 1); pointer-events: none;
-}
-.excel__vis.is-active { opacity: 1; transform: none; }
-.excel__vis > img { width: auto; height: 68%; max-width: 80%; object-fit: contain; mix-blend-mode: multiply;
-  /* the icons' white backdrop is not pure white at the edges: feather it so no square shows on the panel */
-  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); }
-.excel__vis--quality > img { height: 56%; }
-/* ISO / CMMI strip: crop from the shared atlas (same crop as before); base.css multiplies its white away. */
-.excel__media--certs { position: relative; overflow: hidden; width: clamp(170px, 25.5vh, 266px); aspect-ratio: 266 / 68; }
-.excel__media--certs img { position: absolute; max-width: none; }
+.excel__stage { position: relative; height: var(--x-panel); border-radius: 24px; background: #eaf2ff; overflow: hidden; }
+.excel__stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @media (prefers-reduced-motion: reduce) {
-  .excel__panel, .excel__vis, .excel__chev, .excel__item::before, .excel__body, .excel__btn { transition: none; }
+  .excel__panel, .excel__chev, .excel__item::before, .excel__body, .excel__btn { transition: none; }
 }
 </style>
 
-<section class="excel fold" id="excellence" data-figma="9294:29">
+<section class="excel fold" id="excellence" data-figma="9471:2883">
   <div class="container">
     <div class="sec-head"><h2 class="sec-title">Develop innovations that propel your business</h2></div>
     <div class="excel__row">
@@ -80,13 +70,7 @@
       </div>
 
       <div class="excel__stage">
-        <div class="excel__vis is-active" data-vis="1"><img src="assets/ai-icon-customised.jpg" alt="Customised solutions illustration"></div>
-        <div class="excel__vis" data-vis="2" aria-hidden="true"><img src="assets/ai-icon-expertise.jpg" alt="Proven expertise illustration"></div>
-        <div class="excel__vis excel__vis--quality" data-vis="3" aria-hidden="true">
-          <img src="assets/ai-icon-quality.jpg" alt="Certified quality illustration">
-          <div class="excel__media--certs"><img src="assets/figma-atlas.png" alt="ISO 9001, ISO 27001 and CMMI Level 3 certification marks" style="height:21402.94%;left:-310.15%;top:-16654.41%;width:589.1%"></div>
-        </div>
-        <div class="excel__vis" data-vis="4" aria-hidden="true"><img src="assets/ai-icon-services.jpg" alt="Comprehensive services illustration"></div>
+        <img src="assets/fig-excellence-panel.jpg" alt="Isometric illustration of a glass platform with a gear, settings sliders, app grid and code tiles">
       </div>
     </div>
   </div>
@@ -96,18 +80,12 @@
   var acc = document.querySelector('[data-excel-acc]');
   if (!acc) return;
   var btns = acc.querySelectorAll('.excel__btn');
-  var vis = document.querySelectorAll('.excel__stage .excel__vis');
   function open(btn) {
     btns.forEach(function (b) {
       var on = b === btn, item = b.closest('.excel__item'), pan = document.getElementById(b.getAttribute('aria-controls'));
       b.setAttribute('aria-expanded', on ? 'true' : 'false');
       item.classList.toggle('is-open', on);
       if (on) pan.removeAttribute('inert'); else pan.setAttribute('inert', '');
-    });
-    vis.forEach(function (v) {
-      var on = v.getAttribute('data-vis') === btn.getAttribute('data-vis');
-      v.classList.toggle('is-active', on);
-      if (on) v.removeAttribute('aria-hidden'); else v.setAttribute('aria-hidden', 'true');
     });
   }
   btns.forEach(function (b, i) {
