@@ -13,6 +13,7 @@
      shown on all four tabs until per-service art exists) and sits 16.5px in from the right container edge; the panel CTA is
      now the light hero-style "Explore More" button (30% white ring, #f0f0f0 -> #9cc4ff pill, blue label), ~56px above
      the visual's bottom edge.
+     Dec 5 (later): SAP & Enterprise tab removed (review) — 3 tabs: Cloud, Digital Transformation, Data & AI.
      Sync 2026-12-05 (Figma component "Services section" 9622:397, variants Tab=Cloud/Digital/Data & AI/SAP): each tab now
      has its own art — Cloud fig-services-cloud.png, Digital fig-services-digital.png (9557:4390), Data & AI
      fig-services-data.png (9557:4395), SAP fig-services-sap.png (9557:4393). The visual is now ONE shared panel beside the
@@ -31,7 +32,7 @@
 
 .svc__frame { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: clamp(12px, 2.6vh, 22px); }
 
-.svc__tabs { flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 29px); }
+.svc__tabs { flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 29px); } /* Dec 5: SAP tab removed → 3 tabs */
 .svc__tab { position: relative; text-align: left; border: 0; background: transparent; padding: 0 0 clamp(10px, 1.8vh, 16px);
   display: flex; flex-direction: column; gap: clamp(3px, .7vh, 6px); color: #fff; }
 .svc__glyph { flex: none; align-self: flex-start; width: clamp(30px, 4.25vh, 40px); height: clamp(30px, 4.25vh, 40px); border-radius: 9px; display: grid; place-items: center; margin-bottom: clamp(4px, 1.1vh, 10px);
@@ -129,12 +130,6 @@
           <span class="svc__tab-sub">Turn trusted data into decisions</span>
           <span class="svc__bar"><i></i></span>
         </button>
-        <button class="svc__tab" type="button" role="tab" id="svc-tab-sap" aria-controls="svc-panel-sap" aria-selected="false" tabindex="-1">
-          <span class="svc__glyph" aria-hidden="true"><svg><use href="#i-grid"/></svg></span>
-          <span class="svc__tab-name">SAP &amp; Enterprise</span>
-          <span class="svc__tab-sub">Run SAP with confidence</span>
-          <span class="svc__bar"><i></i></span>
-        </button>
       </div>
 
       <div class="svc__body">
@@ -188,29 +183,11 @@
           <a class="btn-p btn-p--dark" href="#services"><span class="btn-p__in">Explore More<span class="btn-p__ico"><svg><use href="#pix"/></svg></span></span></a>
         </div>
       </div>
-
-      <!-- SAP -->
-      <div class="svc__panel" id="svc-panel-sap" role="tabpanel" aria-labelledby="svc-tab-sap" hidden>
-        <div class="svc__copy">
-          <div class="svc__text">
-            <h3 class="svc__h">SAP that powers finance, treasury and operations</h3>
-            <p class="svc__p">Implementation, migration to S/4HANA and managed support for SAP landscapes, with deep expertise in finance and treasury.</p>
-          </div>
-          <ul class="svc__features">
-            <li><svg><use href="#i-grid"/></svg>S/4HANA migration</li>
-            <li><svg><use href="#i-coins"/></svg>SAP Treasury &amp; Finance</li>
-            <li><svg><use href="#i-cloud"/></svg>SAP on AWS</li>
-            <li><svg><use href="#i-headset"/></svg>Application managed services</li>
-          </ul>
-          <a class="btn-p btn-p--dark" href="#services"><span class="btn-p__in">Explore More<span class="btn-p__ico"><svg><use href="#pix"/></svg></span></span></a>
-        </div>
-      </div>
       <!-- One shared visual panel for all four tabs; the image for the active tab crossfades in (Figma per-tab art). -->
       <div class="svc__visual" aria-hidden="true">
         <img class="is-on" data-for="svc-panel-cloud" src="assets/fig-services-cloud.png" alt="">
         <img data-for="svc-panel-digital" src="assets/fig-services-digital.png" alt="" loading="lazy">
         <img data-for="svc-panel-data" src="assets/fig-services-data.png" alt="" loading="lazy">
-        <img data-for="svc-panel-sap" src="assets/fig-services-sap.png" alt="" loading="lazy">
       </div>
       </div>
     </div>
