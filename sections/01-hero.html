@@ -40,6 +40,15 @@
   transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .35s ease;
 }
 .nav.is-hidden { transform: translateY(calc(-100% - 24px)); opacity: 0; }
+/* Lifted state (review: "the nav is not standing out on the lighter folds" → option A). Over a light section the bar
+   gets whiter glass, a 1px line, a deeper blue-tinted shadow and a slightly shorter height, so it reads as floating
+   above the page. Over the hero, Services, Case studies and the footer it stays as is. Toggled by .nav--lifted. */
+.nav { transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .35s ease, height .3s ease, background-color .3s ease, box-shadow .3s ease, border-color .3s ease;
+  border: 1px solid transparent; }
+.nav.nav--lifted { height: clamp(50px, 7.5vh, 60px); background: rgba(255, 255, 255, .94); border-color: #e6ecf4;
+  box-shadow: 0 12px 32px -8px rgba(16, 40, 90, .22), 0 2px 6px rgba(16, 40, 90, .06); }
+.nav.nav--lifted .nav__cta { background: rgba(18, 102, 223, .18); }
+.nav.nav--lifted .nav__cta span { box-shadow: 0 1px 2px rgba(16, 40, 90, .12), inset 0 0 0 1px rgba(18, 102, 223, .12); }
 .nav__logo { flex: none; }
 .nav__logo img { height: clamp(30px, 4.6vh, 38px); width: auto; }
 .nav__links { flex: 1; display: flex; align-items: center; justify-content: center; gap: 2px; }
@@ -219,11 +228,22 @@
   if (!nav) return;
   let last = scrollY;
   const atBottom = y => y + innerHeight >= document.documentElement.scrollHeight - 8;
+  // Lifted state: is the section under the nav light? (hero, .is-dark sections and the footer count as dark)
+  const lift = () => {
+    const y = nav.getBoundingClientRect().top + nav.offsetHeight / 2;
+    let under = null;
+    for (const el of document.querySelectorAll('.hero, section, footer')) { const b = el.getBoundingClientRect(); if (b.top <= y && b.bottom > y) under = el; }
+    const dark = !under || under.matches('.hero, .is-dark, footer');
+    nav.classList.toggle('nav--lifted', !dark);
+  };
   addEventListener('scroll', () => {
     const y = scrollY;
     if (y <= 160 || atBottom(y) || y < last - 2) nav.classList.remove('is-hidden');
     else if (y > last + 2) nav.classList.add('is-hidden');
     last = y;
+    lift();
   }, { passive: true });
+  addEventListener('resize', lift);
+  lift();
 })();
 </script>
