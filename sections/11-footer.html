@@ -5,33 +5,37 @@
      Text colours from Figma: headings white, contacts rgba(226,232,240,.66), links .75, legal .55; column heads are
      .45 in Figma, raised to .52 here so they reach 4.5:1 on the dark ground.
      Figma sync 2 Dec: legal row spacing from Figma — policy links 15 apart, social items 9 apart, and the social
-     group ends 18 short of the rule's right end (Figma "India ⌄" right edge 1295.5 of 1314). -->
+     group ends 18 short of the rule's right end (Figma "India ⌄" right edge 1295.5 of 1314).
+     Figma sync 4 Dec: logo no longer sits on a white plate — the transparent logo (269×63) is placed straight on the
+     dark ground; footer is taller (535 at 1440): logo/column tops 133 down, column heads 5 below the logo top,
+     looser vertical rhythm (head→first link 41, link pitch 39.5, region→contact 29.4, contact→next region 35),
+     rule 48 below the content, 35.5 bottom pad. Font sizes and colours unchanged. -->
 <style>
 /* footer#footer beats base.css "footer.footer { background: transparent }". */
 footer.footer#footer {
   position: relative; isolation: isolate; color: rgba(226, 232, 240, .66);
-  padding: 64px 0 28px; border-radius: 28.8px 28.8px 0 0;
+  padding: 133px 0 35.5px; border-radius: 28.8px 28.8px 0 0;
   background:
     radial-gradient(792px 193px at 85% 0, rgba(18, 102, 223, .2), rgba(9, 51, 112, .1) 35%, rgba(0, 0, 0, 0) 70%),
     radial-gradient(648px 171px at 0 100%, rgba(18, 102, 223, .1), rgba(0, 0, 0, 0) 70%),
     linear-gradient(180deg, #05070d 31%, #0a2047 100%);
 }
-.footer__inner { display: flex; flex-direction: column; gap: 43px; }
+.footer__inner { display: flex; flex-direction: column; gap: 48px; }
 /* Figma column x: 60 / 509 / 737 / 966 / 1195, right edge 1374 */
 .footer__top { display: grid; grid-template-columns: minmax(0, 449fr) repeat(3, minmax(0, 229fr)) minmax(0, 179fr); gap: 0; align-items: start; }
 .footer__company { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
-.footer__brand { display: inline-flex; align-self: flex-start; padding: 10px 17px 10px 14px; margin-bottom: 23px;
-  background: #fff; border-radius: 12px 12px 0 0; filter: drop-shadow(0 8px 12px rgba(0, 0, 0, .3)); }
-.footer__brand img { width: 190px; height: auto; }
+/* Figma: logo 269×63 straight on the dark ground; "India" top 100.7 below the logo top. */
+.footer__brand { display: inline-flex; align-self: flex-start; margin-bottom: 37.7px; }
+.footer__brand img { width: auto; height: 63px; }
 .footer__region { font-size: 15px; line-height: 21px; font-weight: 600; color: #fff; }
-.footer__contact { margin-top: 6px; font-size: 13px; line-height: 18.2px; color: rgba(226, 232, 240, .66); }
-.footer__contact + .footer__region { margin-top: 14px; }
+.footer__contact { margin-top: 8.4px; font-size: 13px; line-height: 18.2px; color: rgba(226, 232, 240, .66); }
+.footer__contact + .footer__region { margin-top: 16.7px; }
 .footer a { transition: color .15s ease; }
 .footer__contact a:hover, .footer__col a:hover, .footer__legal a:hover, .footer__legal button:hover { color: #fff; }
 
-.footer__col { min-width: 0; display: flex; flex-direction: column; gap: 21px; }
+.footer__col { min-width: 0; padding-top: 5.4px; display: flex; flex-direction: column; gap: 24.6px; }
 .footer__head { font-size: 12px; line-height: 16.8px; font-weight: 600; letter-spacing: .08em; color: rgba(226, 232, 240, .52); }
-.footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.footer__col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 17.1px; }
 .footer__col a { font-size: 14px; line-height: 22.4px; color: rgba(226, 232, 240, .75); }
 
 .footer__legal { display: flex; align-items: center; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .09);

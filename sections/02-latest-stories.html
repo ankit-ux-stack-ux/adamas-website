@@ -6,7 +6,9 @@
      The grid is ~57vh tall (Figma 454px at 800) and shrinks if the fold is short; the featured photo absorbs the spare height.
      Featured story meta is the date only, in grey (Figma). Images: fig-stories-feature.jpg and fig-stories-ai.jpg from Figma.
      Article pages do not exist yet, so the cards link to "#".
-     Sync 2026-12-02: featured headline now breaks "…transformation with / AI-driven solutions" (wider measure, 22.5em). -->
+     Sync 2026-12-02: featured headline now breaks "…transformation with / AI-driven solutions" (wider measure, 22.5em).
+     Sync 2026-12-04: featured copy column is 653px wide in Figma (25.5px left, 15.5px right), so the summary now breaks
+     after "modernise" — the copy's right padding was cut to ~8px. Otherwise unchanged. -->
 <style>
 .stories__inner { height: var(--fold-inner); display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 2.6vh, 24px); }
 .stories__head .sec-title { max-width: 15.5em; }
@@ -29,7 +31,7 @@
 .story--feature { flex-direction: column; padding: clamp(6px, 1vh, 10px); }
 .story--feature .story__media { flex: 1 1 0; min-height: 60px; }
 .story__crop { position: absolute; inset: 0; }
-.story--feature .story__copy { flex: none; padding: clamp(10px, 2vh, 22px) clamp(10px, 1.2vw, 18px) clamp(6px, 1.2vh, 12px); display: flex; flex-direction: column; align-items: flex-start; gap: clamp(5px, 1.1vh, 12px); }
+.story--feature .story__copy { flex: none; padding: clamp(10px, 2vh, 22px) clamp(4px, .52vw, 8px) clamp(6px, 1.2vh, 12px) clamp(10px, 1.2vw, 18px); display: flex; flex-direction: column; align-items: flex-start; gap: clamp(5px, 1.1vh, 12px); }
 .story--feature .story__meta { font-size: clamp(12px, 1.5vh, 15px); font-weight: 500; color: var(--ink-muted); }
 .story--feature .story__headline { max-width: 22.5em; /* Figma breaks after "with" */ font-size: clamp(19px, 2.7vh, 28px); }
 .story__summary { font-size: clamp(13px, 1.63vh, 17px); line-height: 1.4; color: var(--ink-muted); }

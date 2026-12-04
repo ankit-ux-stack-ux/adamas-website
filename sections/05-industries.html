@@ -9,7 +9,10 @@
      Re-synced Dec 2026 (2nd pass): sub-heading colour #5b6678 / line-height 1.45; panel padding is asymmetric as in Figma
      (37.5 left, 26 right) and the cards' right padding is tighter so the card copy keeps Figma's line breaks
      ("…systems that enable / better healthcare outcomes.", "…banking, lending / and insurance.") inside our narrower
-     1296 container (Figma lays this fold out at 1352). -->
+     1296 container (Figma lays this fold out at 1352).
+     Re-synced Dec 4 2026 (3rd pass): Figma replaced the Healthcare illustration (heptagon + heart icon) with a notebook +
+     heartbeat-line drawing on an off-white square, rings drawn over it, sitting at the card's lower-left (x 38.5 of 532.5)
+     — assets/fig-industries-healthcare.png. The other industries keep the ring + heptagon + icon art. -->
 <style>
 .industries { --ind-line: #e8edf4; }
 .ind {
@@ -63,8 +66,12 @@
 .ind__card:hover .ind__go { color: var(--c-blue); box-shadow: inset 0 0 0 1px var(--c-blue), 0 8px 20px rgba(18, 99, 220, .18); transform: translateX(3px); }
 .ind__go svg { width: 18px; height: 18px; }
 .ind__card--peek .ind__go { right: clamp(12px, 1.1vw, 20px); bottom: clamp(22px, 5vh, 50px); }
-/* Illustration: centred horizontally (a little left of centre, as in Figma), in the space below the text. */
+/* Illustration: centred horizontally (a little left of centre), in the space below the text (non-healthcare industries). */
 .ind__art { position: absolute; left: 44%; bottom: 13.5%; translate: -50% 0; height: 48%; max-height: 300px; aspect-ratio: 244 / 229; pointer-events: none; }
+/* Healthcare (Figma, Dec 4): a 244×244 frame at x 38.5 / y 172.5 of the 532.5×478.5 card — notebook + heartbeat line
+   illustration on an off-white square with the dotted/solid rings over it (exported as one image). */
+.ind__art-img { position: absolute; left: 7.23%; bottom: 13%; height: 51%; max-height: 320px; aspect-ratio: 1; width: auto; pointer-events: none; }
+.ind__card--main:not(.is-healthcare) .ind__art-img, .ind__card--main.is-healthcare .ind__art { display: none; }
 .ind__art .icon { color: var(--c-blue); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 
 .ind__swap { animation: ind-in .45s cubic-bezier(.22, 1, .36, 1) both; }
@@ -119,7 +126,7 @@
         <p class="sec-sub">We deliver smart technology solutions that help businesses improve efficiency, simplify operations, and grow faster.</p>
       </div>
       <div class="ind__cards" aria-live="polite">
-        <a class="ind__card card ind__card--main" href="#industries">
+        <a class="ind__card card ind__card--main is-healthcare" href="#industries">
           <h3 class="ind__card-title" data-f="title">Healthcare</h3>
           <svg class="ind__art" viewBox="0 0 244 229" aria-hidden="true">
             <g fill="none" stroke="#1263dc" stroke-width="1">
@@ -132,6 +139,7 @@
             <circle cx="44.2" cy="144.9" r="3.5" fill="#fff" stroke="#1263dc" stroke-opacity=".35"/>
             <use class="icon" href="#ind-healthcare" data-f="icon" x="102" y="95" width="39" height="39"/>
           </svg>
+          <img class="ind__art-img" src="assets/fig-industries-healthcare.png" alt="" aria-hidden="true">
           <p class="ind__card-text" data-f="text">Patient-centred platforms and connected systems that enable better healthcare outcomes.</p>
           <span class="ind__go" aria-hidden="true"><svg><use href="#ind-go"/></svg></span>
         </a>
@@ -173,6 +181,7 @@
     card.querySelector('[data-f="text"]').textContent = d[2];
     const icon = card.querySelector('[data-f="icon"]');
     if (icon) icon.setAttribute('href', '#ind-' + d[1]);
+    card.classList.toggle('is-healthcare', d[1] === 'healthcare'); // Figma's notebook illustration (healthcare only)
     card.setAttribute('aria-label', 'Explore ' + d[0]);
     card.classList.remove('ind__swap'); void card.offsetWidth; card.classList.add('ind__swap');
   };

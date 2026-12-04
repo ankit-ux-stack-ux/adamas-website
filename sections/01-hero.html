@@ -1,18 +1,21 @@
 <!-- Fold 01 · Hero and navigation · Figma 9514:3934 "01 · Hero" (v2 prototype, 1440 frame — Figma is the source of truth)
-     - Dark hero: a near-black rounded panel (inset 4px, radius 12px) replaces base.css's light gradient panel; white H1,
-       light-grey lede (rgba(226,232,240,.8)). "Book a consultation" is the primary .cta (arrow); "Explore services" a
-       translucent dark ghost button (8% white, no icon).
-     - Nav (review Dec 2026, modelled on hcltech.com): fixed light frosted-glass bar — 75% light grey, 50px blur,
+     - Blue hero: the rounded panel (inset 4px, radius 12px) is filled with the Figma "blue gradient background with dynamic
+       light rays" photo (assets/fig-hero-rays.jpg) under a 12% navy wash; centred white bold H1 (two lines, break after
+       "with"), near-white lede. "Book a consultation" is a light CTA (30% white ring, #f0f0f0 -> #9cc4ff pill, blue label,
+       white arrow chip); "Explore services" a translucent ghost button (8% white, no icon).
+     - Nav (review Dec 2026, modelled on hcltech.com): fixed light frosted-glass bar — 88% light grey, heavy blur,
        8px corners, faint inner rim + soft shadow; dark navy 15px links with small chevrons and a pale hover chip;
-       right: 38px icon buttons for search, region (globe + "IN") and a white contact button ("Talk to an expert").
+       right: region button (globe + "IN") and a white "Talk to an expert" text button (Figma 9557:4376).
        Reads on dark and light folds alike. Hides while scrolling down, returns on scroll up.
-     - Three feature cards (Figma "Group 7"): frosted glass (8% white + sheen, blur, gradient edge, radius 18), each with
-       a rounded square image on the left and title + short description on the right.
+     - Three feature cards (Figma "Frame 68"): frosted glass (8% white + sheen, blur, flat 1px 50%-white edge, radius 18),
+       130px tall at 928 (14vh), each with a 146×116 rounded image on the left and title + short description on the right.
      - Page-load motion: copy rises, the feature cards slide in one by one.
-     Sync 2026-12-02 (Figma frame is now 1440×895; sizes map to vh at 895): lede 16px (1.79vh); buttons 50px tall
-     outer (primary inner 4.94vh, ghost 5.59vh); feature cards now have a flat 1px 50%-white border, a fixed 243px text
-     column (so "Join us at the House of / Lords" wraps), card 1 title bold, card 3 title 15.2px, titles 18px / desc 14px;
-     card 1 art is stretched to fill its square as in Figma (not cover-cropped). -->
+     Sync 2026-12-02: lede 16px; buttons 50px tall outer; cards' fixed 243px text column, card 1 title bold, card 3 title
+     15.2px, titles 18px / desc 14px; card 1 art stretched to fill its frame as in Figma.
+     Sync 2026-12-04 (Figma frame now 1440×928): blue light-rays background replaces the black panel; H1 bold 61.2px
+     (6.6vh), wider measure; lede #e2e8f0 -> near-white #f1f5f9 for contrast; light primary CTA; nav search button removed
+     and the contact icon replaced by the "Talk to an expert" text button; cards 130px with 146×116 images; card 2 title
+     shortened to "Arivoo runs universities, schools". -->
 
 <!-- Shared icon sprite (used by every fold): simple arrow (review: replaced the pixel-arrow pattern) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -50,9 +53,12 @@
 .nav__icon:hover, .nav__icon:focus-visible { background: rgba(20, 20, 42, .06); }
 .nav__icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .nav__icon .nav__chev { width: 9px; height: 9px; }
-.nav__icon--search svg { color: var(--blue); }
-.nav__icon--contact { width: 38px; padding: 0; background: rgba(253, 253, 253, .98); box-shadow: 0 1px 2px rgba(20, 20, 42, .08), inset 0 0 0 1px rgba(20, 20, 42, .06); }
-.nav__icon--contact:hover { background: #fff; box-shadow: 0 2px 8px rgba(20, 20, 42, .12), inset 0 0 0 1px rgba(18, 102, 223, .35); }
+/* Figma "CTA / Talk to an expert" (9557:4376): 25% white ring (2.5px, r11) around a white r9 pill, blue 13px semibold label. */
+.nav__cta { flex: none; display: inline-flex; padding: 2.5px; border-radius: 11px; background: rgba(255, 255, 255, .25); transition: background .2s ease; }
+.nav__cta span { display: inline-flex; align-items: center; height: 37px; padding: 0 18px; border-radius: 9px; background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08); color: #1263dc; font-size: 13px; font-weight: 600; white-space: nowrap; transition: box-shadow .2s ease; }
+.nav__cta:hover { background: rgba(18, 102, 223, .18); }
+.nav__cta:hover span { box-shadow: 0 2px 8px rgba(18, 102, 223, .18); }
 
 /* Feature-card 1px edge, drawn as a masked ring so the translucent fill stays clean. */
 .feature-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
@@ -63,20 +69,25 @@
 .hero {
   position: relative; isolation: isolate; height: 100vh; height: 100svh; color: #fff;
   display: flex; flex-direction: column;
-  padding: calc(clamp(22px, 5.6vh, 47px) + clamp(56px, 8.9vh, 80px) + clamp(12px, 3vh, 40px)) 0 clamp(26px, 5.6vh, 51px);
+  padding: calc(clamp(22px, 5.6vh, 47px) + clamp(56px, 8.9vh, 80px) + clamp(12px, 3vh, 40px)) 0 clamp(28px, 6.8vh, 72px);
 }
-/* Figma hero::before: near-black panel inset 4px, radius 12 (overrides base.css's light gradient panel). */
+/* Figma hero::before: panel inset 4px, radius 12, filled by the blue light-rays photo (9514:4012: 120% of the panel
+   width, bottom-aligned, nudged 22px right). A 12% navy wash keeps the light lede at >= 4.5:1. */
 .hero::before { inset: 4px; border-radius: 12px; box-shadow: none;
-  background:
-    #000; }
+  background: linear-gradient(rgba(6, 28, 74, .12), rgba(6, 28, 74, .12)), url(assets/fig-hero-rays.jpg) 42.4% 100% / 120% auto no-repeat, #0b5fc4; }
 .hero__grid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
 .hero__copy { max-width: 940px; display: flex; flex-direction: column; align-items: center; }
-.hero__title { color: #fff; font-size: clamp(38px, 6.8vh, 72px); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; max-width: 15.3em; }
-.hero__lede { max-width: 43.25em; margin-top: clamp(16px, 5vh, 48px); font-size: clamp(14px, 1.79vh, 18px); line-height: 1.55; color: rgba(226, 232, 240, .8); }
-.hero__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: clamp(18px, 5.6vh, 52px); }
+.hero__copy { max-width: 1080px; }
+.hero__title { color: #fff; font-size: clamp(38px, 6.6vh, 72px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; max-width: 17.6em; }
+.hero__lede { max-width: 43.25em; margin-top: clamp(14px, 3.6vh, 36px); font-size: clamp(14px, 1.72vh, 18px); font-weight: 500; line-height: 1.55; color: #f1f5f9; }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: clamp(18px, 5.3vh, 52px); }
 .hero .cta { border-radius: 12.8px; padding: 2.9px; }
 .hero .cta__in { height: clamp(36px, 4.94vh, 44px); font-size: clamp(13px, 1.7vh, 15px); border-radius: 10.5px; gap: 11.6px; }
 .hero__actions .cta__ico { border-radius: 8px; }
+/* Figma "CTA / Book a consultation" (9579:4675): 30% white ring, inner light pill (#f0f0f0 -> #9cc4ff from 50%), blue label. */
+.hero .cta { background: rgba(255, 255, 255, .3); }
+.hero .cta__in { background: linear-gradient(180deg, #f0f0f0 50%, #9cc4ff); color: var(--blue); box-shadow: inset 0 1.16px 0 rgba(255, 255, 255, .25); }
+.hero .cta:hover { background: rgba(255, 255, 255, .45); }
 /* Secondary: Figma "hero__ghost" — 8% white, no ring, no icon. */
 .hero__ghost { display: inline-flex; align-items: center; height: clamp(40px, 5.59vh, 50px); padding: 0 clamp(18px, 1.7vw, 24px); border-radius: 10.5px;
   background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .82); font-size: clamp(13px, 1.7vh, 15px); font-weight: 500; white-space: nowrap; transition: background .2s ease, color .2s ease; }
@@ -84,7 +95,7 @@
 
 /* Bottom rail: three frosted-glass feature cards (Figma "Group 7") */
 .hero__rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 21px); margin-top: clamp(14px, 3vh, 36px); }
-.feature-card { --card-h: clamp(112px, 17.7vh, 180px); --pad: clamp(5px, .75vh, 7px);
+.feature-card { --card-h: clamp(104px, 14vh, 150px); --pad: clamp(5px, .75vh, 7px);
   position: relative; height: var(--card-h); padding: var(--pad); border-radius: 18px; color: #fff;
   display: flex; align-items: center; gap: clamp(12px, 1.79vh, 16px); overflow: hidden;
   --edge: linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .5)); /* Figma: flat 1px 50% white border */
@@ -93,11 +104,11 @@
   box-shadow: 0 16px 36px -10px rgba(5, 15, 41, .3), inset 0 1px 0 rgba(255, 255, 255, .2);
   transition: transform .25s ease, box-shadow .25s ease; }
 .feature-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -10px rgba(18, 102, 223, .35), inset 0 1px 0 rgba(255, 255, 255, .2); }
-.feature-card__media { position: relative; flex: none; height: 100%; aspect-ratio: 1; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.feature-card__media { position: relative; flex: none; height: 100%; aspect-ratio: 146 / 116; border-radius: 12px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
 .feature-card__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
 .feature-card__media::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
 .feature-card:hover .feature-card__media img { transform: scale(1.05); }
-.feature-card__text { min-width: 0; flex: 0 1 calc(var(--card-h) * 243 / 160); display: flex; flex-direction: column; gap: clamp(4px, .67vh, 6px); }
+.feature-card__text { min-width: 0; flex: 0 1 calc(var(--card-h) * 243 / 130); display: flex; flex-direction: column; gap: clamp(4px, .67vh, 6px); }
 .feature-card__title { font-size: clamp(14px, 2.01vh, 18px); font-weight: 600; line-height: 1.06; color: #fff; }
 .feature-card__desc { font-size: clamp(12px, 1.56vh, 14px); line-height: 1.21; color: rgba(226, 232, 240, .8); }
 /* Per-card differences in Figma: card 1 title bold, normal leading, 8px gap; card 3 title smaller (15.2px). */
@@ -131,16 +142,15 @@
     <button class="nav__item" type="button" aria-haspopup="true" aria-expanded="false">Insights<svg class="nav__chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <div class="nav__end">
-    <button class="nav__icon nav__icon--search" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/><path d="M10.5 7.2v1.6M10.5 12.2v1.6M7.2 10.5h1.6M12.2 10.5h1.6"/></svg></button>
     <button class="nav__icon" type="button" aria-label="Region: India"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>IN<svg class="nav__chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <a class="nav__icon nav__icon--contact" href="#contact" aria-label="Talk to an expert" title="Talk to an expert"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H9l-4 3.5V16h0.5A1.5 1.5 0 0 1 4 14.5Z"/><path d="M8 9h8M8 12h5"/></svg></a>
+    <a class="nav__cta" href="#contact"><span>Talk to an expert</span></a>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="hero__grid container">
     <div class="hero__copy">
-      <h1 class="hero__title">Powering enterprise excellence with cloud, SAP &amp; AI</h1>
+      <h1 class="hero__title">Powering enterprise excellence with<br> cloud, SAP &amp; AI</h1>
       <p class="hero__lede">Accelerating digital sovereignty, automated e-invoicing compliance, and mission-critical cloud modernisation for governments and top enterprises across India.</p>
       <div class="hero__actions">
         <a class="cta cta--end" href="#contact"><span class="cta__in">Book a consultation<span class="cta__ico"><svg><use href="#pix"/></svg></span></span></a>
@@ -160,7 +170,7 @@
     <a class="feature-card" href="#solutions">
       <span class="feature-card__media"><img src="assets/fig-hero-arivoo.jpg" alt="Arivoo — layered learning platform illustration"></span>
       <span class="feature-card__text">
-        <span class="feature-card__title">Arivoo runs universities, schools and learning programmes</span>
+        <span class="feature-card__title">Arivoo runs universities, schools</span>
         <span class="feature-card__desc">Accelerating digital sovereignty, automated e-invoicing compliance,</span>
       </span>
     </a>

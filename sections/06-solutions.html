@@ -6,7 +6,9 @@
      "Glass AI Governance Platform" illustration (assets/fig-solutions-airmind-gov.jpg).
      Photo height is capped by viewport height so the fold fits one screen.
      Re-synced Dec 2026 (2nd pass): the AIR-MIND illustration frame is 397×261 (5px taller than the other photos, its
-     bottom edge sits lower) while the card text stays on the same line as the other cards. -->
+     bottom edge sits lower) while the card text stays on the same line as the other cards.
+     Re-synced Dec 4 2026 (3rd pass): the cards grew to 416×470 at 1440×800 (was 380) — same photo and text at the top,
+     ~110px of empty white below the modules line; the block (header + cards, 591 tall) stays centred, so it starts at y 104. -->
 <style>
 .solutions__inner { display: flex; flex-direction: column; align-items: center; } .solutions__inner > .sec-head { align-self: stretch; } /* header left-aligned (review) */
 .solutions__inner { gap: clamp(20px, 5vh, 56px); }
@@ -15,7 +17,7 @@
 .solutions .sec-sub { color: #4b5563; }
 
 .solutions__cards { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 1.7vw, 24px); align-items: stretch; }
-.solutions__card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 8px; color: var(--ink);
+.solutions__card { height: clamp(300px, 58.75vh, 640px); /* Figma: 470 at 800 tall */ position: relative; display: flex; flex-direction: column; min-width: 0; padding: 8px; color: var(--ink);
   transition: transform .25s ease, box-shadow .25s ease; }
 .solutions__card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -4px rgba(16, 24, 40, .12), 0 2px 6px -1px rgba(16, 24, 40, .08); }
 .solutions__photo { position: relative; width: 100%; aspect-ratio: 398 / 256; max-height: clamp(130px, 32vh, 340px); overflow: hidden; border-radius: 12px; }

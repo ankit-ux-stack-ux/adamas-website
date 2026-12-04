@@ -1,20 +1,26 @@
 <!-- Fold 09 · Technology excellence · Figma 9471:2883 (v2 prototype 1440; earlier 9396:26)
      Light fold on white: shared .sec-head/.sec-title heading (Figma 43.2px at 800 tall = the .sec-title clamp), gap 44;
      left = accordion of the four strengths (560 wide, one open at a time, 3px blue bar on the open item, closed rows
-     80 tall, title 22px, body 17/27); right = visual panel (Figma 664×520, radius 24) showing the designer's single
-     isometric illustration (assets/fig-excellence-panel.jpg) for every item — Figma has no per-item visuals. -->
+     80 tall, title 22px, body 17/27); right = visual panel (radius 24) showing the designer's single isometric
+     illustration (assets/fig-excellence-panel.jpg) for every item — Figma has no per-item visuals.
+     Figma sync 4 Dec: visual panel shrunk to 542×417 (= the accordion height), pushed to the right edge
+     (row is space-between) and vertically centred on the accordion; open item title padding 20 (not 24);
+     the last item has no bottom rule. -->
 <style>
-/* --x-title mirrors the .sec-title size in base.css; used only to size the visual panel (max 520 = Figma). */
+/* --x-title mirrors the .sec-title size in base.css; used only to size the visual panel (Figma 542×417 at 800 tall). */
 .excel {
   --x-title: clamp(32px, 5.4vh, 60px);
   --x-gap: clamp(20px, 5.5vh, 44px);
-  --x-panel: min(65vh, 520px, var(--fold-inner) - 1.2 * var(--x-title) - var(--x-gap));
+  --x-panel: min(52.125vh, 417px, var(--fold-inner) - 1.2 * var(--x-title) - var(--x-gap));
 }
-.excel__row { margin-top: var(--x-gap); display: grid; grid-template-columns: minmax(0, 560fr) minmax(0, 664fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+/* Figma Row: accordion 560 + panel 542, space-between, items centred. */
+.excel__row { margin-top: var(--x-gap); display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 542px); justify-content: space-between;
+  column-gap: clamp(32px, 5vw, 72px); align-items: center; }
 
 /* Accordion (Figma 560 wide; closed item 80 tall, title 22px; open body 17px/27) */
 .excel__acc { min-width: 0; }
 .excel__item { position: relative; border-bottom: 1px solid #e5e7eb; }
+.excel__item:last-child { border-bottom: 0; }
 .excel__item::before { content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: 3px; border-radius: 2px; background: var(--blue);
   opacity: 0; transform: scaleY(.4); transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1); }
 .excel__item.is-open::before { opacity: 1; transform: none; }
@@ -27,7 +33,7 @@
 }
 .excel__btn:hover { color: var(--blue); }
 .excel__btn:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: 6px; }
-.excel__item.is-open .excel__btn { padding-bottom: clamp(10px, 2.25vh, 18px); }
+.excel__item.is-open .excel__btn { padding-top: clamp(14px, 2.5vh, 20px); padding-bottom: clamp(10px, 2.25vh, 18px); }
 .excel__chev { width: 20px; height: 20px; flex: none; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
 .excel__item.is-open .excel__chev { transform: rotate(180deg); }
 /* Smooth height: 0fr → 1fr grid row */
@@ -38,7 +44,7 @@
   opacity: 0; transition: opacity .3s ease; }
 .excel__item.is-open .excel__body { opacity: 1; transition-delay: .1s; }
 
-/* Visual panel (Figma 664×520): the shared light surface */
+/* Visual panel (Figma 542×417): the shared light surface */
 .excel__stage { position: relative; height: var(--x-panel); border-radius: 24px; background: #eaf2ff; overflow: hidden; }
 .excel__stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 @media (prefers-reduced-motion: reduce) {

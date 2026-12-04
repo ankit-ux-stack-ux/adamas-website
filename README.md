@@ -27,15 +27,14 @@ Each fold is a self-contained file in `sections/` (its own `<style>` + markup, c
 | 03 | Partners & certifications (compact strip, not a full-screen fold) | `03-partners.html` | `#partners` | 9368:26 |
 | 04 | Our services (tabbed product panel) | `04-services.html` | `#services` | 9392:26 |
 | 05 | Industries (track list + featured and next-industry cards) | `05-industries.html` | `#industries` | 9391:26 |
-| 06 | Client outcomes | `06-outcomes.html` | `#case-studies` | 9393:72 |
-| 07 | Products & solutions | `07-solutions.html` | `#solutions` | 9393:26 |
-| 08 | Why organisations choose Adamas (About + Why merged: header + 6 cards) | `08-about.html` | `#about`, `#why-adamas` | 9397:2160 |
-| 09 | Tech excellence (accordion) | `09-excellence.html` | `#excellence` | 9396:26 |
-| 10 | Global presence (white map) | `10-presence.html` | `#presence` | 9391:130 |
-| 11 | Contact (two cards + form) | `11-contact.html` | `#contact` | 9391:204 |
-| 12 | Footer | `12-footer.html` | `#footer` | 9391:327 |
+| 06 | Products & solutions | `06-solutions.html` | `#solutions` | 9471:2821 |
+| 07 | Case studies (client outcomes) | `07-outcomes.html` | `#case-studies` | 9471:2801 |
+| 08 | Why organisations choose Adamas (About + Why merged: bento) | `08-about.html` | `#about`, `#why-adamas` | 9471:2848 |
+| 09 | Tech excellence (accordion) | `09-excellence.html` | `#excellence` | 9471:2883 |
+| 10 | Contact (gradient panel + glass cards + form) | `10-contact.html` | `#contact` | 9471:3277 |
+| 11 | Footer | `11-footer.html` | `#footer` | 9530:4237 |
 
-Removed in review: "Latest perspectives" (Figma 9294:28) — its articles now sit in fold 02; and "Events & insights" (9294:27), removed in the Figma revamp (9367:26). Both files are kept in `sections/_removed/`.
+Removed in review: "Latest perspectives" (Figma 9294:28) — its articles now sit in fold 02; and "Events & insights" (9294:27), removed in the Figma revamp (9367:26). Both files are kept in `sections/_removed/`. Global presence (map + offices) was removed from the Figma frame on Dec 4 and is kept in `sections/_removed/10-presence.html`.
 Fold order follows the Figma wrapper "Adamas Tech — v2 prototype (1440)" (9367:26).
 Files are numbered in page order; to reorder folds, renumber the files and rebuild.
 
