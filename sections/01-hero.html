@@ -12,7 +12,8 @@
      - Page-load motion: copy rises, the feature cards slide in one by one.
      Sync 2026-12-02: lede 16px; buttons 50px tall outer; cards' fixed 243px text column, card 1 title bold, card 3 title
      15.2px, titles 18px / desc 14px; card 1 art stretched to fill its frame as in Figma.
-     Sync 2026-12-04 (Figma frame now 1440×928): blue light-rays background replaces the black panel; H1 bold 61.2px
+     Sync 2026-12-04 (Figma frame now 1440×928): blue light-rays VIDEO background (assets/hero-rays.webm/.mp4, muted loop,
+       poster + still fallback; source: the designer's stock clip) replaces the black panel; H1 bold 61.2px
      (6.6vh), wider measure; lede #e2e8f0 -> near-white #f1f5f9 for contrast; light primary CTA; nav search button removed
      and the contact icon replaced by the "Talk to an expert" text button; cards 130px with 146×116 images; card 2 title
      shortened to "Arivoo runs universities, schools". -->
@@ -75,6 +76,12 @@
    width, bottom-aligned, nudged 22px right). A 12% navy wash keeps the light lede at >= 4.5:1. */
 .hero::before { inset: 4px; border-radius: 12px; box-shadow: none;
   background: linear-gradient(rgba(6, 28, 74, .12), rgba(6, 28, 74, .12)), url(assets/fig-hero-rays.jpg) 42.4% 100% / 120% auto no-repeat, #0b5fc4; }
+/* Hero video (Figma 9514:4012 is a VIDEO fill: "blue gradient background with dynamic light rays").
+   Muted, looping, inline; sits in the same inset-4px / radius-12 panel above the still (.hero::before = poster fallback),
+   with the 12% navy wash on top so the lede keeps >= 4.5:1. Paused off-screen and for prefers-reduced-motion. */
+.hero__media { position: absolute; inset: 4px; z-index: -1; border-radius: 12px; overflow: hidden; pointer-events: none; }
+.hero__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42.4% 100%; }
+.hero__media::after { content: ""; position: absolute; inset: 0; background: rgba(6, 28, 74, .12); }
 .hero__grid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
 .hero__copy { max-width: 940px; display: flex; flex-direction: column; align-items: center; }
 .hero__copy { max-width: 1080px; }
@@ -148,6 +155,12 @@
 </nav>
 
 <header class="hero" id="top">
+  <div class="hero__media" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/hero-rays-poster.jpg">
+      <source src="assets/hero-rays.webm" type="video/webm">
+      <source src="assets/hero-rays.mp4" type="video/mp4">
+    </video>
+  </div>
   <div class="hero__grid container">
     <div class="hero__copy">
       <h1 class="hero__title">Powering enterprise excellence with<br> cloud, SAP &amp; AI</h1>
@@ -186,6 +199,17 @@
 
 <script>
 (() => {
+  // Hero video: make sure it plays (some browsers need an explicit play() for muted autoplay), pause it while the
+  // hero is off-screen, and keep it still for prefers-reduced-motion.
+  const vid = document.querySelector('.hero__media video');
+  if (vid) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const tryPlay = () => { if (!reduce.matches) { const p = vid.play(); if (p && p.catch) p.catch(() => {}); } };
+    if (reduce.matches) { vid.removeAttribute('autoplay'); vid.pause(); }
+    else tryPlay();
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => e.isIntersecting ? tryPlay() : vid.pause(), { threshold: 0.05 }).observe(vid);
+  }
+
   // Nav: hides while scrolling down; comes back on scroll up, near the top, and on reaching the bottom of the page.
   const nav = document.querySelector('.nav');
   if (!nav) return;
