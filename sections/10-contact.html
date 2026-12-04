@@ -6,7 +6,9 @@
      consent, "Request a quote" CTA at the bottom. Submit shows the inline thanks. One fold = one screen.
      Figma sync 4 Dec: contact frame now standalone (9471:3277, "Frame 65" gone) and 694 tall with the panel hugging
      the cards (668); kept as a full-viewport fold per the fold rule, cards centred as before. Consent checkbox now
-     drawn as Figma (16px white box, 1px #c3cad5 edge, radius 4) instead of the native control. -->
+     drawn as Figma (16px white box, 1px #c3cad5 edge, radius 4) instead of the native control.
+     Sync 2026-12-05 (Figma button decisions, frame 9471:2525): "Request a quote" is the shared Primary · Light button
+     (base.css BUTTONS v4) on a reset <button type="submit">; submit still shows the inline thanks. -->
 <style>
 /* Panel: base .is-glow draws the moment; override it with the Figma gradient. */
 section.contact.fold.is-glow::before {
@@ -61,7 +63,8 @@ section.contact.fold.is-glow::before {
 .contact__consent input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
 .contact__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointer; }
+/* Native button reset for the shared Primary · Light button (base.css BUTTONS v4). */
+button.contact__submit.btn-p { -webkit-appearance: none; appearance: none; margin: 0; border: 0; font: inherit; color: inherit; text-align: inherit; cursor: pointer; }
 .contact__thanks { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--blue); }
 .contact__thanks[hidden] { display: none; }
 </style>
@@ -102,7 +105,7 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
           </label>
         </div>
         <div class="contact__actions">
-          <button class="cta contact__submit" type="submit"><span class="cta__in"><span class="cta__ico"><svg aria-hidden="true"><use href="#pix"/></svg></span>Request a quote</span></button>
+          <button class="btn-p contact__submit" type="submit"><span class="btn-p__in">Request a quote<span class="btn-p__ico"><svg aria-hidden="true"><use href="#pix"/></svg></span></span></button>
           <p class="contact__thanks" role="status" hidden>Thanks — we’ll be in touch within one business day.</p>
         </div>
       </form>

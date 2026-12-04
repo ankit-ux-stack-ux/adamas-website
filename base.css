@@ -260,3 +260,36 @@ section.fold, section.fold.is-dark, section#partners, footer.footer { background
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
   box-shadow: var(--glass-shadow);
 }
+
+/* ==========================================================================
+   BUTTONS v4 — matches Figma components "CTA" and "CTA Secondary" (Dec 2026).
+   Exactly four buttons: Primary / Secondary × Background Light / Dark. Arrow on the right.
+   Markup (primary): <a class="btn-p [btn-p--dark]"><span class="btn-p__in">Label<span class="btn-p__ico"><svg><use href="#pix"/></svg></span></span></a>
+   Markup (secondary): <a class="btn-s [btn-s--dark]">Label<svg><use href="#pix"/></svg></a>   (drop the svg for no arrow)
+   ========================================================================== */
+.btn-p, .btn-s { display: inline-flex; flex: none; border: 0; font: inherit; cursor: pointer; text-decoration: none; }
+/* Primary · Light background — blue gradient, white label, white arrow chip */
+.btn-p { padding: 2.5px; border-radius: 11px; background: rgba(18, 102, 223, .3); transition: background .2s ease; }
+.btn-p__in { display: inline-flex; align-items: center; gap: 10px; height: clamp(36px, 4.6vh, 38px); padding: 0 4px 0 18px; border-radius: 9px;
+  background: linear-gradient(180deg, var(--blue) 50%, var(--blue-deep)); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); transition: filter .2s ease; }
+.btn-p__ico { height: calc(100% - 8px); aspect-ratio: 1; border-radius: 7px; background: #fff; color: var(--blue); display: grid; place-items: center; flex: none; }
+.btn-p__ico svg { width: 16px; height: 16px; transition: translate .2s ease; }
+.btn-p:hover { background: rgba(18, 102, 223, .45); }
+.btn-p:hover .btn-p__in { filter: brightness(1.1); }
+.btn-p:hover .btn-p__ico svg { translate: 2px 0; }
+/* Primary · Dark background — pale grey→light-blue pill, 30% white ring, blue label, white arrow chip */
+.btn-p--dark { background: rgba(255, 255, 255, .3); }
+.btn-p--dark .btn-p__in { background: linear-gradient(180deg, #f0f0f0 50%, #9cc4ff); color: var(--blue); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .6); }
+.btn-p--dark:hover { background: rgba(255, 255, 255, .45); }
+/* Secondary · Light background — blue-50 fill, blue 22% line, blue label + arrow */
+.btn-s { align-items: center; gap: 8px; height: clamp(41px, 5.4vh, 43px); padding: 0 18px 0 20px; border-radius: 11px;
+  background: #eef4fd; box-shadow: inset 0 0 0 1px rgba(18, 102, 223, .22); color: var(--blue); font-size: 13px; font-weight: 600; white-space: nowrap;
+  transition: background .2s ease, box-shadow .2s ease; }
+.btn-s svg { width: 16px; height: 16px; flex: none; transition: translate .2s ease; }
+.btn-s:hover { background: #e3edfc; box-shadow: inset 0 0 0 1px rgba(18, 102, 223, .4); }
+.btn-s:hover svg { translate: 2px 0; }
+/* Secondary · Dark background — frosted white 8%, white 32% line, white label + arrow */
+.btn-s--dark { background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .32); color: #fff;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.btn-s--dark:hover { background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); }

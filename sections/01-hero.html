@@ -16,7 +16,11 @@
        poster + still fallback; source: the designer's stock clip) replaces the black panel; H1 bold 61.2px
      (6.6vh), wider measure; lede #e2e8f0 -> near-white #f1f5f9 for contrast; light primary CTA; nav search button removed
      and the contact icon replaced by the "Talk to an expert" text button; cards 130px with 146×116 images; card 2 title
-     shortened to "Arivoo runs universities, schools". -->
+     shortened to "Arivoo runs universities, schools".
+     Sync 2026-12-05 (Figma button decisions, frame 9471:2525): all buttons use the shared base.css BUTTONS v4 —
+     "Book a consultation" and the nav "Talk to an expert" are Primary · Dark (nav pill kept 37px so the bar keeps its
+     height; blue 18% ring in the lifted state), "Explore services" is Secondary · Dark without arrow. Old .nav__cta,
+     .hero .cta and .hero__ghost CSS removed. -->
 
 <!-- Shared icon sprite (used by every fold): simple arrow (review: replaced the pixel-arrow pattern) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -47,8 +51,9 @@
   border: 1px solid transparent; }
 .nav.nav--lifted { background: rgba(255, 255, 255, .94); border-color: #e6ecf4;
   box-shadow: 0 12px 32px -8px rgba(16, 40, 90, .22), 0 2px 6px rgba(16, 40, 90, .06); }
-.nav.nav--lifted .nav__cta { background: rgba(18, 102, 223, .18); }
-.nav.nav--lifted .nav__cta span { box-shadow: 0 1px 2px rgba(16, 40, 90, .12), inset 0 0 0 1px rgba(18, 102, 223, .12); }
+/* Over light folds the dark-primary's 30% white ring would vanish: give it a subtle blue ring instead. */
+.nav.nav--lifted .btn-p--dark { background: rgba(18, 102, 223, .18); }
+.nav.nav--lifted .btn-p--dark:hover { background: rgba(18, 102, 223, .3); }
 .nav__logo { flex: none; }
 .nav__logo img { height: clamp(30px, 4.6vh, 38px); width: auto; }
 .nav__links { flex: 1; display: flex; align-items: center; justify-content: center; gap: 2px; }
@@ -63,13 +68,8 @@
 .nav__icon:hover, .nav__icon:focus-visible { background: rgba(20, 20, 42, .06); }
 .nav__icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .nav__icon .nav__chev { width: 9px; height: 9px; }
-/* Figma "CTA / Talk to an expert" (9557:4376): 25% white ring (2.5px, r11) around a white r9 pill, blue 13px semibold label. */
-.nav__cta { flex: none; display: inline-flex; padding: 2.5px; border-radius: 11px; background: rgba(255, 255, 255, .25); transition: background .2s ease; }
-.nav__cta span { display: inline-flex; align-items: center; height: 37px; padding: 0 18px; border-radius: 9px; background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .08); color: #1263dc; font-size: 13px; font-weight: 600; white-space: nowrap; transition: box-shadow .2s ease; }
-.nav__cta:hover { background: rgba(18, 102, 223, .18); }
-.nav__cta:hover span { box-shadow: 0 2px 8px rgba(18, 102, 223, .18); }
-
+/* "Talk to an expert" = shared Primary · Dark button (base.css BUTTONS v4). Inner pill pinned to 37px so the nav keeps its height. */
+.nav .btn-p__in { height: 37px; }
 /* Feature-card 1px edge, drawn as a masked ring so the translucent fill stays clean. */
 .feature-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
   background: var(--edge);
@@ -101,17 +101,7 @@
 .hero__title { color: #fff; font-size: clamp(38px, 6.6vh, 72px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; max-width: 17.6em; }
 .hero__lede { max-width: 43.25em; margin-top: clamp(14px, 3.6vh, 36px); font-size: clamp(14px, 1.72vh, 18px); font-weight: 500; line-height: 1.55; color: #f1f5f9; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: clamp(18px, 5.3vh, 52px); }
-.hero .cta { border-radius: 12.8px; padding: 2.9px; }
-.hero .cta__in { height: clamp(36px, 4.94vh, 44px); font-size: clamp(13px, 1.7vh, 15px); border-radius: 10.5px; gap: 11.6px; }
-.hero__actions .cta__ico { border-radius: 8px; }
-/* Figma "CTA / Book a consultation" (9579:4675): 30% white ring, inner light pill (#f0f0f0 -> #9cc4ff from 50%), blue label. */
-.hero .cta { background: rgba(255, 255, 255, .3); }
-.hero .cta__in { background: linear-gradient(180deg, #f0f0f0 50%, #9cc4ff); color: var(--blue); box-shadow: inset 0 1.16px 0 rgba(255, 255, 255, .25); }
-.hero .cta:hover { background: rgba(255, 255, 255, .45); }
-/* Secondary: Figma "hero__ghost" — 8% white, no ring, no icon. */
-.hero__ghost { display: inline-flex; align-items: center; height: clamp(40px, 5.59vh, 50px); padding: 0 clamp(18px, 1.7vw, 24px); border-radius: 10.5px;
-  background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .82); font-size: clamp(13px, 1.7vh, 15px); font-weight: 500; white-space: nowrap; transition: background .2s ease, color .2s ease; }
-.hero__ghost:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+/* Buttons: shared base.css BUTTONS v4 (Primary dark + Secondary dark, no arrow). */
 
 /* Bottom rail: three frosted-glass feature cards (Figma "Group 7") */
 .hero__rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 21px); margin-top: clamp(14px, 3vh, 36px); }
@@ -163,7 +153,7 @@
   </div>
   <div class="nav__end">
     <button class="nav__icon" type="button" aria-label="Region: India"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>IN<svg class="nav__chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <a class="nav__cta" href="#contact"><span>Talk to an expert</span></a>
+    <a class="btn-p btn-p--dark" href="#contact"><span class="btn-p__in">Talk to an expert<span class="btn-p__ico"><svg><use href="#pix"/></svg></span></span></a>
   </div>
 </nav>
 
@@ -179,8 +169,8 @@
       <h1 class="hero__title">Powering enterprise excellence with<br> cloud, SAP &amp; AI</h1>
       <p class="hero__lede">Accelerating digital sovereignty, automated e-invoicing compliance, and mission-critical cloud modernisation for governments and top enterprises across India.</p>
       <div class="hero__actions">
-        <a class="cta cta--end" href="#contact"><span class="cta__in">Book a consultation<span class="cta__ico"><svg><use href="#pix"/></svg></span></span></a>
-        <a class="hero__ghost" href="#services">Explore services</a>
+        <a class="btn-p btn-p--dark" href="#contact"><span class="btn-p__in">Book a consultation<span class="btn-p__ico"><svg><use href="#pix"/></svg></span></span></a>
+        <a class="btn-s btn-s--dark" href="#services">Explore services</a>
       </div>
     </div>
   </div>

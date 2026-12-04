@@ -9,7 +9,10 @@
        loaded weight), "Improvement in cash forecasting" on one line, and "Read case study" — all stacked at the bottom-left.
      - Side cards are shorter (≈187/190px, content height) and sit 81px below the card top with a 47px gap; their glass
        is a 44° gradient rgba(20,26,40,.9) → rgba(18,99,220,.9) with a .5px white/30% edge, 7px blur, deep shadow.
-       Copy 18px/14px (text rgba(226,232,240,.66)); CTA 27px below the text. -->
+       Copy 18px/14px (text rgba(226,232,240,.66)); CTA 27px below the text.
+     Sync 2026-12-05 (Figma button decisions, frame 9471:2525): "Read case study" is the shared Primary · Dark button
+     (base.css BUTTONS v4); "View More", "Read cloud case study" and "Visit Arivoo" are Secondary · Dark with arrow.
+     Old .cta--soft / .outcomes__more sizing removed. -->
 <style>
 .outcomes {
   --o-title: clamp(32px, 5.4vh, 60px); /* = .sec-title font-size in base.css */
@@ -22,11 +25,6 @@
 .outcomes__inner { height: var(--fold-inner); padding-top: var(--o-top); display: flex; flex-direction: column; gap: var(--o-gap); }
 .outcomes__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-left: clamp(16px, 2.15vw, 34px); }
 .outcomes__head .sec-title { white-space: nowrap; }
-/* "View More": soft-dark, no icon tile — label + plain 14px arrow (Figma h32, 14px side padding, 10px gap). */
-.outcomes .outcomes__more .cta__in { height: 32px; padding: 0 14px; gap: 10px; font-size: 13px; }
-.outcomes__more svg { width: 14px; height: 14px; transition: translate .2s ease; }
-.outcomes__more:hover svg { translate: 2px 0; }
-
 /* Figma (1296 container): featured card 0–983.5; side cards 888–1296 (408 wide) overlap it by ~96px. */
 .outcomes__grid { display: grid; grid-template-columns: minmax(0, 888fr) minmax(0, 95.5fr) minmax(0, 312.5fr); align-items: start; }
 
@@ -46,7 +44,7 @@
 .outcomes__headline { max-width: 11.8em; font-size: clamp(24px, 4.5vh, 50px); font-weight: 500; line-height: 1.167; letter-spacing: -.02em; color: #fff; }
 .outcomes__stat-value { margin-top: clamp(6px, 1.5vh, 16px); font-size: clamp(52px, 10.1vh, 110px); font-weight: 700; line-height: .82; letter-spacing: -.021em; color: #fff; }
 .outcomes__stat-label { margin-top: clamp(14px, 3.9vh, 42px); font-size: clamp(14px, 2.25vh, 22px); font-weight: 400; line-height: 1.22; color: #e2e8f0; }
-.outcomes__feature > .cta { margin-top: clamp(18px, 5.75vh, 62px); }
+.outcomes__feature > .btn-p { margin-top: clamp(18px, 5.75vh, 62px); }
 
 .outcomes__side { grid-column: 2 / 4; grid-row: 1; z-index: 2; margin-top: calc(var(--o-h) * .142);
   display: flex; flex-direction: column; gap: calc(var(--o-h) * .082); line-height: 1.3; }
@@ -64,18 +62,14 @@
 .outcomes .outcomes__card.card-dark:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .5); }
 .outcomes__card-title { font-size: clamp(16px, 2.25vh, 21px); font-weight: 600; line-height: 1.156; color: #fff; }
 .outcomes__card-text { font-size: clamp(13px, 1.75vh, 16px); font-weight: 400; line-height: 1.2; color: rgba(226, 232, 240, .66); }
-.outcomes__card .cta { margin-top: clamp(8px, 1.9vh, 20px); }
-/* "Soft dark" CTA: 13px label, 24px icon tile, 4px inset. */
-.outcomes .cta--soft .cta__in { height: clamp(30px, 4vh, 36px); font-size: 13px; padding: 0 4px 0 14px; }
-.outcomes .cta--soft .cta__ico { border-radius: 6px; }
-.outcomes .cta--soft .cta__ico svg { width: 14px; height: 14px; }
+.outcomes__card .btn-s { margin-top: clamp(8px, 1.9vh, 20px); }
 </style>
 
 <section class="outcomes fold is-dark" id="case-studies" data-figma="9471:2801">
   <div class="outcomes__inner container">
     <div class="outcomes__head">
       <h2 class="sec-title">Case Studies</h2>
-      <a class="cta cta--soft cta--end outcomes__more" href="#case-studies"><span class="cta__in">View More<svg aria-hidden="true"><use href="#pix"/></svg></span></a>
+      <a class="btn-s btn-s--dark outcomes__more" href="#case-studies">View More<svg aria-hidden="true"><use href="#pix"/></svg></a>
     </div>
 
     <div class="outcomes__grid">
@@ -84,19 +78,19 @@
         <h3 class="outcomes__headline">From fragmented cash positions to a clear, connected forecast.</h3>
         <p class="outcomes__stat-value">30%</p>
         <p class="outcomes__stat-label">Improvement in cash forecasting</p>
-        <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read case study</span></a>
+        <a class="btn-p btn-p--dark" href="#case-studies"><span class="btn-p__in">Read case study<span class="btn-p__ico"><svg><use href="#pix"/></svg></span></span></a>
       </article>
 
       <div class="outcomes__side">
         <article class="outcomes__card card-dark">
           <h3 class="outcomes__card-title">Building a resilient foundation for mission-critical operations.</h3>
           <p class="outcomes__card-text">A secure cloud architecture designed for agility, continuity, and scale.</p>
-          <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read cloud case study</span></a>
+          <a class="btn-s btn-s--dark" href="#case-studies">Read cloud case study<svg aria-hidden="true"><use href="#pix"/></svg></a>
         </article>
         <article class="outcomes__card card-dark">
           <h3 class="outcomes__card-title">Connecting the entire learning journey through Arivoo.</h3>
           <p class="outcomes__card-text">One digital ecosystem for institutions and seamless student experiences.</p>
-          <a class="cta cta--soft" href="#solutions"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit Arivoo</span></a>
+          <a class="btn-s btn-s--dark" href="#solutions">Visit Arivoo<svg aria-hidden="true"><use href="#pix"/></svg></a>
         </article>
       </div>
     </div>

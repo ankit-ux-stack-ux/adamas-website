@@ -5,7 +5,17 @@
      illustration (assets/fig-excellence-panel.jpg) for every item — Figma has no per-item visuals.
      Figma sync 4 Dec: visual panel shrunk to 542×417 (= the accordion height), pushed to the right edge
      (row is space-between) and vertically centred on the accordion; open item title padding 20 (not 24);
-     the last item has no bottom rule. -->
+     the last item has no bottom rule.
+     Sync 2026-12-05 (Figma component "Tech excellence section" 9623:174, Open=Customised/Proven/Certified/Comprehensive ×
+     Progress=Start/Full):
+     - Per-item art in the visual panel: Customised fig-excellence-customised.jpg (9534:4286), Proven fig-excellence-proven.jpg
+       (9534:4285), Certified fig-excellence-certified.jpg (9534:4284), Comprehensive keeps fig-excellence-panel.jpg. The four
+       images are stacked and the open item's image crossfades in (400ms).
+     - Auto-advance: the open item's 3px line is now a faint track (blue 18%, ::before) with a solid blue fill (::after,
+       scaleY(--fill)) that grows top→bottom linearly over 5s; when full the next item opens (loops). Clicking an item opens it
+       and restarts its fill. The timer pauses while the pointer is over the accordion/visual row (not the whole
+       full-viewport fold, which would pause it almost always), while keyboard focus (:focus-visible) is
+       inside it, and while the section is off-screen. prefers-reduced-motion: no auto-advance, line shown full. -->
 <style>
 /* --x-title mirrors the .sec-title size in base.css; used only to size the visual panel (Figma 542×417 at 800 tall). */
 .excel {
@@ -21,9 +31,13 @@
 .excel__acc { min-width: 0; }
 .excel__item { position: relative; border-bottom: 1px solid #e5e7eb; }
 .excel__item:last-child { border-bottom: 0; }
-.excel__item::before { content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: 3px; border-radius: 2px; background: var(--blue);
-  opacity: 0; transform: scaleY(.4); transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1); }
+/* Open item line = Figma "Active bar": faint blue track (::before) + solid blue fill (::after) that grows top→bottom with
+   the 5s auto-advance timer (JS sets --fill 0→1 on the open item). */
+.excel__item::before, .excel__item::after { content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: 3px; border-radius: 2px; opacity: 0; }
+.excel__item::before { background: rgba(18, 102, 223, .18); transform: scaleY(.4); transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1); }
+.excel__item::after { background: var(--blue); transform-origin: top; transform: scaleY(var(--fill, 0)); transition: opacity .3s ease; }
 .excel__item.is-open::before { opacity: 1; transform: none; }
+.excel__item.is-open::after { opacity: 1; }
 .excel__h { margin: 0; }
 .excel__btn {
   display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; border: 0; background: none; text-align: left;
@@ -46,9 +60,11 @@
 
 /* Visual panel (Figma 542×417): the shared light surface */
 .excel__stage { position: relative; height: var(--x-panel); border-radius: 24px; background: #eaf2ff; overflow: hidden; }
-.excel__stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.excel__stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease; }
+.excel__stage > img.is-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .excel__panel, .excel__chev, .excel__item::before, .excel__body, .excel__btn { transition: none; }
+  .excel__panel, .excel__chev, .excel__item::before, .excel__item::after, .excel__body, .excel__btn, .excel__stage > img { transition: none; }
+  .excel__item::after { transform: none; }
 }
 </style>
 
@@ -76,26 +92,57 @@
       </div>
 
       <div class="excel__stage">
-        <img src="assets/fig-excellence-panel.jpg" alt="Isometric illustration of a glass platform with a gear, settings sliders, app grid and code tiles">
+        <img class="is-on" data-vis="1" src="assets/fig-excellence-customised.jpg" alt="Isometric illustration of a glass platform with a gear, settings sliders, app grid and code tiles">
+        <img data-vis="2" src="assets/fig-excellence-proven.jpg" alt="Isometric illustration of an award rosette with a star on a podium, framed by laurels" loading="lazy">
+        <img data-vis="3" src="assets/fig-excellence-certified.jpg" alt="Isometric illustration of a shield with a check mark beside a certificate with a seal" loading="lazy">
+        <img data-vis="4" src="assets/fig-excellence-panel.jpg" alt="Isometric illustration of a glass platform with a gear, settings sliders, app grid and code tiles" loading="lazy">
       </div>
     </div>
   </div>
 </section>
 <script>
 (function () {
-  var acc = document.querySelector('[data-excel-acc]');
+  var root = document.getElementById('excellence');
+  var acc = root && root.querySelector('[data-excel-acc]');
   if (!acc) return;
-  var btns = acc.querySelectorAll('.excel__btn');
-  function open(btn) {
-    btns.forEach(function (b) {
-      var on = b === btn, item = b.closest('.excel__item'), pan = document.getElementById(b.getAttribute('aria-controls'));
+  var btns = Array.prototype.slice.call(acc.querySelectorAll('.excel__btn'));
+  var art = Array.prototype.slice.call(root.querySelectorAll('.excel__stage > img'));
+  var DURATION = 5000; // each item stays open 5s while its line fills, then the next one opens
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = 0, elapsed = 0, last = 0, raf = 0;
+  var hover = false, focused = false, visible = false;
+
+  function setFill(p) { btns[current].closest('.excel__item').style.setProperty('--fill', p.toFixed(4)); }
+  function open(i) {
+    current = i; elapsed = 0;
+    btns.forEach(function (b, j) {
+      var on = j === i, item = b.closest('.excel__item'), pan = document.getElementById(b.getAttribute('aria-controls'));
       b.setAttribute('aria-expanded', on ? 'true' : 'false');
       item.classList.toggle('is-open', on);
+      item.style.setProperty('--fill', on && reduce ? '1' : '0');
       if (on) pan.removeAttribute('inert'); else pan.setAttribute('inert', '');
     });
+    var vis = btns[i].getAttribute('data-vis');
+    art.forEach(function (img) { img.classList.toggle('is-on', img.getAttribute('data-vis') === vis); });
   }
+
+  // Timer: rAF accumulates time only while running (visible, no hover, no keyboard focus inside).
+  function running() { return !reduce && visible && !hover && !focused; }
+  function tick(now) {
+    raf = 0;
+    if (!running()) return;
+    elapsed += Math.max(0, Math.min(now - last, 100)); // cap so a throttled/background frame never skips an item
+    last = now;
+    if (elapsed >= DURATION) open((current + 1) % btns.length); else setFill(elapsed / DURATION);
+    raf = requestAnimationFrame(tick);
+  }
+  function sync() {
+    if (running() && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    else if (!running() && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+
   btns.forEach(function (b, i) {
-    b.addEventListener('click', function () { open(b); });
+    b.addEventListener('click', function () { open(i); sync(); });
     b.addEventListener('keydown', function (e) {
       var k = e.key, n = btns.length, j = null;
       if (k === 'ArrowDown') j = (i + 1) % n; else if (k === 'ArrowUp') j = (i - 1 + n) % n;
@@ -103,5 +150,19 @@
       if (j !== null) { e.preventDefault(); btns[j].focus(); }
     });
   });
+  // Hover pause is scoped to the content row (accordion + visual): the fold is a full viewport, so "pointer over the
+  // section" would hold the timer almost permanently for mouse users.
+  var row = root.querySelector('.excel__row');
+  row.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { hover = true; sync(); } });
+  row.addEventListener('pointerleave', function () { hover = false; sync(); });
+  // Keyboard focus pauses; a mouse click (focus without :focus-visible) does not keep it paused after the pointer leaves.
+  root.addEventListener('focusin', function (e) { var t = e.target; focused = !t.matches || t.matches(':focus-visible'); sync(); });
+  root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { focused = false; sync(); } });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(root);
+  } else { visible = true; }
+
+  open(0);
+  sync();
 })();
 </script>

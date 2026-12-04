@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=1796390266">
+<link rel="stylesheet" href="base.css?v=1796391894">
 </head>
 <body>
 <!-- Fold 01 · Hero and navigation · Figma 9514:3934 "01 · Hero" (v2 prototype, 1440 frame — Figma is the source of truth)
@@ -28,7 +28,11 @@
        poster + still fallback; source: the designer's stock clip) replaces the black panel; H1 bold 61.2px
      (6.6vh), wider measure; lede #e2e8f0 -> near-white #f1f5f9 for contrast; light primary CTA; nav search button removed
      and the contact icon replaced by the "Talk to an expert" text button; cards 130px with 146×116 images; card 2 title
-     shortened to "Arivoo runs universities, schools". -->
+     shortened to "Arivoo runs universities, schools".
+     Sync 2026-12-05 (Figma button decisions, frame 9471:2525): all buttons use the shared base.css BUTTONS v4 —
+     "Book a consultation" and the nav "Talk to an expert" are Primary · Dark (nav pill kept 37px so the bar keeps its
+     height; blue 18% ring in the lifted state), "Explore services" is Secondary · Dark without arrow. Old .nav__cta,
+     .hero .cta and .hero__ghost CSS removed. -->
 
 <!-- Shared icon sprite (used by every fold): simple arrow (review: replaced the pixel-arrow pattern) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -59,8 +63,9 @@
   border: 1px solid transparent; }
 .nav.nav--lifted { background: rgba(255, 255, 255, .94); border-color: #e6ecf4;
   box-shadow: 0 12px 32px -8px rgba(16, 40, 90, .22), 0 2px 6px rgba(16, 40, 90, .06); }
-.nav.nav--lifted .nav__cta { background: rgba(18, 102, 223, .18); }
-.nav.nav--lifted .nav__cta span { box-shadow: 0 1px 2px rgba(16, 40, 90, .12), inset 0 0 0 1px rgba(18, 102, 223, .12); }
+/* Over light folds the dark-primary's 30% white ring would vanish: give it a subtle blue ring instead. */
+.nav.nav--lifted .btn-p--dark { background: rgba(18, 102, 223, .18); }
+.nav.nav--lifted .btn-p--dark:hover { background: rgba(18, 102, 223, .3); }
 .nav__logo { flex: none; }
 .nav__logo img { height: clamp(30px, 4.6vh, 38px); width: auto; }
 .nav__links { flex: 1; display: flex; align-items: center; justify-content: center; gap: 2px; }
@@ -75,13 +80,8 @@
 .nav__icon:hover, .nav__icon:focus-visible { background: rgba(20, 20, 42, .06); }
 .nav__icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .nav__icon .nav__chev { width: 9px; height: 9px; }
-/* Figma "CTA / Talk to an expert" (9557:4376): 25% white ring (2.5px, r11) around a white r9 pill, blue 13px semibold label. */
-.nav__cta { flex: none; display: inline-flex; padding: 2.5px; border-radius: 11px; background: rgba(255, 255, 255, .25); transition: background .2s ease; }
-.nav__cta span { display: inline-flex; align-items: center; height: 37px; padding: 0 18px; border-radius: 9px; background: #fff;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, .08); color: #1263dc; font-size: 13px; font-weight: 600; white-space: nowrap; transition: box-shadow .2s ease; }
-.nav__cta:hover { background: rgba(18, 102, 223, .18); }
-.nav__cta:hover span { box-shadow: 0 2px 8px rgba(18, 102, 223, .18); }
-
+/* "Talk to an expert" = shared Primary · Dark button (base.css BUTTONS v4). Inner pill pinned to 37px so the nav keeps its height. */
+.nav .btn-p__in { height: 37px; }
 /* Feature-card 1px edge, drawn as a masked ring so the translucent fill stays clean. */
 .feature-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
   background: var(--edge);
@@ -113,17 +113,7 @@
 .hero__title { color: #fff; font-size: clamp(38px, 6.6vh, 72px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; max-width: 17.6em; }
 .hero__lede { max-width: 43.25em; margin-top: clamp(14px, 3.6vh, 36px); font-size: clamp(14px, 1.72vh, 18px); font-weight: 500; line-height: 1.55; color: #f1f5f9; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 16px; margin-top: clamp(18px, 5.3vh, 52px); }
-.hero .cta { border-radius: 12.8px; padding: 2.9px; }
-.hero .cta__in { height: clamp(36px, 4.94vh, 44px); font-size: clamp(13px, 1.7vh, 15px); border-radius: 10.5px; gap: 11.6px; }
-.hero__actions .cta__ico { border-radius: 8px; }
-/* Figma "CTA / Book a consultation" (9579:4675): 30% white ring, inner light pill (#f0f0f0 -> #9cc4ff from 50%), blue label. */
-.hero .cta { background: rgba(255, 255, 255, .3); }
-.hero .cta__in { background: linear-gradient(180deg, #f0f0f0 50%, #9cc4ff); color: var(--blue); box-shadow: inset 0 1.16px 0 rgba(255, 255, 255, .25); }
-.hero .cta:hover { background: rgba(255, 255, 255, .45); }
-/* Secondary: Figma "hero__ghost" — 8% white, no ring, no icon. */
-.hero__ghost { display: inline-flex; align-items: center; height: clamp(40px, 5.59vh, 50px); padding: 0 clamp(18px, 1.7vw, 24px); border-radius: 10.5px;
-  background: rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .82); font-size: clamp(13px, 1.7vh, 15px); font-weight: 500; white-space: nowrap; transition: background .2s ease, color .2s ease; }
-.hero__ghost:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+/* Buttons: shared base.css BUTTONS v4 (Primary dark + Secondary dark, no arrow). */
 
 /* Bottom rail: three frosted-glass feature cards (Figma "Group 7") */
 .hero__rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 21px); margin-top: clamp(14px, 3vh, 36px); }
@@ -175,7 +165,7 @@
   </div>
   <div class="nav__end">
     <button class="nav__icon" type="button" aria-label="Region: India"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>IN<svg class="nav__chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <a class="nav__cta" href="#contact"><span>Talk to an expert</span></a>
+    <a class="btn-p btn-p--dark" href="#contact"><span class="btn-p__in">Talk to an expert<span class="btn-p__ico"><svg><use href="#pix"/></svg></span></span></a>
   </div>
 </nav>
 
@@ -191,8 +181,8 @@
       <h1 class="hero__title">Powering enterprise excellence with<br> cloud, SAP &amp; AI</h1>
       <p class="hero__lede">Accelerating digital sovereignty, automated e-invoicing compliance, and mission-critical cloud modernisation for governments and top enterprises across India.</p>
       <div class="hero__actions">
-        <a class="cta cta--end" href="#contact"><span class="cta__in">Book a consultation<span class="cta__ico"><svg><use href="#pix"/></svg></span></span></a>
-        <a class="hero__ghost" href="#services">Explore services</a>
+        <a class="btn-p btn-p--dark" href="#contact"><span class="btn-p__in">Book a consultation<span class="btn-p__ico"><svg><use href="#pix"/></svg></span></span></a>
+        <a class="btn-s btn-s--dark" href="#services">Explore services</a>
       </div>
     </div>
   </div>
@@ -264,13 +254,16 @@
      Layout: one featured story on the left (photo on top, date, headline, summary, "Read full story"), three compact stories
      stacked on the right (square thumbnail, type label, headline, "Read more"). No carousel, no "View all stories".
      Every card is fully clickable and lifts on hover. Light fold straight on the white page; left-aligned .sec-title
-     (two lines, as in Figma); cards are the shared solid white .card; image slots keep 12px corners; cues are .cta--soft spans.
+     (two lines, as in Figma); cards are the shared solid white .card; image slots keep 12px corners; cues are button spans.
      The grid is ~57vh tall (Figma 454px at 800) and shrinks if the fold is short; the featured photo absorbs the spare height.
      Featured story meta is the date only, in grey (Figma). Images: fig-stories-feature.jpg and fig-stories-ai.jpg from Figma.
      Article pages do not exist yet, so the cards link to "#".
      Sync 2026-12-02: featured headline now breaks "…transformation with / AI-driven solutions" (wider measure, 22.5em).
      Sync 2026-12-04: featured copy column is 653px wide in Figma (25.5px left, 15.5px right), so the summary now breaks
-     after "modernise" — the copy's right padding was cut to ~8px. Otherwise unchanged. -->
+     after "modernise" — the copy's right padding was cut to ~8px. Otherwise unchanged.
+     Sync 2026-12-05 (Figma button decisions, frame 9471:2525): "Read full story" is the shared Primary · Light button
+     (.btn-p), the three "Read more" are Secondary · Light (.btn-s) — still <span>s inside the card links; card hover
+     triggers the button hover. Old .cta--soft sizing removed. -->
 <style>
 .stories__inner { height: var(--fold-inner); display: flex; flex-direction: column; justify-content: center; gap: clamp(14px, 2.6vh, 24px); }
 .stories__head .sec-title { max-width: 15.5em; }
@@ -287,7 +280,11 @@
 .story__meta span { color: var(--ink-muted); font-weight: 500; }
 .story__headline { font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: var(--ink); transition: color .2s ease; }
 .story:hover .story__headline { color: var(--blue); }
-.story:hover .cta__ico svg { translate: 2px 0; }
+/* Hovering the whole card plays the button's own hover (base.css BUTTONS v4). */
+.story:hover .btn-p { background: rgba(18, 102, 223, .45); }
+.story:hover .btn-p__in { filter: brightness(1.1); }
+.story:hover .btn-s { background: #e3edfc; box-shadow: inset 0 0 0 1px rgba(18, 102, 223, .4); }
+.story:hover .btn-p__ico svg, .story:hover .btn-s svg { translate: 2px 0; }
 
 /* Featured (left): photo on top (inset, 12px corners), copy below. The photo takes the spare height. */
 .story--feature { flex-direction: column; padding: clamp(6px, 1vh, 10px); }
@@ -297,7 +294,7 @@
 .story--feature .story__meta { font-size: clamp(12px, 1.5vh, 15px); font-weight: 500; color: var(--ink-muted); }
 .story--feature .story__headline { max-width: 22.5em; /* Figma breaks after "with" */ font-size: clamp(19px, 2.7vh, 28px); }
 .story__summary { font-size: clamp(13px, 1.63vh, 17px); line-height: 1.4; color: var(--ink-muted); }
-.story--feature .cta { margin-top: clamp(2px, .6vh, 8px); }
+.story--feature .btn-p { margin-top: clamp(2px, .6vh, 8px); }
 
 /* Compact (right): square thumbnail + copy, three stacked. */
 .stories__side { min-height: 0; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.75vh, 18px); }
@@ -307,7 +304,6 @@
 .story--compact .story__copy { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: clamp(4px, .9vh, 10px); padding-right: 10px; }
 .story--compact .story__meta { font-size: clamp(11px, 1.25vh, 13px); }
 .story--compact .story__headline { font-size: clamp(15px, 1.82vh, 19px); }
-.story--compact .cta--soft .cta__in { height: clamp(28px, 3.4vh, 36px); font-size: clamp(12px, 1.4vh, 14px); }
 </style>
 
 <section class="stories fold" id="stories" data-figma="9294:19">
@@ -326,7 +322,7 @@
           <p class="story__meta">28 OCTOBER 2026</p>
           <h3 class="story__headline">Accelerates enterprise transformation with AI&#8209;driven solutions</h3>
           <p class="story__summary">Discover how Adamas Tech Consulting is helping enterprises build resilient cloud foundations, modernise core systems, and make more confident business decisions.</p>
-          <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read full story</span></span>
+          <span class="btn-p"><span class="btn-p__in">Read full story<span class="btn-p__ico"><svg><use href="#pix"/></svg></span></span></span>
         </div>
       </a>
 
@@ -338,7 +334,7 @@
           <div class="story__copy">
             <p class="story__meta">INSIGHT <span>· DATA INTELLIGENCE</span></p>
             <h3 class="story__headline">Turning trusted enterprise data into sharper business decisions</h3>
-            <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read more</span></span>
+            <span class="btn-s">Read more<svg><use href="#pix"/></svg></span>
           </div>
         </a>
         <a class="story story--compact card" href="#">
@@ -348,7 +344,7 @@
           <div class="story__copy">
             <p class="story__meta">INSIGHT <span>· DIGITAL RESILIENCE</span></p>
             <h3 class="story__headline">Modernising critical systems with security built in</h3>
-            <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read more</span></span>
+            <span class="btn-s">Read more<svg><use href="#pix"/></svg></span>
           </div>
         </a>
         <a class="story story--compact card" href="#">
@@ -356,7 +352,7 @@
           <div class="story__copy">
             <p class="story__meta">POINT OF VIEW <span>· ENTERPRISE AI</span></p>
             <h3 class="story__headline">Responsible AI starts with the right operating model</h3>
-            <span class="cta cta--soft"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read more</span></span>
+            <span class="btn-s">Read more<svg><use href="#pix"/></svg></span>
           </div>
         </a>
       </div>
@@ -417,13 +413,18 @@
        .cta pinned lower), and on the right a dark navy visual panel (radius 24, faint blue edge, blue/cyan glows,
        outer blue glow) holding the Figma cloud-computing illustration.
      - Tabs auto-advance every 5s (progress bar); hovering pauses, clicking stops autoplay. Reduced-motion: no autoplay.
-     Copy for Digital Transformation, Data & AI and SAP is DRAFT (only Cloud has copy in Figma).
      Sync 2026-12-02: more air under the intro (hairline sits ~34px below the subline) so tabs and visual sit lower;
      "Explore more" sits ~70px above the visual's bottom edge.
      Sync 2026-12-04: the visual panel now holds the Figma "Neon Blue Cloud Computing Icon Set" art (fig-services-cloud.png,
      shown on all four tabs until per-service art exists) and sits 16.5px in from the right container edge; the panel CTA is
      now the light hero-style "Explore More" button (30% white ring, #f0f0f0 -> #9cc4ff pill, blue label), ~56px above
-     the visual's bottom edge. -->
+     the visual's bottom edge.
+     Sync 2026-12-05 (Figma component "Services section" 9622:397, variants Tab=Cloud/Digital/Data & AI/SAP): each tab now
+     has its own art — Cloud fig-services-cloud.png, Digital fig-services-digital.png (9557:4390), Data & AI
+     fig-services-data.png (9557:4395), SAP fig-services-sap.png (9557:4393). The visual is now ONE shared panel beside the
+     tab panels (.svc__body grid) with the four images stacked; the active tab's image crossfades in (300ms) on autoplay,
+     click and arrow keys. Per-tab copy and features checked against the variants (no longer draft). "Explore More" is the
+     Primary dark button (base.css .btn-p.btn-p--dark); the old per-section .cta styles are gone. -->
 <style>
 .svc { height: var(--fold-inner); display: flex; flex-direction: column; gap: clamp(10px, 1.5vh, 14px); }
 
@@ -452,14 +453,14 @@
 .svc__bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #2f7bf0, #5bcbf2); }
 .svc__tab[aria-selected="true"] .svc__bar i { width: var(--p, 100%); }
 
-/* Panel: copy left, dark visual panel right; it takes the remaining fold height. */
-.svc__panel { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 49.5%; gap: clamp(24px, 3vw, 56px); align-items: stretch; }
+/* Body: the active tab's copy panel on the left, one shared dark visual panel on the right; takes the remaining fold height. */
+.svc__body { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 49.5%; gap: clamp(24px, 3vw, 56px); align-items: stretch; }
+.svc__panel { grid-column: 1; grid-row: 1; min-height: 0; display: flex; }
 .svc__panel[hidden] { display: none; }
-.svc__panel:not([hidden]) .svc__copy, .svc__panel:not([hidden]) .svc__visual { animation: svc-in .5s cubic-bezier(.22, 1, .36, 1) both; }
-.svc__panel:not([hidden]) .svc__visual { animation-delay: .08s; }
+.svc__panel:not([hidden]) .svc__copy { animation: svc-in .5s cubic-bezier(.22, 1, .36, 1) both; }
 @keyframes svc-in { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
 
-.svc__copy { min-height: 0; max-width: 560px; padding: clamp(8px, 4.3vh, 34px) 0 clamp(8px, 7vh, 72px); display: flex; flex-direction: column; align-items: flex-start; gap: clamp(14px, 3vh, 24px); }
+.svc__copy { flex: 1 1 auto; min-width: 0; min-height: 0; max-width: 560px; padding: clamp(8px, 4.3vh, 34px) 0 clamp(8px, 7vh, 72px); display: flex; flex-direction: column; align-items: flex-start; gap: clamp(14px, 3vh, 24px); }
 .svc__text { display: flex; flex-direction: column; gap: 8px; }
 .svc__h { max-width: 15.1em; font-size: clamp(24px, 3.8vh, 38px); font-weight: 600; line-height: 1.15; letter-spacing: -.015em; color: #fff; }
 .svc__p { font-size: clamp(13px, 1.75vh, 16px); line-height: 1.5; color: rgba(226, 232, 240, .66); }
@@ -467,28 +468,24 @@
   gap: clamp(8px, 1.4vh, 12px) clamp(40px, 7.5vw, 112px); }
 .svc__features li { display: flex; align-items: center; gap: 10px; font-size: clamp(13px, 1.7vh, 15px); font-weight: 500; color: rgba(255, 255, 255, .9); }
 .svc__features svg { flex: none; width: 22px; height: 22px; stroke: #8fc0ff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.svc__copy .cta { margin-top: auto; }
-/* "Explore More" = Figma 9585:4683, the same light CTA as the hero: 30% white ring (2.9px, r12.8) around a light pill
-   (#f0f0f0 -> #9cc4ff from 50%), blue 15px label, white 35px arrow chip; 50px tall outer. */
-.services .cta { padding: 2.9px; border-radius: 12.8px; background: rgba(255, 255, 255, .3); }
-.services .cta__in { height: clamp(36px, 5.5vh, 44px); gap: 11.6px; border-radius: 10.5px; font-size: clamp(13px, 1.9vh, 15px);
-  background: linear-gradient(180deg, #f0f0f0 50%, #9cc4ff); color: var(--blue); box-shadow: inset 0 1.16px 0 rgba(255, 255, 255, .25); }
-.services .cta__ico { border-radius: 8px; }
-.services .cta:hover { background: rgba(255, 255, 255, .45); }
-
-/* Visual: dark navy panel with blue/cyan glows (Figma svc__visual), now holding the "Neon Blue Cloud Computing" art
-   (transparent PNG, centred, 91% of the panel height). Figma ends the panel 16.5px short of the container edge. */
-.svc__visual { position: relative; right: calc(16.5 / 1440 * 100vw); overflow: hidden; border-radius: 24px; border: 1px solid rgba(110, 170, 255, .16);
+.svc__copy .btn-p { margin-top: auto; }
+/* Visual: dark navy panel with blue/cyan glows (Figma svc__visual) holding the per-tab art (transparent PNGs, centred,
+   88% of the panel height), stacked; the active tab's image crossfades in over 300ms. Figma ends the panel 16.5px short
+   of the container edge. */
+.svc__visual { grid-column: 2; grid-row: 1; position: relative; right: calc(16.5 / 1440 * 100vw); overflow: hidden; border-radius: 24px; border: 1px solid rgba(110, 170, 255, .16);
   box-shadow: 0 0 60px rgba(18, 102, 223, .18), inset 0 1px 0 rgba(255, 255, 255, .06);
   background:
     radial-gradient(60% 55% at 80% 8%, rgba(46, 124, 246, .55), rgba(34, 93, 185, .41) 17.5%, rgba(23, 62, 123, .28) 35%, transparent 70%),
     radial-gradient(55% 60% at 6% 100%, rgba(91, 203, 242, .32), rgba(46, 101, 121, .16) 35%, transparent 70%),
     radial-gradient(40% 40% at 50% 55%, rgba(18, 102, 223, .25), rgba(9, 51, 112, .13) 37.5%, transparent 75%),
     #0b1226; }
-.svc__visual img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 88%; width: auto; max-width: 92%; object-fit: contain; pointer-events: none; }
+.svc__visual img { position: absolute; left: 50%; top: 50%; translate: -50% -50%; height: 88%; width: auto; max-width: 92%; object-fit: contain; pointer-events: none;
+  opacity: 0; transition: opacity .3s ease; }
+.svc__visual img.is-on { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
-  .svc__panel:not([hidden]) .svc__copy, .svc__panel:not([hidden]) .svc__visual { animation: none; }
+  .svc__panel:not([hidden]) .svc__copy { animation: none; }
+  .svc__visual img { transition: none; }
 }
 </style>
 
@@ -546,6 +543,7 @@
         </button>
       </div>
 
+      <div class="svc__body">
       <!-- Cloud -->
       <div class="svc__panel" id="svc-panel-cloud" role="tabpanel" aria-labelledby="svc-tab-cloud">
         <div class="svc__copy">
@@ -559,9 +557,8 @@
             <li><svg><use href="#i-gear"/></svg>Managed Services &amp; AIOps</li>
             <li><svg><use href="#i-compass"/></svg>Cloud Advisory &amp; Consultation</li>
           </ul>
-          <a class="cta cta--end" href="#services"><span class="cta__in">Explore More<span class="cta__ico"><svg><use href="#pix"/></svg></span></span></a>
+          <a class="btn-p btn-p--dark" href="#services"><span class="btn-p__in">Explore More<span class="btn-p__ico"><svg><use href="#pix"/></svg></span></span></a>
         </div>
-        <div class="svc__visual" aria-hidden="true"><img src="assets/fig-services-cloud.png" alt=""></div>
       </div>
 
       <!-- Digital transformation -->
@@ -577,9 +574,8 @@
             <li><svg><use href="#i-window"/></svg>Portals &amp; apps</li>
             <li><svg><use href="#i-bolt"/></svg>Power Platform solutions</li>
           </ul>
-          <a class="cta cta--end" href="#services"><span class="cta__in">Explore More<span class="cta__ico"><svg><use href="#pix"/></svg></span></span></a>
+          <a class="btn-p btn-p--dark" href="#services"><span class="btn-p__in">Explore More<span class="btn-p__ico"><svg><use href="#pix"/></svg></span></span></a>
         </div>
-        <div class="svc__visual" aria-hidden="true"><img src="assets/fig-services-cloud.png" alt=""></div>
       </div>
 
       <!-- Data & AI -->
@@ -595,9 +591,8 @@
             <li><svg><use href="#i-spark"/></svg>AI &amp; agentic workflows</li>
             <li><svg><use href="#i-eye"/></svg>Video analytics</li>
           </ul>
-          <a class="cta cta--end" href="#services"><span class="cta__in">Explore More<span class="cta__ico"><svg><use href="#pix"/></svg></span></span></a>
+          <a class="btn-p btn-p--dark" href="#services"><span class="btn-p__in">Explore More<span class="btn-p__ico"><svg><use href="#pix"/></svg></span></span></a>
         </div>
-        <div class="svc__visual" aria-hidden="true"><img src="assets/fig-services-cloud.png" alt=""></div>
       </div>
 
       <!-- SAP -->
@@ -613,9 +608,16 @@
             <li><svg><use href="#i-cloud"/></svg>SAP on AWS</li>
             <li><svg><use href="#i-headset"/></svg>Application managed services</li>
           </ul>
-          <a class="cta cta--end" href="#services"><span class="cta__in">Explore More<span class="cta__ico"><svg><use href="#pix"/></svg></span></span></a>
+          <a class="btn-p btn-p--dark" href="#services"><span class="btn-p__in">Explore More<span class="btn-p__ico"><svg><use href="#pix"/></svg></span></span></a>
         </div>
-        <div class="svc__visual" aria-hidden="true"><img src="assets/fig-services-cloud.png" alt=""></div>
+      </div>
+      <!-- One shared visual panel for all four tabs; the image for the active tab crossfades in (Figma per-tab art). -->
+      <div class="svc__visual" aria-hidden="true">
+        <img class="is-on" data-for="svc-panel-cloud" src="assets/fig-services-cloud.png" alt="">
+        <img data-for="svc-panel-digital" src="assets/fig-services-digital.png" alt="" loading="lazy">
+        <img data-for="svc-panel-data" src="assets/fig-services-data.png" alt="" loading="lazy">
+        <img data-for="svc-panel-sap" src="assets/fig-services-sap.png" alt="" loading="lazy">
+      </div>
       </div>
     </div>
   </div>
@@ -626,6 +628,7 @@
   if (!root) return;
   const tabs = [...root.querySelectorAll('.svc__tab')];
   const frame = root.querySelector('.svc__frame');
+  const art = [...root.querySelectorAll('.svc__visual img')];
   const DURATION = 5000; // bar fills in 5s, then the next tab opens
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0, start = performance.now(), paused = false, stopped = reduce, pausedAt = 0;
@@ -639,6 +642,8 @@
       t.style.setProperty('--p', on && !stopped ? '0%' : '100%');
       document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
     });
+    const id = tabs[i].getAttribute('aria-controls');
+    art.forEach((img) => img.classList.toggle('is-on', img.dataset.for === id));
     if (focus) tabs[i].focus();
     start = performance.now();
   };
@@ -675,23 +680,22 @@
 })();
 </script>
 
-<!-- Fold 05 · Industries · Figma 9471:2753 (v2 prototype, 1440 frame; synced Dec 2026 — Figma is the source of truth)
-     - Left card (306 of 1352): letter-spaced "ALL INDUSTRIES" label, 12 industries on a thin vertical track; the selected
-       one gets a blue track segment, a blue chevron and blue text.
-     - Right card: "Industry growth" .sec-title + .sec-sub, then two cards side by side (532:405) — the selected industry and
-       a peek at the next one. In each card the title and text sit at the TOP; the main card has the line illustration
-       (rings + heptagon + blue icon) centred in its lower half; a white arrow tile (black arrow) sits bottom-right of both.
-       Both cards are white with a white hairline edge + soft blue-tinted glass shadow (Figma). Clicking/arrow keys swap both.
-     One-line industry copy is DRAFT (Figma only had Healthcare and Financial Services text).
-     Re-synced Dec 2026 (2nd pass): sub-heading colour #5b6678 / line-height 1.45; panel padding is asymmetric as in Figma
-     (37.5 left, 26 right) and the cards' right padding is tighter so the card copy keeps Figma's line breaks
-     ("…systems that enable / better healthcare outcomes.", "…banking, lending / and insurance.") inside our narrower
-     1296 container (Figma lays this fold out at 1352).
-     Re-synced Dec 4 2026 (3rd pass): Figma replaced the Healthcare illustration (heptagon + heart icon) with a notebook +
-     heartbeat-line drawing on an off-white square, rings drawn over it, sitting at the card's lower-left (x 38.5 of 532.5)
-     — assets/fig-industries-healthcare.png. The other industries keep the ring + heptagon + icon art. -->
+<!-- Fold 05 · Industries · Figma component "Industries section" 9626:192 (variants Industry = Healthcare / Financial Services /
+     Retail / Education / Hospitality; 1440×800 frame). Re-synced Dec 5 2026 — Figma is the source of truth.
+     - Five industries only (Technology renamed Hospitality; the other seven were removed from markup and data).
+     - Left card (306 of 1352): letter-spaced "ALL INDUSTRIES" label, then five 64px rows on a thin vertical track with hairline
+       dividers (16px Medium ink-950). The active row gets a light-blue rounded highlight (#eef4fd, 56px tall, inset 4px),
+       a 3px blue bar on the track, a chevron and Semi Bold blue text. At the bottom: "Don’t see your industry?" (13px grey)
+       + "Talk to us →" (14px Semi Bold blue link to #contact).
+     - Right card: "Industry growth" .sec-title + .sec-sub, then the main card (active industry: title, one-liner, illustration
+       at x 38 / y 174, 360×240 of the 532.5×478.5 card) and the "next" card (next industry: title, one-liner and a smaller
+       illustration, 260×173 at x 26 / y 227 of 405×478, 90% opacity). Hospitality's next is Healthcare.
+     - Illustrations are on white backgrounds and are fitted (object-fit: contain), never cropped; they crossfade on change.
+       Healthcare keeps its square notebook drawing (assets/fig-industries-healthcare.png); the others are Figma image
+       nodes 9557:4344–4347 (assets/fig-industries-{financial-services,retail,education,hospitality}.png).
+     - Clicking a list row switches; clicking the next card advances; Up/Down arrows move through the list. -->
 <style>
-.industries { --ind-line: #e8edf4; }
+.industries { --ind-line: #e8edf4; --ind-div: #e6ecf4; }
 .ind {
   display: grid; grid-template-columns: minmax(0, 306fr) minmax(0, 1024fr); gap: clamp(16px, 1.55vw, 28px);
   height: min(760px, var(--fold-inner)); align-items: stretch;
@@ -701,22 +705,32 @@
 
 /* Left: industry list on a track */
 .ind__nav { display: flex; flex-direction: column; padding: clamp(20px, 3.4vh, 40px) clamp(20px, 2.2vw, 36px); }
-.ind__label { font-size: clamp(12px, 1.5vh, 15px); font-weight: 500; letter-spacing: .2em; color: var(--c-text); }
-.ind__list { list-style: none; margin: clamp(14px, 3vh, 36px) 0 0; padding: 0; flex: 1; min-height: 0;
-  display: flex; flex-direction: column; justify-content: space-between; border-left: 1px solid var(--ind-line); }
-/* Figma: unselected text 33px in from the track; selected = chevron at 23px + 8px gap, text at 49px. */
-.ind__item { position: relative; display: flex; align-items: center; gap: 0; width: 100%; border: 0; background: none; text-align: left;
-  padding: clamp(2px, .5vh, 6px) 0 clamp(2px, .5vh, 6px) clamp(24px, 2.3vw, 36px); transition: color .2s ease, padding .25s ease;
-  font-size: clamp(14px, 1.75vh, 18px); font-weight: 500; color: #3a4558; line-height: 1.2; }
-.ind__item::before { content: ""; position: absolute; left: -1px; top: -4px; bottom: -4px; width: 2px; border-radius: 2px;
-  background: var(--c-blue); transform: scaleY(0); transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
-.ind__item:hover { color: var(--c-blue); }
-.ind__item[aria-pressed="true"] { color: var(--c-blue); }
+.ind__label { font-size: 12px; font-weight: 500; letter-spacing: .2em; color: #101827; }
+.ind__list { list-style: none; margin: clamp(14px, 3vh, 32px) 0 0; padding: 0; flex: 1; min-height: 0;
+  border-left: 1px solid var(--ind-line); }
+.ind__list li + li .ind__item { box-shadow: inset 0 1px 0 var(--ind-div); } /* hairline divider between rows */
+/* Figma: row 64px; unselected text 19px in from the track; selected = chevron at 15px + 6px gap, text at 39px. */
+.ind__item { position: relative; display: flex; align-items: center; width: 100%; height: 64px; border: 0; background: none;
+  text-align: left; padding: 0 12px 0 19px; font-size: 16px; font-weight: 500; line-height: 1.2; color: #030712;
+  transition: color .2s ease, padding .25s ease; }
+.ind__item > * { position: relative; z-index: 1; }
+/* Active highlight (behind the text) and the 3px bar on the track. */
+.ind__item::after { content: ""; position: absolute; left: -1px; right: 0; top: 4px; bottom: 4px; border-radius: 8px;
+  background: #eef4fd; opacity: 0; transition: opacity .25s ease; }
+.ind__item::before { content: ""; position: absolute; z-index: 1; left: -1px; top: 4px; bottom: 4px; width: 3px; border-radius: 2px;
+  background: #1263dc; transform: scaleY(0); transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.ind__item:hover { color: #1266df; }
+.ind__item[aria-pressed="true"] { color: #1266df; font-weight: 600; padding-left: 15px; }
+.ind__item[aria-pressed="true"]::after { opacity: 1; }
 .ind__item[aria-pressed="true"]::before { transform: scaleY(1); }
 .ind__pix { width: 0; height: 18px; flex: none; overflow: hidden; transition: width .25s ease, margin .25s ease; }
-.ind__item[aria-pressed="true"] { padding-left: clamp(16px, 1.6vw, 24px); }
-.ind__item[aria-pressed="true"] .ind__pix { width: 18px; margin-right: 8px; }
-.ind__item:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 2px; border-radius: 6px; }
+.ind__item[aria-pressed="true"] .ind__pix { width: 18px; margin-right: 6px; }
+.ind__item:focus-visible { outline: 2px solid var(--c-blue); outline-offset: -2px; border-radius: 8px; }
+.ind__more { flex: none; display: flex; flex-direction: column; gap: 6px; margin-top: 16px; }
+.ind__more-q { font-size: 13px; color: #4b5563; }
+.ind__more-a { align-self: flex-start; font-size: 14px; font-weight: 600; color: #1266df; text-decoration: none; }
+.ind__more-a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ind__more-a:focus-visible { outline: 2px solid var(--c-blue); outline-offset: 2px; border-radius: 4px; }
 
 /* Right: heading + two cards */
 .industries .ind__panel { display: flex; flex-direction: column; padding: clamp(22px, 4vh, 48px) clamp(18px, 1.8vw, 28px) clamp(22px, 4vh, 48px) clamp(24px, 2.6vw, 40px); }
@@ -730,7 +744,7 @@
 .industries .ind__card.card { background: #fff; border: 1px solid rgba(255, 255, 255, .85);
   box-shadow: 0 2px 6px rgba(24, 58, 130, .05), 0 10px 34px -6px rgba(24, 58, 130, .14), inset 0 1px 0 rgba(255, 255, 255, .9); }
 .industries .ind__card.card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(24, 58, 130, .07), 0 18px 40px -6px rgba(24, 58, 130, .2); }
-.ind__card-title { position: relative; z-index: 1; font-size: clamp(24px, 3.9vh, 42px); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; color: var(--c-blue); }
+.ind__card-title { position: relative; z-index: 1; font-size: clamp(24px, 3.9vh, 42px); font-weight: 600; letter-spacing: -.015em; line-height: 1.15; color: #1263dc; }
 .ind__card--main { padding-right: clamp(14px, 1.5vw, 24px); }
 .ind__card--peek { padding-right: clamp(8px, .8vw, 14px); }
 .ind__card--peek .ind__card-title { font-size: clamp(20px, 3.3vh, 34px); padding-right: 20%; overflow-wrap: anywhere; }
@@ -743,58 +757,48 @@
 .ind__card:hover .ind__go { color: var(--c-blue); box-shadow: inset 0 0 0 1px var(--c-blue), 0 8px 20px rgba(18, 99, 220, .18); transform: translateX(3px); }
 .ind__go svg { width: 18px; height: 18px; }
 .ind__card--peek .ind__go { right: clamp(12px, 1.1vw, 20px); bottom: clamp(22px, 5vh, 50px); }
-/* Illustration: centred horizontally (a little left of centre), in the space below the text (non-healthcare industries). */
-.ind__art { position: absolute; left: 44%; bottom: 13.5%; translate: -50% 0; height: 48%; max-height: 300px; aspect-ratio: 244 / 229; pointer-events: none; }
-/* Healthcare (Figma, Dec 4): a 244×244 frame at x 38.5 / y 172.5 of the 532.5×478.5 card — notebook + heartbeat line
-   illustration on an off-white square with the dotted/solid rings over it (exported as one image). */
-.ind__art-img { position: absolute; left: 7.23%; bottom: 13%; height: 51%; max-height: 320px; aspect-ratio: 1; width: auto; pointer-events: none; }
-.ind__card--main:not(.is-healthcare) .ind__art-img, .ind__card--main.is-healthcare .ind__art { display: none; }
-.ind__art .icon { color: var(--c-blue); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* Illustration box (Figma: main 360×240 at x 38 / y 174 of 532.5×478.5; next 260×173 at x 26 / y 227 of 405×478).
+   Images sit on white, so they are fitted inside the box (contain, anchored left), never cropped. */
+   The box is a flex item under the text (never overlaps it): Figma's share of the card height, pushed to the bottom, and
+   allowed to shrink when the copy wraps more at tall viewports. */
+.ind__card-text { margin-bottom: clamp(12px, 3vh, 32px); }
+.ind__media { position: relative; z-index: 0; align-self: flex-start; min-height: 0; margin-top: auto; pointer-events: none; }
+.ind__card--main .ind__media { flex: 0 1 50.2%; width: 74%; margin-left: clamp(8px, .85vw, 14px); margin-bottom: clamp(20px, 5.2vh, 56px); }
+.ind__card--peek .ind__media { flex: 0 1 36.3%; width: 71%; margin-bottom: clamp(24px, 6.9vh, 72px); opacity: .9; }
+.ind__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: left bottom;
+  border-radius: 12px; transition: opacity .4s ease; }
+.ind__media img.is-entering { opacity: 0; }
 
 .ind__swap { animation: ind-in .45s cubic-bezier(.22, 1, .36, 1) both; }
-.ind__card--peek.ind__swap { animation-delay: .06s; }
-@keyframes ind-in { from { opacity: 0; translate: 0 12px; } to { opacity: 1; translate: 0 0; } }
-@media (prefers-reduced-motion: reduce) { .ind__swap { animation: none; } }
+.ind__card--peek .ind__swap { animation-delay: .06s; }
+@keyframes ind-in { from { opacity: 0; translate: 0 10px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ind__swap { animation: none; }
+  .ind__media img, .ind__item, .ind__item::before, .ind__item::after, .ind__pix { transition: none; }
+}
 </style>
 
-<!-- Icons: pixel arrow + one stroke icon per industry -->
+<!-- Icons: chevron + arrow -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="ind-pix" viewBox="0 0 18 18"><path d="M7.5 5.25 11.25 9 7.5 12.75" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="ind-go" viewBox="0 0 18 18"><path d="M3.4 9h11.2M10.5 4.5 15 9l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-    <symbol id="ind-healthcare" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/><path d="M7.5 12h2.3l1.4-2.4 2 4.6 1.4-2.2h2"/></symbol>
-    <symbol id="ind-finance" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v4c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><path d="M9 17c0 1.7 2.7 3 6 3s6-1.3 6-3v-4c0-1.7-2.7-3-6-3"/></symbol>
-    <symbol id="ind-retail" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 10V6.5a3 3 0 0 1 6 0V10"/></symbol>
-    <symbol id="ind-education" viewBox="0 0 24 24"><path d="M2.5 9 12 4.5 21.5 9 12 13.5 2.5 9Z"/><path d="M6.5 11v4.2c0 1.6 2.5 3.3 5.5 3.3s5.5-1.7 5.5-3.3V11M21.5 9v5"/></symbol>
-    <symbol id="ind-technology" viewBox="0 0 24 24"><path d="M10 18h4M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.4 10.9V16h6.8v-2.1A6 6 0 0 0 12 3Z"/><path d="M17.5 6.5H21M17.5 10.5H21M19 6.5v4"/></symbol>
-    <symbol id="ind-manufacturing" viewBox="0 0 24 24"><path d="M3 20V10.5l5 3v-3l5 3V6h4.5v14H3Z"/><path d="M7 17h2M11.5 17h2"/></symbol>
-    <symbol id="ind-government" viewBox="0 0 24 24"><path d="M3.5 9h17L12 4 3.5 9Z"/><path d="M6 9v8M10 9v8M14 9v8M18 9v8M3.5 20h17"/></symbol>
-    <symbol id="ind-energy" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z"/></symbol>
-    <symbol id="ind-legal" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7 2.5 13h5L5 7ZM19 7l-2.5 6h5L19 7Z"/></symbol>
-    <symbol id="ind-software" viewBox="0 0 24 24"><path d="m9 7-5 5 5 5M15 7l5 5-5 5M13 5l-2 14"/></symbol>
-    <symbol id="ind-marketing" viewBox="0 0 24 24"><path d="M4 10v4h3l8 4.5V5.5L7 10H4Z"/><path d="M18.5 9a4 4 0 0 1 0 6M7 14l1 5h2.5l-1-5"/></symbol>
-    <symbol id="ind-startups" viewBox="0 0 24 24"><path d="M14.5 3.5c3 0 6 3 6 6-1.8 4-5.6 7.2-8 8.3l-5.3-5.3c1.1-2.4 4.3-6.2 7.3-9Z"/><circle cx="15" cy="9" r="1.6"/><path d="M8.5 15.5 4 20M6 13l-2.5.5L3 16M11 18l-.5 2.5L8 21"/></symbol>
-  </g>
 </svg>
 
-<section class="industries fold" id="industries" data-figma="9471:2753">
+<section class="industries fold" id="industries" data-figma="9626:192">
   <div class="ind container">
     <nav class="ind__nav card" aria-label="All industries">
       <p class="ind__label">ALL INDUSTRIES</p>
       <ul class="ind__list">
-        <li><button class="ind__item" type="button" aria-pressed="true"><svg class="ind__pix"><use href="#ind-pix"/></svg>Healthcare</button></li>
-        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Financial Services</button></li>
-        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Retail</button></li>
-        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Education</button></li>
-        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Technology</button></li>
-        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Manufacturing</button></li>
-        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Government</button></li>
-        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Energy</button></li>
-        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Legal (Law Firms)</button></li>
-        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Software Development</button></li>
-        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Marketing Agencies</button></li>
-        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg>Startups</button></li>
+        <li><button class="ind__item" type="button" aria-pressed="true"><svg class="ind__pix"><use href="#ind-pix"/></svg><span>Healthcare</span></button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg><span>Financial Services</span></button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg><span>Retail</span></button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg><span>Education</span></button></li>
+        <li><button class="ind__item" type="button" aria-pressed="false"><svg class="ind__pix"><use href="#ind-pix"/></svg><span>Hospitality</span></button></li>
       </ul>
+      <div class="ind__more">
+        <p class="ind__more-q">Don’t see your industry?</p>
+        <a class="ind__more-a" href="#contact">Talk to us →</a>
+      </div>
     </nav>
 
     <div class="ind__panel card">
@@ -803,26 +807,16 @@
         <p class="sec-sub">We deliver smart technology solutions that help businesses improve efficiency, simplify operations, and grow faster.</p>
       </div>
       <div class="ind__cards" aria-live="polite">
-        <a class="ind__card card ind__card--main is-healthcare" href="#industries">
+        <a class="ind__card card ind__card--main" href="#industries" aria-label="Explore Healthcare">
           <h3 class="ind__card-title" data-f="title">Healthcare</h3>
-          <svg class="ind__art" viewBox="0 0 244 229" aria-hidden="true">
-            <g fill="none" stroke="#1263dc" stroke-width="1">
-              <circle cx="121.5" cy="114.4" r="113.9" stroke-opacity=".18" stroke-dasharray="2 5"/>
-              <circle cx="121.5" cy="114.4" r="97.6" stroke-opacity=".35"/>
-              <path d="M121.5 37.1 181.5 65.6 196.7 130.6 155 182.5H88L46.3 130.6 61.5 65.6Z" stroke-opacity=".14" fill="#fff"/>
-              <path d="M0 114.4H46.8M197.2 114.4H244" stroke-opacity=".16"/>
-            </g>
-            <circle cx="188.6" cy="26.9" r="3" fill="#1263dc" fill-opacity=".35"/>
-            <circle cx="44.2" cy="144.9" r="3.5" fill="#fff" stroke="#1263dc" stroke-opacity=".35"/>
-            <use class="icon" href="#ind-healthcare" data-f="icon" x="102" y="95" width="39" height="39"/>
-          </svg>
-          <img class="ind__art-img" src="assets/fig-industries-healthcare.png" alt="" aria-hidden="true">
           <p class="ind__card-text" data-f="text">Patient-centred platforms and connected systems that enable better healthcare outcomes.</p>
+          <div class="ind__media" aria-hidden="true"><img src="assets/fig-industries-healthcare.png" alt=""></div>
           <span class="ind__go" aria-hidden="true"><svg><use href="#ind-go"/></svg></span>
         </a>
-        <a class="ind__card card ind__card--peek" href="#industries">
+        <a class="ind__card card ind__card--peek" href="#industries" aria-label="Next: Financial Services">
           <h3 class="ind__card-title" data-f="title">Financial Services</h3>
           <p class="ind__card-text" data-f="text">Secure, resilient platforms for banking, lending and insurance.</p>
+          <div class="ind__media" aria-hidden="true"><img src="assets/fig-industries-financial-services.png" alt=""></div>
           <span class="ind__go" aria-hidden="true"><svg><use href="#ind-go"/></svg></span>
         </a>
       </div>
@@ -834,38 +828,53 @@
 (() => {
   const root = document.getElementById('industries');
   if (!root) return;
-  // Draft one-liners (Figma only had copy for Healthcare and Financial Services).
   const DATA = [
-    ['Healthcare', 'healthcare', 'Patient-centred platforms and connected systems that enable better healthcare outcomes.'],
-    ['Financial Services', 'finance', 'Secure, resilient platforms for banking, lending and insurance.'],
-    ['Retail', 'retail', 'Unified commerce, inventory and customer data in one view.'],
-    ['Education', 'education', 'Arivoo runs universities, schools and learning programmes end to end.'],
-    ['Technology', 'technology', 'Your path to ISO 27001 and SOC 2 compliance.'],
-    ['Manufacturing', 'manufacturing', 'Connected plants, predictive maintenance and secure operations.'],
-    ['Government', 'government', 'Sovereign cloud and e-governance services citizens can trust.'],
-    ['Energy', 'energy', 'Asset tracking and analytics for resilient energy operations.'],
-    ['Legal (Law Firms)', 'legal', 'Confidential document workflows and secure client data.'],
-    ['Software Development', 'software', 'DevSecOps pipelines that ship faster and safer.'],
-    ['Marketing Agencies', 'marketing', 'Data, automation and AI that scale your client work.'],
-    ['Startups', 'startups', 'From MVP to scale on a cloud foundation built to grow.'],
+    ['Healthcare', 'Patient-centred platforms and connected systems that enable better healthcare outcomes.', 'assets/fig-industries-healthcare.png'],
+    ['Financial Services', 'Secure, resilient platforms for banking, lending and insurance.', 'assets/fig-industries-financial-services.png'],
+    ['Retail', 'Unified commerce, inventory and customer data in one view.', 'assets/fig-industries-retail.png'],
+    ['Education', 'Arivoo runs universities, schools and learning programmes end to end.', 'assets/fig-industries-education.png'],
+    ['Hospitality', 'Guest-first platforms for bookings, operations and loyalty across hotels and travel.', 'assets/fig-industries-hospitality.png'],
   ];
   const items = [...root.querySelectorAll('.ind__item')];
   const main = root.querySelector('.ind__card--main');
   const peek = root.querySelector('.ind__card--peek');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+
+  // Warm the cache so swaps don't wait on the network.
+  DATA.forEach((d) => { const im = new Image(); im.src = d[2]; });
+
+  // Crossfade: lay the new image over the old one, fade it in, then drop everything under it.
+  const swapImage = (card, src) => {
+    const box = card.querySelector('.ind__media');
+    const next = document.createElement('img');
+    next.alt = ''; next.className = 'is-entering'; next.src = src;
+    box.appendChild(next);
+    const reveal = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (next.parentNode !== box) return;
+      next.classList.remove('is-entering');
+      const prune = () => { let p = next.previousElementSibling; while (p) { const q = p.previousElementSibling; p.remove(); p = q; } };
+      if (reduce.matches) prune(); else setTimeout(prune, 450);
+    }));
+    if (next.complete) reveal(); else { next.onload = reveal; next.onerror = reveal; }
+  };
 
   const fill = (card, d) => {
-    card.querySelector('[data-f="title"]').textContent = d[0];
-    card.querySelector('[data-f="text"]').textContent = d[2];
-    const icon = card.querySelector('[data-f="icon"]');
-    if (icon) icon.setAttribute('href', '#ind-' + d[1]);
-    card.classList.toggle('is-healthcare', d[1] === 'healthcare'); // Figma's notebook illustration (healthcare only)
-    card.setAttribute('aria-label', 'Explore ' + d[0]);
-    card.classList.remove('ind__swap'); void card.offsetWidth; card.classList.add('ind__swap');
+    ['title', 'text'].forEach((f, k) => {
+      const el = card.querySelector(`[data-f="${f}"]`);
+      el.textContent = d[k];
+      el.classList.remove('ind__swap'); void el.offsetWidth; el.classList.add('ind__swap');
+    });
+    swapImage(card, d[2]);
   };
   const select = (i, focus) => {
-    items.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-    fill(main, DATA[i]);
-    fill(peek, DATA[(i + 1) % DATA.length]);
+    if (i !== current) {
+      current = i;
+      items.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+      const n = DATA[(i + 1) % DATA.length];
+      fill(main, DATA[i]); main.setAttribute('aria-label', 'Explore ' + DATA[i][0]);
+      fill(peek, n); peek.setAttribute('aria-label', 'Next: ' + n[0]);
+    }
     if (focus) items[i].focus();
   };
   items.forEach((b, i) => {
@@ -876,12 +885,8 @@
       e.preventDefault(); select((i + d + items.length) % items.length, true);
     });
   });
-  // The peek card opens the next industry.
-  peek.addEventListener('click', (e) => {
-    e.preventDefault();
-    const i = items.findIndex((b) => b.getAttribute('aria-pressed') === 'true');
-    select((i + 1) % items.length);
-  });
+  // The next card opens the next industry (Hospitality → Healthcare).
+  peek.addEventListener('click', (e) => { e.preventDefault(); select((current + 1) % items.length); });
 })();
 </script>
 
@@ -968,7 +973,10 @@
        loaded weight), "Improvement in cash forecasting" on one line, and "Read case study" — all stacked at the bottom-left.
      - Side cards are shorter (≈187/190px, content height) and sit 81px below the card top with a 47px gap; their glass
        is a 44° gradient rgba(20,26,40,.9) → rgba(18,99,220,.9) with a .5px white/30% edge, 7px blur, deep shadow.
-       Copy 18px/14px (text rgba(226,232,240,.66)); CTA 27px below the text. -->
+       Copy 18px/14px (text rgba(226,232,240,.66)); CTA 27px below the text.
+     Sync 2026-12-05 (Figma button decisions, frame 9471:2525): "Read case study" is the shared Primary · Dark button
+     (base.css BUTTONS v4); "View More", "Read cloud case study" and "Visit Arivoo" are Secondary · Dark with arrow.
+     Old .cta--soft / .outcomes__more sizing removed. -->
 <style>
 .outcomes {
   --o-title: clamp(32px, 5.4vh, 60px); /* = .sec-title font-size in base.css */
@@ -981,11 +989,6 @@
 .outcomes__inner { height: var(--fold-inner); padding-top: var(--o-top); display: flex; flex-direction: column; gap: var(--o-gap); }
 .outcomes__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-left: clamp(16px, 2.15vw, 34px); }
 .outcomes__head .sec-title { white-space: nowrap; }
-/* "View More": soft-dark, no icon tile — label + plain 14px arrow (Figma h32, 14px side padding, 10px gap). */
-.outcomes .outcomes__more .cta__in { height: 32px; padding: 0 14px; gap: 10px; font-size: 13px; }
-.outcomes__more svg { width: 14px; height: 14px; transition: translate .2s ease; }
-.outcomes__more:hover svg { translate: 2px 0; }
-
 /* Figma (1296 container): featured card 0–983.5; side cards 888–1296 (408 wide) overlap it by ~96px. */
 .outcomes__grid { display: grid; grid-template-columns: minmax(0, 888fr) minmax(0, 95.5fr) minmax(0, 312.5fr); align-items: start; }
 
@@ -1005,7 +1008,7 @@
 .outcomes__headline { max-width: 11.8em; font-size: clamp(24px, 4.5vh, 50px); font-weight: 500; line-height: 1.167; letter-spacing: -.02em; color: #fff; }
 .outcomes__stat-value { margin-top: clamp(6px, 1.5vh, 16px); font-size: clamp(52px, 10.1vh, 110px); font-weight: 700; line-height: .82; letter-spacing: -.021em; color: #fff; }
 .outcomes__stat-label { margin-top: clamp(14px, 3.9vh, 42px); font-size: clamp(14px, 2.25vh, 22px); font-weight: 400; line-height: 1.22; color: #e2e8f0; }
-.outcomes__feature > .cta { margin-top: clamp(18px, 5.75vh, 62px); }
+.outcomes__feature > .btn-p { margin-top: clamp(18px, 5.75vh, 62px); }
 
 .outcomes__side { grid-column: 2 / 4; grid-row: 1; z-index: 2; margin-top: calc(var(--o-h) * .142);
   display: flex; flex-direction: column; gap: calc(var(--o-h) * .082); line-height: 1.3; }
@@ -1023,18 +1026,14 @@
 .outcomes .outcomes__card.card-dark:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .5); }
 .outcomes__card-title { font-size: clamp(16px, 2.25vh, 21px); font-weight: 600; line-height: 1.156; color: #fff; }
 .outcomes__card-text { font-size: clamp(13px, 1.75vh, 16px); font-weight: 400; line-height: 1.2; color: rgba(226, 232, 240, .66); }
-.outcomes__card .cta { margin-top: clamp(8px, 1.9vh, 20px); }
-/* "Soft dark" CTA: 13px label, 24px icon tile, 4px inset. */
-.outcomes .cta--soft .cta__in { height: clamp(30px, 4vh, 36px); font-size: 13px; padding: 0 4px 0 14px; }
-.outcomes .cta--soft .cta__ico { border-radius: 6px; }
-.outcomes .cta--soft .cta__ico svg { width: 14px; height: 14px; }
+.outcomes__card .btn-s { margin-top: clamp(8px, 1.9vh, 20px); }
 </style>
 
 <section class="outcomes fold is-dark" id="case-studies" data-figma="9471:2801">
   <div class="outcomes__inner container">
     <div class="outcomes__head">
       <h2 class="sec-title">Case Studies</h2>
-      <a class="cta cta--soft cta--end outcomes__more" href="#case-studies"><span class="cta__in">View More<svg aria-hidden="true"><use href="#pix"/></svg></span></a>
+      <a class="btn-s btn-s--dark outcomes__more" href="#case-studies">View More<svg aria-hidden="true"><use href="#pix"/></svg></a>
     </div>
 
     <div class="outcomes__grid">
@@ -1043,19 +1042,19 @@
         <h3 class="outcomes__headline">From fragmented cash positions to a clear, connected forecast.</h3>
         <p class="outcomes__stat-value">30%</p>
         <p class="outcomes__stat-label">Improvement in cash forecasting</p>
-        <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read case study</span></a>
+        <a class="btn-p btn-p--dark" href="#case-studies"><span class="btn-p__in">Read case study<span class="btn-p__ico"><svg><use href="#pix"/></svg></span></span></a>
       </article>
 
       <div class="outcomes__side">
         <article class="outcomes__card card-dark">
           <h3 class="outcomes__card-title">Building a resilient foundation for mission-critical operations.</h3>
           <p class="outcomes__card-text">A secure cloud architecture designed for agility, continuity, and scale.</p>
-          <a class="cta cta--soft" href="#case-studies"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Read cloud case study</span></a>
+          <a class="btn-s btn-s--dark" href="#case-studies">Read cloud case study<svg aria-hidden="true"><use href="#pix"/></svg></a>
         </article>
         <article class="outcomes__card card-dark">
           <h3 class="outcomes__card-title">Connecting the entire learning journey through Arivoo.</h3>
           <p class="outcomes__card-text">One digital ecosystem for institutions and seamless student experiences.</p>
-          <a class="cta cta--soft" href="#solutions"><span class="cta__in"><span class="cta__ico"><svg><use href="#pix"/></svg></span>Visit Arivoo</span></a>
+          <a class="btn-s btn-s--dark" href="#solutions">Visit Arivoo<svg aria-hidden="true"><use href="#pix"/></svg></a>
         </article>
       </div>
     </div>
@@ -1078,7 +1077,9 @@
      shadow (inset highlight only); "5" centred vertically 30px in, its label 66px from the tile's number edge and ~13px
      below centre; the copy column starts at 215/641 of the tile (400 wide).
      Re-synced Dec 4 2026 (3rd pass): Figma dropped "5 offices in 4 countries" from the stat tile. "International
-     presence" + its line now sit at the tile's top-left (title 18.4px, text 13px) and the city chips at the bottom-left. -->
+     presence" + its line now sit at the tile's top-left (title 18.4px, text 13px) and the city chips at the bottom-left.
+     Sync 2026-12-05 (Figma button decisions, frame 9471:2525): "Discover Adamas" is the shared Primary · Light button
+     (base.css BUTTONS v4, arrow on the right). -->
 <style>
 .about__grid {
   display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr));
@@ -1147,7 +1148,7 @@
       <img src="assets/ai-team-laptop.jpg" alt="Adamas team collaborating around a laptop">
       <h2 class="sec-title">Why organisations<br>choose Adamas</h2>
       <p class="sec-sub">Enterprise technology expertise, strategic thinking and implementation capability across cloud, SAP, AI, data and digital platforms — with senior practitioners accountable from strategy to delivery.</p>
-      <a class="cta" href="#contact"><span class="cta__in"><span class="cta__ico"><svg aria-hidden="true"><use href="#pix"/></svg></span>Discover Adamas</span></a>
+      <a class="btn-p" href="#contact"><span class="btn-p__in">Discover Adamas<span class="btn-p__ico"><svg aria-hidden="true"><use href="#pix"/></svg></span></span></a>
     </div>
 
     <article class="about__card about__card--1 card">
@@ -1207,7 +1208,17 @@
      illustration (assets/fig-excellence-panel.jpg) for every item — Figma has no per-item visuals.
      Figma sync 4 Dec: visual panel shrunk to 542×417 (= the accordion height), pushed to the right edge
      (row is space-between) and vertically centred on the accordion; open item title padding 20 (not 24);
-     the last item has no bottom rule. -->
+     the last item has no bottom rule.
+     Sync 2026-12-05 (Figma component "Tech excellence section" 9623:174, Open=Customised/Proven/Certified/Comprehensive ×
+     Progress=Start/Full):
+     - Per-item art in the visual panel: Customised fig-excellence-customised.jpg (9534:4286), Proven fig-excellence-proven.jpg
+       (9534:4285), Certified fig-excellence-certified.jpg (9534:4284), Comprehensive keeps fig-excellence-panel.jpg. The four
+       images are stacked and the open item's image crossfades in (400ms).
+     - Auto-advance: the open item's 3px line is now a faint track (blue 18%, ::before) with a solid blue fill (::after,
+       scaleY(--fill)) that grows top→bottom linearly over 5s; when full the next item opens (loops). Clicking an item opens it
+       and restarts its fill. The timer pauses while the pointer is over the accordion/visual row (not the whole
+       full-viewport fold, which would pause it almost always), while keyboard focus (:focus-visible) is
+       inside it, and while the section is off-screen. prefers-reduced-motion: no auto-advance, line shown full. -->
 <style>
 /* --x-title mirrors the .sec-title size in base.css; used only to size the visual panel (Figma 542×417 at 800 tall). */
 .excel {
@@ -1223,9 +1234,13 @@
 .excel__acc { min-width: 0; }
 .excel__item { position: relative; border-bottom: 1px solid #e5e7eb; }
 .excel__item:last-child { border-bottom: 0; }
-.excel__item::before { content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: 3px; border-radius: 2px; background: var(--blue);
-  opacity: 0; transform: scaleY(.4); transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1); }
+/* Open item line = Figma "Active bar": faint blue track (::before) + solid blue fill (::after) that grows top→bottom with
+   the 5s auto-advance timer (JS sets --fill 0→1 on the open item). */
+.excel__item::before, .excel__item::after { content: ""; position: absolute; left: 0; top: 0; bottom: -1px; width: 3px; border-radius: 2px; opacity: 0; }
+.excel__item::before { background: rgba(18, 102, 223, .18); transform: scaleY(.4); transition: opacity .3s ease, transform .35s cubic-bezier(.22, 1, .36, 1); }
+.excel__item::after { background: var(--blue); transform-origin: top; transform: scaleY(var(--fill, 0)); transition: opacity .3s ease; }
 .excel__item.is-open::before { opacity: 1; transform: none; }
+.excel__item.is-open::after { opacity: 1; }
 .excel__h { margin: 0; }
 .excel__btn {
   display: flex; align-items: center; gap: 10px; width: 100%; margin: 0; border: 0; background: none; text-align: left;
@@ -1248,9 +1263,11 @@
 
 /* Visual panel (Figma 542×417): the shared light surface */
 .excel__stage { position: relative; height: var(--x-panel); border-radius: 24px; background: #eaf2ff; overflow: hidden; }
-.excel__stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.excel__stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease; }
+.excel__stage > img.is-on { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
-  .excel__panel, .excel__chev, .excel__item::before, .excel__body, .excel__btn { transition: none; }
+  .excel__panel, .excel__chev, .excel__item::before, .excel__item::after, .excel__body, .excel__btn, .excel__stage > img { transition: none; }
+  .excel__item::after { transform: none; }
 }
 </style>
 
@@ -1278,26 +1295,57 @@
       </div>
 
       <div class="excel__stage">
-        <img src="assets/fig-excellence-panel.jpg" alt="Isometric illustration of a glass platform with a gear, settings sliders, app grid and code tiles">
+        <img class="is-on" data-vis="1" src="assets/fig-excellence-customised.jpg" alt="Isometric illustration of a glass platform with a gear, settings sliders, app grid and code tiles">
+        <img data-vis="2" src="assets/fig-excellence-proven.jpg" alt="Isometric illustration of an award rosette with a star on a podium, framed by laurels" loading="lazy">
+        <img data-vis="3" src="assets/fig-excellence-certified.jpg" alt="Isometric illustration of a shield with a check mark beside a certificate with a seal" loading="lazy">
+        <img data-vis="4" src="assets/fig-excellence-panel.jpg" alt="Isometric illustration of a glass platform with a gear, settings sliders, app grid and code tiles" loading="lazy">
       </div>
     </div>
   </div>
 </section>
 <script>
 (function () {
-  var acc = document.querySelector('[data-excel-acc]');
+  var root = document.getElementById('excellence');
+  var acc = root && root.querySelector('[data-excel-acc]');
   if (!acc) return;
-  var btns = acc.querySelectorAll('.excel__btn');
-  function open(btn) {
-    btns.forEach(function (b) {
-      var on = b === btn, item = b.closest('.excel__item'), pan = document.getElementById(b.getAttribute('aria-controls'));
+  var btns = Array.prototype.slice.call(acc.querySelectorAll('.excel__btn'));
+  var art = Array.prototype.slice.call(root.querySelectorAll('.excel__stage > img'));
+  var DURATION = 5000; // each item stays open 5s while its line fills, then the next one opens
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = 0, elapsed = 0, last = 0, raf = 0;
+  var hover = false, focused = false, visible = false;
+
+  function setFill(p) { btns[current].closest('.excel__item').style.setProperty('--fill', p.toFixed(4)); }
+  function open(i) {
+    current = i; elapsed = 0;
+    btns.forEach(function (b, j) {
+      var on = j === i, item = b.closest('.excel__item'), pan = document.getElementById(b.getAttribute('aria-controls'));
       b.setAttribute('aria-expanded', on ? 'true' : 'false');
       item.classList.toggle('is-open', on);
+      item.style.setProperty('--fill', on && reduce ? '1' : '0');
       if (on) pan.removeAttribute('inert'); else pan.setAttribute('inert', '');
     });
+    var vis = btns[i].getAttribute('data-vis');
+    art.forEach(function (img) { img.classList.toggle('is-on', img.getAttribute('data-vis') === vis); });
   }
+
+  // Timer: rAF accumulates time only while running (visible, no hover, no keyboard focus inside).
+  function running() { return !reduce && visible && !hover && !focused; }
+  function tick(now) {
+    raf = 0;
+    if (!running()) return;
+    elapsed += Math.max(0, Math.min(now - last, 100)); // cap so a throttled/background frame never skips an item
+    last = now;
+    if (elapsed >= DURATION) open((current + 1) % btns.length); else setFill(elapsed / DURATION);
+    raf = requestAnimationFrame(tick);
+  }
+  function sync() {
+    if (running() && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    else if (!running() && raf) { cancelAnimationFrame(raf); raf = 0; }
+  }
+
   btns.forEach(function (b, i) {
-    b.addEventListener('click', function () { open(b); });
+    b.addEventListener('click', function () { open(i); sync(); });
     b.addEventListener('keydown', function (e) {
       var k = e.key, n = btns.length, j = null;
       if (k === 'ArrowDown') j = (i + 1) % n; else if (k === 'ArrowUp') j = (i - 1 + n) % n;
@@ -1305,6 +1353,20 @@
       if (j !== null) { e.preventDefault(); btns[j].focus(); }
     });
   });
+  // Hover pause is scoped to the content row (accordion + visual): the fold is a full viewport, so "pointer over the
+  // section" would hold the timer almost permanently for mouse users.
+  var row = root.querySelector('.excel__row');
+  row.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') { hover = true; sync(); } });
+  row.addEventListener('pointerleave', function () { hover = false; sync(); });
+  // Keyboard focus pauses; a mouse click (focus without :focus-visible) does not keep it paused after the pointer leaves.
+  root.addEventListener('focusin', function (e) { var t = e.target; focused = !t.matches || t.matches(':focus-visible'); sync(); });
+  root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { focused = false; sync(); } });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(root);
+  } else { visible = true; }
+
+  open(0);
+  sync();
 })();
 </script>
 
@@ -1316,7 +1378,9 @@
      consent, "Request a quote" CTA at the bottom. Submit shows the inline thanks. One fold = one screen.
      Figma sync 4 Dec: contact frame now standalone (9471:3277, "Frame 65" gone) and 694 tall with the panel hugging
      the cards (668); kept as a full-viewport fold per the fold rule, cards centred as before. Consent checkbox now
-     drawn as Figma (16px white box, 1px #c3cad5 edge, radius 4) instead of the native control. -->
+     drawn as Figma (16px white box, 1px #c3cad5 edge, radius 4) instead of the native control.
+     Sync 2026-12-05 (Figma button decisions, frame 9471:2525): "Request a quote" is the shared Primary · Light button
+     (base.css BUTTONS v4) on a reset <button type="submit">; submit still shows the inline thanks. -->
 <style>
 /* Panel: base .is-glow draws the moment; override it with the Figma gradient. */
 section.contact.fold.is-glow::before {
@@ -1371,7 +1435,8 @@ section.contact.fold.is-glow::before {
 .contact__consent input:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 
 .contact__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointer; }
+/* Native button reset for the shared Primary · Light button (base.css BUTTONS v4). */
+button.contact__submit.btn-p { -webkit-appearance: none; appearance: none; margin: 0; border: 0; font: inherit; color: inherit; text-align: inherit; cursor: pointer; }
 .contact__thanks { font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--blue); }
 .contact__thanks[hidden] { display: none; }
 </style>
@@ -1412,7 +1477,7 @@ button.contact__submit.cta { border: 0; margin: 0; font: inherit; cursor: pointe
           </label>
         </div>
         <div class="contact__actions">
-          <button class="cta contact__submit" type="submit"><span class="cta__in"><span class="cta__ico"><svg aria-hidden="true"><use href="#pix"/></svg></span>Request a quote</span></button>
+          <button class="btn-p contact__submit" type="submit"><span class="btn-p__in">Request a quote<span class="btn-p__ico"><svg aria-hidden="true"><use href="#pix"/></svg></span></span></button>
           <p class="contact__thanks" role="status" hidden>Thanks — we’ll be in touch within one business day.</p>
         </div>
       </form>
@@ -1543,6 +1608,6 @@ footer.footer#footer {
   </div>
 </footer>
 
-<script src="app.js?v=1796390266"></script>
+<script src="app.js?v=1796391894"></script>
 </body>
 </html>
