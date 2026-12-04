@@ -16,7 +16,7 @@
 <style>
 .outcomes {
   --o-title: clamp(32px, 5.4vh, 60px); /* = .sec-title font-size in base.css */
-  --o-head: calc(1.16 * var(--o-title)); /* one line × 1.08 + .sec-title padding-bottom .08em */
+  --o-head: calc(1.16 * var(--o-title) + clamp(8px, 1.4vh, 16px) + 1.5 * clamp(14px, 1.8vh, 18px)); /* title + Dec 5 one-line subheading (gap + 1 line of .sec-sub) */
   --o-top: clamp(0px, .5vh, 6px); /* Figma: title box at y 56 (fold padding 52) */
   --o-gap: clamp(16px, 4.6vh, 50px); /* Figma: 37px from the title box to the cards */
   --o-room: clamp(14px, 4.4vh, 48px); /* kept below the card row (Figma: card ends at y 712.5) */
@@ -25,6 +25,8 @@
 .outcomes__inner { padding-top: var(--o-top); display: flex; flex-direction: column; gap: var(--o-gap); } /* Dec 5: height auto, so the fold centres the block vertically on tall screens */
 .outcomes__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-left: clamp(16px, 2.15vw, 34px); }
 .outcomes__head .sec-title { white-space: nowrap; }
+.outcomes__titles { min-width: 0; }
+.outcomes__head .sec-sub { white-space: nowrap; }
 /* Figma (1296 container): featured card 0–983.5; side cards 888–1296 (408 wide) overlap it by ~96px. */
 .outcomes__grid { display: grid; grid-template-columns: minmax(0, 888fr) minmax(0, 95.5fr) minmax(0, 312.5fr); align-items: start; }
 
@@ -68,7 +70,10 @@
 <section class="outcomes fold is-dark" id="case-studies" data-figma="9471:2801">
   <div class="outcomes__inner container">
     <div class="outcomes__head">
-      <h2 class="sec-title">Case Studies</h2>
+      <div class="sec-head outcomes__titles">
+        <h2 class="sec-title">Case Studies</h2>
+        <p class="sec-sub">Real outcomes from enterprises and institutions we’ve helped modernise.</p>
+      </div>
       <a class="btn-s btn-s--dark outcomes__more" href="#case-studies">View More<svg aria-hidden="true"><use href="#pix"/></svg></a>
     </div>
 
