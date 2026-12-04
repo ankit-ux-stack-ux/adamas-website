@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=1796371245">
+<link rel="stylesheet" href="base.css?v=1796371431">
 </head>
 <body>
 <!-- Fold 01 · Hero and navigation · Figma 9514:3934 "01 · Hero" (v2 prototype, 1440 frame — Figma is the source of truth)
@@ -24,7 +24,7 @@
      - Page-load motion: copy rises, the feature cards slide in one by one.
      Sync 2026-12-02: lede 16px; buttons 50px tall outer; cards' fixed 243px text column, card 1 title bold, card 3 title
      15.2px, titles 18px / desc 14px; card 1 art stretched to fill its frame as in Figma.
-     Sync 2026-12-04 (Figma frame now 1440×928): blue light-rays VIDEO background (assets/hero-rays.webm/.mp4, muted loop,
+     Sync 2026-12-04 (Figma frame now 1440×928): blue shimmering-light-streaks VIDEO background (assets/hero-shimmer.webm/.mp4 — user-chosen clip, muted loop,
        poster + still fallback; source: the designer's stock clip) replaces the black panel; H1 bold 61.2px
      (6.6vh), wider measure; lede #e2e8f0 -> near-white #f1f5f9 for contrast; light primary CTA; nav search button removed
      and the contact icon replaced by the "Talk to an expert" text button; cards 130px with 146×116 images; card 2 title
@@ -87,13 +87,17 @@
 /* Figma hero::before: panel inset 4px, radius 12, filled by the blue light-rays photo (9514:4012: 120% of the panel
    width, bottom-aligned, nudged 22px right). A 12% navy wash keeps the light lede at >= 4.5:1. */
 .hero::before { inset: 4px; border-radius: 12px; box-shadow: none;
-  background: linear-gradient(rgba(6, 28, 74, .12), rgba(6, 28, 74, .12)), url(assets/fig-hero-rays.jpg) 42.4% 100% / 120% auto no-repeat, #0b5fc4; }
+  background: linear-gradient(rgba(6, 28, 74, .12), rgba(6, 28, 74, .12)), url(assets/hero-shimmer-poster.jpg) 50% 50% / cover no-repeat, #0b5fc4; }
 /* Hero video (Figma 9514:4012 is a VIDEO fill: "blue gradient background with dynamic light rays").
    Muted, looping, inline; sits in the same inset-4px / radius-12 panel above the still (.hero::before = poster fallback),
    with the 12% navy wash on top so the lede keeps >= 4.5:1. Paused off-screen and for prefers-reduced-motion. */
 .hero__media { position: absolute; inset: 4px; z-index: -1; border-radius: 12px; overflow: hidden; pointer-events: none; }
-.hero__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 42.4% 100%; }
-.hero__media::after { content: ""; position: absolute; inset: 0; background: rgba(6, 28, 74, .12); }
+.hero__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+/* The shimmer clip is a light blue: a radial navy wash (≈48% behind the copy, 18% at the edges) keeps the lede at >= 4.5:1
+   against the brightest 5% of the clip, while the streaks stay vivid towards the sides. */
+.hero__media::after { content: ""; position: absolute; inset: 0;
+  background: radial-gradient(62% 48% at 50% 44%, rgba(6, 28, 74, .48), rgba(6, 28, 74, .3) 60%, rgba(6, 28, 74, .18) 100%); }
+.hero__title, .hero__lede { text-shadow: 0 1px 14px rgba(6, 28, 74, .45); }
 .hero__grid { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; text-align: center; }
 .hero__copy { max-width: 940px; display: flex; flex-direction: column; align-items: center; }
 .hero__copy { max-width: 1080px; }
@@ -168,9 +172,9 @@
 
 <header class="hero" id="top">
   <div class="hero__media" aria-hidden="true">
-    <video autoplay muted loop playsinline preload="auto" poster="assets/hero-rays-poster.jpg">
-      <source src="assets/hero-rays.webm" type="video/webm">
-      <source src="assets/hero-rays.mp4" type="video/mp4">
+    <video autoplay muted loop playsinline preload="auto" poster="assets/hero-shimmer-poster.jpg">
+      <source src="assets/hero-shimmer.webm" type="video/webm">
+      <source src="assets/hero-shimmer.mp4" type="video/mp4">
     </video>
   </div>
   <div class="hero__grid container">
@@ -1519,6 +1523,6 @@ footer.footer#footer {
   </div>
 </footer>
 
-<script src="app.js?v=1796371245"></script>
+<script src="app.js?v=1796371431"></script>
 </body>
 </html>
