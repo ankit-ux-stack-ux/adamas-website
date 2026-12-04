@@ -20,9 +20,9 @@
   --o-top: clamp(0px, .5vh, 6px); /* Figma: title box at y 56 (fold padding 52) */
   --o-gap: clamp(16px, 4.6vh, 50px); /* Figma: 37px from the title box to the cards */
   --o-room: clamp(14px, 4.4vh, 48px); /* kept below the card row (Figma: card ends at y 712.5) */
-  --o-h: clamp(300px, calc(var(--fold-inner) - var(--o-top) - var(--o-head) - var(--o-gap) - var(--o-room)), 680px);
+  --o-h: clamp(300px, calc(var(--fold-inner) - var(--o-top) - var(--o-head) - var(--o-gap) - var(--o-room)), 780px); /* Dec 5: cap 680 → 780 so tall screens fill the fold */
 }
-.outcomes__inner { height: var(--fold-inner); padding-top: var(--o-top); display: flex; flex-direction: column; gap: var(--o-gap); }
+.outcomes__inner { padding-top: var(--o-top); display: flex; flex-direction: column; gap: var(--o-gap); } /* Dec 5: height auto, so the fold centres the block vertically on tall screens */
 .outcomes__head { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-left: clamp(16px, 2.15vw, 34px); }
 .outcomes__head .sec-title { white-space: nowrap; }
 /* Figma (1296 container): featured card 0–983.5; side cards 888–1296 (408 wide) overlap it by ~96px. */
@@ -33,7 +33,7 @@
   padding: clamp(20px, 4vh, 44px) clamp(20px, 1.9vw, 30px) clamp(18px, 4.05vh, 44px) clamp(20px, 1.9vw, 30px);
   display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end;
   border-radius: 22px; overflow: hidden; background: linear-gradient(270deg, #232323, #051d35); color: #fff; line-height: 1.3;
-  box-shadow: inset 0 0 0 1px #484848, 0 30px 60px rgba(0, 0, 0, .35);
+  border: 1px solid #484848; box-shadow: 0 30px 60px rgba(0, 0, 0, .35); /* Figma rim; a real border so the scrim overlay cannot hide it */
 }
 .outcomes__photo { position: absolute; inset: 0; overflow: hidden; z-index: 0; }
 .outcomes__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
@@ -42,7 +42,7 @@
   background: linear-gradient(91deg, rgba(5, 7, 13, .9) 17.94%, rgba(5, 7, 13, .62) 62.75%, rgba(5, 7, 13, 0) 74.42%); }
 .outcomes__feature > :not(.outcomes__photo) { position: relative; z-index: 1; }
 .outcomes__headline { max-width: 11.8em; font-size: clamp(24px, 4.5vh, 50px); font-weight: 500; line-height: 1.167; letter-spacing: -.02em; color: #fff; }
-.outcomes__stat-value { margin-top: clamp(6px, 1.5vh, 16px); font-size: clamp(52px, 10.1vh, 110px); font-weight: 700; line-height: .82; letter-spacing: -.021em; color: #fff; }
+.outcomes__stat-value { margin-top: clamp(6px, 1.5vh, 16px); font-size: clamp(52px, 10.1vh, 110px); font-weight: 700; line-height: .82; letter-spacing: -.021em; color: #fff; font-weight: 900; } /* Figma: Inter Black */
 .outcomes__stat-label { margin-top: clamp(14px, 3.9vh, 42px); font-size: clamp(14px, 2.25vh, 22px); font-weight: 400; line-height: 1.22; color: #e2e8f0; }
 .outcomes__feature > .btn-p { margin-top: clamp(18px, 5.75vh, 62px); }
 
@@ -50,7 +50,7 @@
   display: flex; flex-direction: column; gap: calc(var(--o-h) * .082); line-height: 1.3; }
 /* Dark-to-blue glass (Figma): 44° gradient, .5px white/30% edge, 7px blur, deep drop shadow, inner top highlight. */
 .outcomes .outcomes__card.card-dark {
-  padding: clamp(14px, 2.45vh, 26px) clamp(10px, .97vw, 14px) clamp(14px, 2.5vh, 26px) clamp(16px, 1.5vw, 22px); /* Figma: copy 374 wide in a 410 card → "mission- / critical" */
+  padding: clamp(12px, 2.1vh, 24px) clamp(10px, .97vw, 14px) clamp(12px, 2.1vh, 24px) clamp(16px, 1.5vw, 22px); /* Dec 5: Figma card 187 tall at 800 */ /* Figma: copy 374 wide in a 410 card → "mission- / critical" */
   background: linear-gradient(44deg, rgba(20, 26, 40, .9) 49.2%, rgba(18, 99, 220, .9) 135%);
   -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
   border: .5px solid rgba(255, 255, 255, .3); border-radius: 16px;
@@ -62,7 +62,7 @@
 .outcomes .outcomes__card.card-dark:hover { transform: translateY(-3px); border-color: rgba(110, 170, 255, .5); }
 .outcomes__card-title { font-size: clamp(16px, 2.25vh, 21px); font-weight: 600; line-height: 1.156; color: #fff; }
 .outcomes__card-text { font-size: clamp(13px, 1.75vh, 16px); font-weight: 400; line-height: 1.2; color: rgba(226, 232, 240, .66); }
-.outcomes__card .btn-s { margin-top: clamp(8px, 1.9vh, 20px); }
+.outcomes__card .btn-s { margin-top: clamp(6px, 1.3vh, 16px); }
 </style>
 
 <section class="outcomes fold is-dark" id="case-studies" data-figma="9471:2801">
