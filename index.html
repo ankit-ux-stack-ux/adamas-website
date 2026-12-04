@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="base.css?v=1796390131">
+<link rel="stylesheet" href="base.css?v=1796390266">
 </head>
 <body>
 <!-- Fold 01 · Hero and navigation · Figma 9514:3934 "01 · Hero" (v2 prototype, 1440 frame — Figma is the source of truth)
@@ -53,11 +53,11 @@
 }
 .nav.is-hidden { transform: translateY(calc(-100% - 24px)); opacity: 0; }
 /* Lifted state (review: "the nav is not standing out on the lighter folds" → option A). Over a light section the bar
-   gets whiter glass, a 1px line, a deeper blue-tinted shadow and a slightly shorter height, so it reads as floating
+   gets whiter glass, a 1px line, a deeper blue-tinted shadow (same height), so it reads as floating
    above the page. Over the hero, Services, Case studies and the footer it stays as is. Toggled by .nav--lifted. */
-.nav { transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .35s ease, height .3s ease, background-color .3s ease, box-shadow .3s ease, border-color .3s ease;
+.nav { transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .35s ease, background-color .3s ease, box-shadow .3s ease, border-color .3s ease;
   border: 1px solid transparent; }
-.nav.nav--lifted { height: clamp(50px, 7.5vh, 60px); background: rgba(255, 255, 255, .94); border-color: #e6ecf4;
+.nav.nav--lifted { background: rgba(255, 255, 255, .94); border-color: #e6ecf4;
   box-shadow: 0 12px 32px -8px rgba(16, 40, 90, .22), 0 2px 6px rgba(16, 40, 90, .06); }
 .nav.nav--lifted .nav__cta { background: rgba(18, 102, 223, .18); }
 .nav.nav--lifted .nav__cta span { box-shadow: 0 1px 2px rgba(16, 40, 90, .12), inset 0 0 0 1px rgba(18, 102, 223, .12); }
@@ -1543,6 +1543,6 @@ footer.footer#footer {
   </div>
 </footer>
 
-<script src="app.js?v=1796390131"></script>
+<script src="app.js?v=1796390266"></script>
 </body>
 </html>
